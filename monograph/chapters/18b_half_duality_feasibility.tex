@@ -93,9 +93,27 @@ The repository records these statements with status \texttt{EXACT\_ARITHMETIC\_O
 
 Executable implementation: \path{phasenav_telescope/shift_arithmetic_v8a.py}. Machine-readable evidence: \path{PHASENAV_TELESCOPE_SHIFT_ARITHMETIC_AUDIT_V8A.json}.
 
+\section{Preregistered robustness gate}
+Before any V7 shift labels were re-used as analysis targets, the robustness criterion was frozen as
+\begin{equation}
+\operatorname{win\ fraction}\geq0.80,
+\qquad
+\operatorname{median}\left(C_{\rm int}/C_{\rm shift}\right)<1.
+\end{equation}
+The frame-count axis used 40 source/frame configurations and passed with win fraction $1.00$ and median ratio approximately $0.8880$. Ten one-factor operator perturbations over all eight source labels produced 80 configurations and also passed with win fraction $1.00$ and median ratio approximately $0.8880$.
+
+Spectral-resolution robustness was tested through the instrument line-spread width rather than by changing the T36 state dimension. Across 120 deterministic LSF/temporal-memory configurations the interleaved pairing passed with win fraction $1.00$ and median ratio approximately $0.5189$.
+
+The full stochastic detector path did not pass the frozen criterion. Across 160 source/profile/seed configurations the win fraction was $0.63125$ with median ratio approximately $0.9880$. Therefore the pair geometry remains \texttt{CANDIDATE\_NOT\_PROMOTED} and the shift-reveal gate remains closed.
+
+\section{Stochastic-path ablation}
+A follow-up ablation localized the current synthetic-model limitation. With the baseline deterministic LSF and temporal response, both jitter-only and gain-drift-only paths retained win fraction $1.00$. Adding detector noise alone reduced the win fraction to $0.50$ for the uncorrelated-noise case and $0.45$ for the correlated-noise case. The repository therefore records \texttt{MODEL\_NOISE\_LIMITED} as a model-level classification only. It is not an instrument-validation statement and does not establish behavior for a real telescope detector.
+
+Machine-readable evidence: \path{PHASENAV_TELESCOPE_HALF_DUALITY_ROBUSTNESS_V8A.json}. Executable implementation: \path{phasenav_telescope/robustness_v8a.py}. The full regression suite after the robustness and ablation additions records \texttt{79/79 PASS}.
+
 \section{Status and next gate}
-The current status is \texttt{CANDIDATE\_NOT\_PROMOTED}. The implemented probe establishes a frozen pair geometry and falsification bank only. It does not assert a canonical identification between telescope T36 and the Secret-of-a-Half theta state.
+The current status is \texttt{ROBUSTNESS\_PARTIAL\_PASS\_NOISE\_LIMITED} with promotion status \texttt{CANDIDATE\_NOT\_PROMOTED}. The implemented probe establishes a frozen pair geometry, null bank, deterministic robustness, and a synthetic noise-limited failure mode. It does not assert a canonical identification between telescope T36 and the Secret-of-a-Half theta state.
 
-The next gate is robustness across frame counts, spectral resolutions, instrument profiles, and bounded perturbations of the unified operator parameters before any V7 shift labels are used as analysis targets.
+The next gate is to determine whether a detector-noise-aware statistic can recover pair-geometry discrimination without changing the frozen pairing or fitting to V7 shift labels. Until that gate passes, the previously observed shifts are not re-opened as V8-A analysis targets.
 
-Executable implementation: \path{phasenav_telescope/half_duality_v8a.py}. Canonical modular surface: \path{phasenav_telescope_v5/analysis/half_duality.py}. Machine-readable evidence: \path{PHASENAV_TELESCOPE_HALF_DUALITY_FEASIBILITY_V8A.json}.
+Executable implementation: \path{phasenav_telescope/half_duality_v8a.py}. Canonical modular surface: \path{phasenav_telescope_v5/analysis/half_duality.py}. Machine-readable feasibility evidence: \path{PHASENAV_TELESCOPE_HALF_DUALITY_FEASIBILITY_V8A.json}.
