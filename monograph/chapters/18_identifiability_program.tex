@@ -1,0 +1,21 @@
+\chapter{Identifiability Program}
+\section{Current target}
+V6 leaves same-polarity receiver degeneracies at shifts 8 and 53 as active decomposition targets. The next analysis should determine at which stage each similarity is introduced: operator field, T36 projection, cadence, calibrated instrument basis, continuum removal, nuisance projection, or candidate statistic.
+
+\section{Component-wise signature}
+For each shift $\Delta$, the project can store an identifiability signature
+\begin{equation}
+E(\Delta)=
+\left[
+E_R,E_\Psi,E_{\epsilon},E_{\dot\epsilon},E_W,
+E_Z,E_{\Theta},E_H,E_{\rm pre},E_{\rm post},E_{\rm recv}
+\right].
+\end{equation}
+Each component must be computed from an explicitly defined distance or correlation, not assigned from a qualitative label alone.
+
+\section{Multi-epoch extension}
+A future multi-epoch code can be evaluated without modifying the operator definitions. Let epoch $e$ have sampling times $t_{e,n}$. The joint basis is the direct concatenation
+\begin{equation}
+B_j^{\rm joint}=B_j^{(1)}\oplus B_j^{(2)}\oplus\cdots\oplus B_j^{(E)}.
+\end{equation}
+The same recurrence decomposition can then test whether a single-shift equivalence persists across independent cadences. This is an analysis option, not an automatic alteration of the current code family.

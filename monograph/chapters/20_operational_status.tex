@@ -1,0 +1,26 @@
+\chapter{Operational Status}
+\section{Implemented components}
+At the current development head, the repository contains:
+\begin{itemize}
+\item canonical information operator $\ln(2)/(24\pi)$;
+\item complex zeta, Sigma, temporal, plasma, and harmonic operator modules;
+\item T36 code generation and code metrics;
+\item synchronous and GLS reconstruction;
+\item instrument-aware forward modeling;
+\item blind calibration/holdout validation;
+\item negative controls and injection-recovery;
+\item spectral data contracts and optional FITS adapter;
+\item provenance and SHA-256 manifests;
+\item collective $\Lambda_K$ and epsilon recurrence decomposition;
+\item receiver quotient geometry and polarity-sensitive diagnostics;
+\item modular V5+ package layout.
+\end{itemize}
+
+\section{Open gates}
+Current technical gates are:
+\begin{enumerate}
+\item decompose same-polarity shifts 8 and 53 across operator and receiver stages;
+\item bind a concrete calibrated instrument profile to measured data;
+\item run real-background injection-recovery with a frozen threshold protocol;
+\item complete migration from the legacy monolithic package to direct canonical-module ownership while preserving regression outputs.
+\end{enumerate}

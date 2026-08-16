@@ -1,0 +1,44 @@
+\chapter{Recurrence and Observational Equivalence}
+\section{Circular phase distance}
+For phases $\alpha$ and $\beta$, the circular distance is
+\begin{equation}
+d_{S^1}(\alpha,\beta)=\left|\arg\left(e^{i(\alpha-\beta)}\right)\right|.
+\end{equation}
+V6 averages this quantity over time and channels when comparing shifted trajectories.
+
+\section{Shift decomposition}
+For circular shift $\Delta$, V6 records
+\begin{equation}
+D(\Delta)=
+\left[
+D_R,
+D_\Psi,
+D_{\epsilon},
+D_{\dot\epsilon},
+D_W,
+D_{\rm pre},
+D_{\rm post}
+\right].
+\label{eq:decomposition-vector}
+\end{equation}
+$D_{\rm pre}$ compares generated modulation codes. $D_{\rm post}$ compares the calibrated instrument basis. The distances are normalized Frobenius measures where applicable.
+
+\section{Measured shift 19 decomposition}
+For shift $+19$, the V6 packet records approximately
+\begin{align}
+D_R &\approx 0.0655,\\
+D_\Psi &\approx 0.697,\\
+D_{\epsilon} &\approx 0.683,\\
+D_{\rm pre} &\approx 1.71,\\
+D_{\rm post} &\approx 1.82.
+\end{align}
+The measured quantities therefore do not form a full-state recurrence at this shift. The low $R$ distance is retained as a separate component instead of being used as a substitute for the complete state.
+
+\section{Observation-space equivalence}
+Let $\obsop$ denote the complete receiver-visible transformation, including calibrated instrument response, continuum removal, nuisance projection, and the candidate statistic. Two internal states can be defined as receiver-equivalent if
+\begin{equation}
+X_1\sim_{\obsop}X_2
+\quad\Longleftrightarrow\quad
+\obsop(X_1)=\obsop(X_2)
+\end{equation}
+under the declared receiver resolution and statistic. The software records component distances before assigning an equivalence class.

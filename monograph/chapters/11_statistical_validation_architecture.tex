@@ -1,0 +1,35 @@
+\chapter{Statistical Validation Architecture}
+\section{Development/calibration/holdout separation}
+Architecture choices and parameter development use the train partition. Threshold calibration uses only calibration nulls. Holdout samples are evaluated after the threshold has been frozen. The code validates set disjointness directly.
+
+\section{Profile-improvement statistic}
+The V5 targeted statistic compares a nuisance-only model $H_0$ with a nuisance-plus-candidate model $H_1$. Let $\mathrm{RSS}_0$ and $\mathrm{RSS}_1$ denote residual sums of squares. The normalized improvement is
+\begin{equation}
+T=\max\left(0,\frac{\mathrm{RSS}_0-\mathrm{RSS}_1}{\mathrm{RSS}_0}\right).
+\label{eq:profile-stat}
+\end{equation}
+The strong source remains a nuisance component in both hypotheses. Only the weak candidate code distinguishes $H_1$.
+
+\section{Threshold calibration}
+For upper-tail detection at target false-positive rate $\alpha$, the calibration threshold is the finite-sample upper quantile of calibration-null scores. The threshold is serialized into the evidence packet and used unchanged on holdout data.
+
+\section{Negative controls}
+The validation package includes:
+\begin{itemize}
+\item phase-shift controls;
+\item time reversal;
+\item source permutation;
+\item geometry-sign control;
+\item receiver-relative shifted-code controls;
+\item polarity-sensitive candidate evaluation;
+\item injection-recovery curves.
+\end{itemize}
+Each control records the transformation and the receiver boundary being tested.
+
+\section{Detector quality metrics}
+For counts $TP,FN,FP,TN$,
+\begin{equation}
+\mathrm{TPR}=\frac{TP}{TP+FN},\qquad
+\mathrm{FPR}=\frac{FP}{FP+TN}.
+\end{equation}
+The detector-quality module reports gate booleans separately from the raw measured rates.

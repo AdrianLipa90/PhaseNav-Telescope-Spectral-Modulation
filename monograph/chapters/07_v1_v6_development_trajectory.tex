@@ -1,0 +1,64 @@
+\chapter{V1--V6 Development Trajectory}
+\section{V1: vectorized static detector}
+V1 implemented fail-closed input validation, continuum removal, quadrature projections, T36 representation, matched-filter references, and scalar/vector equivalence checks. The benchmark showed that vectorization was successful while the quadrature magnitude detector did not establish an advantage over the matched-filter reference for the static weak-line task. The stage therefore fixed the computational baseline and exposed a mismatch between the benchmark task and the intended modulation problem.
+
+\section{V2: coded source separation}
+V2 changed the benchmark from static weak-line detection to known-code modulation and demodulation. Two strongly overlapping source templates were assigned distinct deterministic T36 trajectories. The weak source amplitude was set to 6\% of the strong source in the canonical test. The coded receiver reduced weak-source reconstruction error relative to the static reference in the declared synthetic benchmark and established the synchronous-demodulation architecture.
+
+\section{V3: unified complex modulation}
+V3 replaced the simple carrier-only code generator with the unified operator field of Eq.~\eqref{eq:unified}. It preserved complex zeta phase, retained the canonical information operator, and projected the resulting field to T36 without externally imposed orthogonalization. Code cross-correlation and Gram conditioning were measured after generation.
+
+\section{V4: instrument-aware basis}
+V4 inserted the full forward instrument model before reconstruction. The receiver used the calibrated basis of Eq.~\eqref{eq:forward-basis}. Table~\ref{tab:v4-main} records the canonical V4 benchmark packet.
+
+\begin{table}[H]
+\centering
+\caption{V4 canonical instrument-aware benchmark.}
+\label{tab:v4-main}
+\begin{tabular}{lrrr}
+\toprule
+Metric & Static & Naive V3 receiver & Instrument-aware V4\\
+\midrule
+Weak RMSE & 0.012995 & 0.018681 & 0.007293\\
+Strong RMSE & 0.013677 & 0.223310 & 0.008973\\
+Null crosstalk mean abs. & 0.010703 & 0.005425 & 0.007140\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The measured weak-source gain was 1.7818 relative to the static baseline and 2.5615 relative to the naive non-instrument-aware V3 receiver. The five-seed packet records a mean gain of 1.7815 and a minimum gain of 1.5565 relative to the static reference. The declared LSF--jitter sweep contained 12 passing instrument-aware cases.
+
+\section{V5: blind validation and data contracts}
+V5 split architecture development from threshold selection and final holdout evaluation. It introduced disjoint seed partitions, calibration-only threshold selection, profile-improvement statistics, negative controls, injection-recovery, GLS support, validated spectral data contracts, optional FITS loading, and provenance packets.
+
+The canonical split was
+\begin{align}
+D_{\rm train}&=\{0,\ldots,99\},\\
+D_{\rm calibration}&=\{1000,\ldots,1199\},\\
+D_{\rm holdout}&=\{2000,\ldots,2199\}.
+\end{align}
+The sets are disjoint by contract.
+
+The threshold was selected from calibration null scores only:
+\begin{equation}
+\theta^*=Q_{1-\alpha}[T(H_0)],\qquad \alpha=0.05.
+\end{equation}
+The frozen value was
+\begin{equation}
+\theta^*=2.6889985518649493\times10^{-4}.
+\end{equation}
+On the 200-example null holdout, 7 alerts were observed:
+\begin{equation}
+\widehat{\mathrm{FPR}}=0.035.
+\end{equation}
+On the 200-example weak-source injection holdout, 200 alerts were observed:
+\begin{equation}
+\widehat{\mathrm{TPR}}=1.000.
+\end{equation}
+The V5 verdict packet records \texttt{PASS\_BLIND\_SYNTHETIC\_HOLDOUT}.
+
+\section{V5 negative-control finding}
+The V5 null-transform bank showed different responses for different code transformations. In the 50-seed summary, the correct code alert rate was 1.00, time reversal 0.04, geometry-sign control 0.04, phase shift 7 gave 0.22, and phase shift 19 gave 0.98. This result initiated recurrence decomposition rather than automatic code modification.
+
+\section{V6: recurrence decomposition}
+V6 measures the same temporal shift in multiple spaces rather than treating a receiver alert as direct code identity. The decomposition includes collective order magnitude, collective phase, epsilon microphase, phase velocity, winding, pre-instrument code distance, post-instrument basis distance, and receiver residualized correlation.

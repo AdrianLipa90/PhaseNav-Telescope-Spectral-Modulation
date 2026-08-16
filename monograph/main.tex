@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{siunitx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\headheight}{14pt}
+\setlist{nosep,leftmargin=1.8em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{PhaseNav Telescope Spectral Modulation}
+\rhead{Technical Monograph}
+\cfoot{\thepage}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,showstringspaces=false}
+\newcommand{\Tthirtysix}{\mathbb{T}^{36}}
+\newcommand{\kappaInfo}{\kappa_{\mathrm{I}}}
+\newcommand{\LambdaK}{\Lambda_{K}}
+\newcommand{\epsstate}{X_{\epsilon}}
+\newcommand{\obsop}{\mathcal{O}}
+\newcommand{\instop}{\mathcal{I}}
+\newcommand{\calinst}{\widehat{\mathcal{I}}}
+\newcommand{\code}{C}
+\newcommand{\Rmacro}{R_{\Lambda}}
+\newcommand{\Psimacro}{\Psi_{\Lambda}}
+
+\title{\textbf{PhaseNav Telescope Spectral Modulation}\\[0.5em]
+\Large Coded Spectral Separation, Instrument-Aware Reconstruction,\\
+Blind Validation, and Recurrence Decomposition\\[1.5em]
+\large Technical Monograph -- V6 Architecture}
+\author{Adrian Lipa}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\vfill
+\begin{center}
+\begin{tabular}{ll}
+Canonical package & \texttt{phasenav\_telescope\_v5/}\\
+Current development head & V6 Recurrence Decomposition\\
+Canonical information operator & $\kappa=\ln(2)/(24\pi)$\\
+Regression status & 38/38 PASS before modular-layout extension\\
+Language & English\\
+\end{tabular}
+\end{center}
+\vfill
+\clearpage
+
+\begin{abstract}
+PhaseNav Telescope Spectral Modulation is a coded spectral modulation and reconstruction system for separating weak source components in overlapping spectral observations. The system represents source-specific temporal-spectral modulation through a 36-channel phase state, applies a complex operator stack, propagates the resulting coded signal through an instrument-aware forward model, and reconstructs source amplitudes by synchronous and generalized least-squares methods. Statistical validation is separated from model development by disjoint train, calibration, and holdout partitions. Negative controls, injection-recovery, receiver-relative nulls, recurrence decomposition, and provenance packets are treated as first-class repository components.
+
+The current architecture covers development stages V1 through V6. V1 established the vectorized detector baseline. V2 reformulated the task as coded source separation. V3 introduced the unified complex operator field and retained complex phase. V4 added an explicit instrument forward model. V5 introduced frozen-threshold blind validation, data contracts, GLS reconstruction, null banks, and real-data input contracts. V6 decomposed temporal recurrence into collective-field, microstate, pre-instrument, post-instrument, and receiver-quotient components. The canonical information/intention operator is
+\[
+\boxed{\kappa=\frac{\ln 2}{24\pi}}.
+\]
+This monograph specifies equations, software architecture, validation gates, measured benchmark outcomes, repository organization, and reproducibility requirements corresponding to the current implementation.
+\end{abstract}
+
+\tableofcontents
+\listoftables
+\clearpage
+
+% Chapter sources are split by repository responsibility for maintainability.
+\input{chapters/01_project_scope_and_repository_contract.tex}
+\input{chapters/02_system_model.tex}
+\input{chapters/03_operator_layer.tex}
+\input{chapters/04_t36_modulation_geometry.tex}
+\input{chapters/05_instrument_layer.tex}
+\input{chapters/06_reconstruction_layer.tex}
+\input{chapters/07_v1_v6_development_trajectory.tex}
+\input{chapters/08_collective_state_and_epsilon_microstate.tex}
+\input{chapters/09_recurrence_and_observational_equivalence.tex}
+\input{chapters/10_receiver_quotient_geometry.tex}
+\input{chapters/11_statistical_validation_architecture.tex}
+\input{chapters/12_data_contracts.tex}
+\input{chapters/13_provenance_and_evidence.tex}
+\input{chapters/14_canonical_software_architecture.tex}
+\input{chapters/15_testing_strategy.tex}
+\input{chapters/16_benchmark_record.tex}
+\input{chapters/17_reproducible_execution.tex}
+\input{chapters/18_identifiability_program.tex}
+\input{chapters/19_real_data_binding_gate.tex}
+\input{chapters/20_operational_status.tex}
+\input{chapters/21_change_control_rules.tex}
+\input{chapters/22_symbol_table.tex}
+\input{chapters/23_validation_matrix.tex}
+\input{chapters/24_repository_file_responsibilities.tex}
+\input{chapters/25_reproducibility_checklist.tex}
+\input{chapters/26_current_repository_statement.tex}
+
+\end{document}

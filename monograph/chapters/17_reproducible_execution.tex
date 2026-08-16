@@ -1,0 +1,49 @@
+\chapter{Reproducible Execution}
+\section{Environment}
+The package targets Python 3.10+ and NumPy 1.24+ semantics. Optional FITS input depends on an available FITS library. Core synthetic, modulation, reconstruction, validation, and recurrence tests do not require FITS support.
+
+\section{Canonical imports}
+\begin{lstlisting}[language=Python]
+from phasenav_telescope_v5.operators.information import (
+    KAPPA_INFORMATION,
+    information_operator,
+)
+from phasenav_telescope_v5.modulation.unified_field import (
+    unified_operator_field,
+)
+from phasenav_telescope_v5.modulation.t36_projection import (
+    unified_modulation_codes,
+)
+from phasenav_telescope_v5.instrument.forward_model import (
+    SpectrographProfile,
+    simulate_instrument,
+)
+from phasenav_telescope_v5.reconstruction.gls import (
+    estimate_dynamic_amplitudes_gls,
+)
+\end{lstlisting}
+
+\section{Minimal field generation}
+\begin{lstlisting}[language=Python]
+codes, phases, field = unified_modulation_codes(
+    n_sources=2,
+    n_frames=128,
+    n_bands=256,
+    duration_s=1.0,
+)
+assert field.shape == (2, 128, 36)
+assert phases.shape == (2, 128, 36)
+assert codes.shape == (2, 128, 256)
+\end{lstlisting}
+
+\section{Recurrence scan}
+\begin{lstlisting}[language=Python]
+from phasenav_telescope_v5.analysis.recurrence import scan_recurrence
+
+packet = scan_recurrence(
+    shifts=range(1, 65),
+    n_frames=128,
+    n_bands=256,
+)
+\end{lstlisting}
+The exact callable signature is versioned with the implementation; evidence generation should invoke the repository function rather than reproduce equations in an external notebook.

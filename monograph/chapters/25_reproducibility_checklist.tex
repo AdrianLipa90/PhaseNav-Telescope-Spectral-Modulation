@@ -1,0 +1,15 @@
+\chapter{Reproducibility Checklist}
+Before a result is promoted as the current repository result, verify:
+\begin{enumerate}
+\item the exact source tree is committed;
+\item the test suite passes from a clean checkout;
+\item generated evidence files match the committed code;
+\item calibration and holdout partitions are disjoint;
+\item thresholds are frozen before holdout execution;
+\item random seeds are serialized;
+\item instrument parameters are serialized;
+\item code and data hashes are recorded;
+\item the changelog is updated;
+\item this monograph is updated and recompiles without fatal errors;
+\item the generated PDF is rendered and visually checked.
+\end{enumerate}

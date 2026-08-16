@@ -1,0 +1,23 @@
+\chapter{Validation Matrix}
+\begin{longtable}{p{2.0cm}p{4.1cm}p{5.7cm}}
+\toprule
+Stage & Gate & Recorded result\\
+\midrule
+\endfirsthead
+\toprule
+Stage & Gate & Recorded result\\
+\midrule
+\endhead
+V1 & Vectorization equivalence & Scalar/vector path verified; static quadrature detector did not beat matched-filter reference.\\
+V2 & Coded weak-source recovery & Synchronous demodulation established for overlapping coded sources.\\
+V3 & Unified operator code & Complex-phase unified field and non-orthogonalized T36 code generator implemented.\\
+V4 & Instrument-aware gate & PASS; weak RMSE 0.007293, gain vs static 1.7818 in canonical packet.\\
+V4 & Multi-seed gate & Mean gain vs static 1.7815; minimum 1.5565.\\
+V4 & LSF/jitter sweep & 12 stored passing cases.\\
+V5 & Frozen blind holdout & FPR 0.035; TPR 1.000; threshold frozen before holdout.\\
+V5 & Null transforms & Shift 19 remained high under unconstrained receiver; time reverse and geometry-sign controls low.\\
+V6 & Recurrence decomposition & Shift 19 low $R$ distance but not full-state recurrence.\\
+V6 & Receiver quotient & Shift 19 and 56 strongly reversed in nuisance-reduced candidate space.\\
+V6 & Positive-amplitude gate & Correct 1.00; shift 19 0.00; shift 56 0.00; shift 8 0.97; shift 53 0.99.\\
+\bottomrule
+\end{longtable}

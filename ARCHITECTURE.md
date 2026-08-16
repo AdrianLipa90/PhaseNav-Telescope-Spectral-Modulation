@@ -1,0 +1,60 @@
+# Canonical repository architecture
+
+`phasenav_telescope_v5/` is the canonical modular surface for V5+ work. The
+legacy `phasenav_telescope/` package remains temporarily for regression
+compatibility while exact tested implementations are surfaced through the new
+responsibility-oriented modules.
+
+```text
+phasenav_telescope_v5/
+├── operators/
+│   ├── information.py
+│   ├── zeta.py
+│   ├── sigma.py
+│   ├── temporal.py
+│   ├── plasma.py
+│   └── harmonics.py
+├── modulation/
+│   ├── unified_field.py
+│   ├── t36_projection.py
+│   └── code_metrics.py
+├── instrument/
+│   ├── forward_model.py
+│   ├── lsf.py
+│   ├── temporal_response.py
+│   ├── wavelength_jitter.py
+│   └── noise.py
+├── reconstruction/
+│   ├── synchronous.py
+│   ├── gls.py
+│   └── covariance.py
+├── validation/
+│   ├── negative_controls.py
+│   ├── threshold_calibration.py
+│   ├── holdout.py
+│   ├── injection_recovery.py
+│   ├── detector_quality.py
+│   └── metrics.py
+├── data/
+│   ├── fits_loader.py
+│   ├── noema_projection.py
+│   └── contracts.py
+├── provenance/
+│   ├── packet.py
+│   └── manifest.py
+├── analysis/
+│   ├── recurrence.py
+│   └── equivalence_classes.py
+├── receiver/
+│   ├── equivalence.py
+│   └── nuisance_projection.py
+├── benchmarks/
+│   ├── v3_unified.py
+│   └── v4_instrument.py
+└── tests/
+    └── test_canonical_layout.py
+```
+
+The `analysis/` and `receiver/` branches are the V6 additions. Future results
+must extend this tree by responsibility rather than creating new monolithic
+version modules.

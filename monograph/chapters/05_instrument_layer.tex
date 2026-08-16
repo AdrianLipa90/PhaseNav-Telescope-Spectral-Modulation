@@ -1,0 +1,57 @@
+\chapter{Instrument Layer}
+\section{Forward-model decomposition}
+The instrument operator is decomposed as
+\begin{equation}
+\instop=
+\mathcal P_{\rm bad}\circ
+\mathcal G\circ
+\mathcal J_{\lambda}\circ
+\mathcal H_t\circ
+\mathcal L_{\lambda}.
+\label{eq:inst-decomp}
+\end{equation}
+The declared V4 profile includes a Gaussian line-spread function, temporal memory, sub-pixel wavelength jitter, gain drift, bad pixels, read noise, shot-noise scaling, and correlated noise.
+
+\section{Spectral line-spread function}
+The LSF is represented by a normalized Gaussian kernel
+\begin{equation}
+K(r)=\frac{\exp[-r^2/(2\sigma_{\rm LSF}^2)]}{\sum_q\exp[-q^2/(2\sigma_{\rm LSF}^2)]}.
+\end{equation}
+Convolution acts along the spectral axis only. Edge extension is deterministic.
+
+\section{Temporal response}
+For memory coefficient $m\in[0,0.95)$, the response is evaluated recursively. This separates finite temporal response from the modulation code itself and lets the calibrated basis include the known response.
+
+\section{Wavelength jitter}
+Frame-specific sub-pixel offsets are applied by fractional spectral shifting. The receiver can know the jitter distribution or calibration envelope but is not given the exact random offsets in a blind trial.
+
+\section{Gain and noise}
+The generated observation contains gain drift and noise components defined by the \texttt{Spectrograph}\-\texttt{Profile}. The default profile used by the current V4 evidence is listed in Table~\ref{tab:instrument-profile}.
+
+\begin{table}[H]
+\centering
+\caption{Default instrument-aware synthetic profile.}
+\label{tab:instrument-profile}
+\begin{tabular}{lr}
+\toprule
+Parameter & Value\\
+\midrule
+LSF sigma & 1.15 px\\
+Temporal memory & 0.16\\
+Wavelength jitter sigma & 0.18 px\\
+Gain drift fraction & 0.025\\
+Bad pixel fraction & 0.004\\
+Read-noise sigma & 0.035\\
+Shot-noise scale & 0.055\\
+Correlated-noise coefficient & 0.25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Calibrated forward basis}
+The receiver basis must apply the calibrated instrument response to the complete modulated source product:
+\begin{equation}
+B_j(t,\lambda)=\calinst\left[T_j(\lambda)C_j(t,\lambda)\right].
+\label{eq:forward-basis}
+\end{equation}
+Applying the instrument independently to $T_j$ and $C_j$ and multiplying afterward is not equivalent when temporal or spectral response couples the product.

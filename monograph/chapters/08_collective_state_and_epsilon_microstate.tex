@@ -1,0 +1,31 @@
+\chapter{Collective State and Epsilon Microstate}
+\section{Collective Kuramoto state}
+For $N=36$ phase channels,
+\begin{equation}
+\LambdaK(t)=\Rmacro(t)e^{i\Psimacro(t)}
+=\frac{1}{N}\sum_{k=1}^{N}e^{i\phi_k(t)}.
+\label{eq:kuramoto-order}
+\end{equation}
+Thus
+\begin{equation}
+\Rmacro(t)=\left|\frac{1}{N}\sum_k e^{i\phi_k(t)}\right|,
+\qquad
+\Psimacro(t)=\arg\left(\frac{1}{N}\sum_k e^{i\phi_k(t)}\right).
+\end{equation}
+The code keeps $\Rmacro$ and $\Psimacro$ separate. Equality of $R$ does not imply equality of $\Psi$ or equality of the microstate.
+
+\section{Oscillator dynamics}
+The implemented diagnostic right-hand side has Kuramoto form
+\begin{equation}
+\dot\phi_i=\omega_i+\frac{K_{\Lambda}}{N}\sum_{j=1}^{N}\sin(\phi_j-\phi_i).
+\label{eq:kuramoto}
+\end{equation}
+The recurrence analysis can therefore compare instantaneous phase, phase velocity, and collective order separately.
+
+\section{Epsilon microstate}
+The diagnostic microstate is
+\begin{equation}
+\epsstate=(\phi,\dot\phi,\omega,W),
+\label{eq:epsilon-state}
+\end{equation}
+where $W$ is the unwrapped winding trajectory. For a wrapped phase $\phi_k(t)$, the winding coordinate is based on temporal unwrapping and therefore distinguishes trajectories that share the same instantaneous phase modulo $2\pi$ but have different histories.

@@ -1,0 +1,18 @@
+\chapter{Repository File Responsibilities}
+\section*{Operators}
+\texttt{information.py} owns the canonical $\kappa$ operator. \texttt{zeta.py}, \texttt{sigma.py}, \texttt{temporal.py}, \texttt{plasma.py}, and \texttt{harmonics.py} own independent components of the unified field.
+
+\section*{Modulation}
+\texttt{unified\_field.py} composes the operator field. \texttt{t36\_projection.py} maps the field to a finite spectral code. \texttt{code\_metrics.py} evaluates correlation and Gram conditioning.
+
+\section*{Instrument}
+\texttt{forward\_model.py} composes the calibrated and stochastic instrument transformations. The remaining modules expose LSF, temporal response, wavelength shift, and noise-profile responsibilities separately.
+
+\section*{Reconstruction}
+\texttt{synchronous.py} contains coded demodulation and static baselines. \texttt{gls.py} contains generalized least squares. \texttt{covariance.py} validates and regularizes covariance inputs.
+
+\section*{Validation}
+Null transformations, threshold calibration, holdout execution, injection-recovery, quality gates, and raw metrics are separate modules to prevent threshold logic from becoming embedded in the detector implementation.
+
+\section*{Analysis and receiver}
+\texttt{analysis/recurrence.py} measures state recurrence. \texttt{analysis/equivalence\_classes.py} stores structured equivalence signatures. \texttt{receiver/equivalence.py} measures quotient geometry at the receiver boundary. \texttt{receiver/nuisance\_projection.py} owns nuisance residualization.

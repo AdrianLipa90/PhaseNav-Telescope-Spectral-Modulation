@@ -1,0 +1,53 @@
+\chapter{Receiver Quotient Geometry}
+\section{Nuisance projection}
+Let $n$ be the strong-source nuisance basis and $v$ the candidate weak-code basis. The residualized candidate is
+\begin{equation}
+v_{\perp}=v-n(n^{\dagger}n)^{-1}n^{\dagger}v.
+\end{equation}
+Receiver comparison is then performed in the nuisance-reduced space.
+
+\section{Signed and subspace correlation}
+For the correct candidate $v_0$ and shifted candidate $v_{\Delta}$,
+\begin{equation}
+\rho_{\Delta}=\frac{v_{0,\perp}^{\dagger}v_{\Delta,\perp}}
+{\|v_{0,\perp}\|\,\|v_{\Delta,\perp}\|}.
+\end{equation}
+The one-dimensional subspace correlation is $|\rho_{\Delta}|$. An unconstrained least-squares profile improvement is insensitive to the orientation of a one-dimensional subspace and can therefore identify $v$ and $-v$ as the same candidate subspace.
+
+\begin{table}[H]
+\centering
+\caption{Selected V6 residualized correlations.}
+\label{tab:receiver-correlations}
+\begin{tabular}{rrl}
+\toprule
+Shift & Signed correlation & Polarity relation\\
+\midrule
+8 & +0.613579 & same\\
+19 & -0.673678 & reversed\\
+53 & +0.568011 & same\\
+56 & -0.533683 & reversed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Positive-amplitude diagnostic}
+The V6 polarity gate recalibrates a one-sided candidate statistic that enforces a non-negative weak-source amplitude. The calibration null set is recomputed for the one-sided statistic before evaluation.
+
+\begin{table}[H]
+\centering
+\caption{V6 positive-amplitude polarity gate.}
+\label{tab:polarity-gate}
+\begin{tabular}{lrrr}
+\toprule
+Candidate & Shift & Alert rate & Negative unconstrained beta rate\\
+\midrule
+Correct code & -- & 1.00 & 0.00\\
+Shift 19 & 19 & 0.00 & 1.00\\
+Shift 56 & 56 & 0.00 & 1.00\\
+Shift 8 & 8 & 0.97 & 0.00\\
+Shift 53 & 53 & 0.99 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This diagnostic separates reversed-polarity quotient matches from same-polarity receiver degeneracies. Shifts 8 and 53 remain active decomposition targets.

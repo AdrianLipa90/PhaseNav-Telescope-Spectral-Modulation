@@ -1,0 +1,22 @@
+\chapter{Benchmark Record}
+\section{V4 instrument gate}
+The canonical V4 benchmark verifies the following conditions:
+\begin{itemize}
+\item instrument-aware weak RMSE below the static reference;
+\item instrument-aware weak RMSE below the naive V3 receiver;
+\item crosstalk below the static reference;
+\item weak-source gain relative to static greater than 1.15.
+\end{itemize}
+All four criteria are true in the stored packet.
+
+\section{V4 multi-seed record}
+The five-seed packet records mean weak-source gain 1.78147 relative to the static reference, minimum gain 1.55650, and mean crosstalk reduction 1.61701.
+
+\section{V4 stress sweep}
+The stress sweep varies LSF width and wavelength-jitter magnitude. Each case stores absolute RMSE as well as relative gain. Relative gain alone is not used as the sole quality metric because both numerator and denominator may change with increasing forward-model difficulty.
+
+\section{V5 holdout record}
+The V5 packet records a 3.5\% false-positive rate against a 5\% target with finite-sample tolerance, 100\% detection of the declared 6\% weak-source injections, disjoint split verification, and threshold freezing before holdout access.
+
+\section{V6 recurrence record}
+The V6 packets preserve the original V5 shift-19 response and then decompose it. Receiver-quotient and positive-amplitude packets are kept separately so that a later receiver change cannot overwrite the historical unconstrained result.

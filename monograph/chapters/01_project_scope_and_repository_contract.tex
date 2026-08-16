@@ -1,0 +1,47 @@
+\chapter{Project Scope and Repository Contract}
+\section{Scope}
+The project implements a telescope-oriented spectral modulation system in which weak sources are not treated only as static spectral templates. Each source can carry a deterministic, known temporal-spectral modulation trajectory. The receiver uses this trajectory to separate strongly overlapping source spectra and to estimate their amplitudes after passage through an instrument model.
+
+The system is organized around five computational layers:
+\begin{enumerate}
+\item operator-field construction;
+\item T36 modulation and source coding;
+\item instrument forward propagation;
+\item reconstruction and source-amplitude estimation;
+\item validation, provenance, and recurrence analysis.
+\end{enumerate}
+
+The current codebase is intentionally split by responsibility. Mathematical operators are not stored in validation modules, instrument effects are not embedded in the code generator, and receiver-side null tests do not alter the physical modulation generator.
+
+\section{Repository rules}
+The repository is maintained entirely in English. This applies to source code, comments, docstrings, tests, reports, monograph text, changelog entries, issue text, branch descriptions, and commit messages.
+
+The repository records implemented mechanisms, equations, measurements, test outcomes, explicit validation state, and reproducibility information. Unrequested model-authored interpretation is not inserted into technical artifacts. If interpretation is explicitly requested for inclusion, it is marked with the heading \textbf{INTERPRETATION}.
+
+The monograph is a maintained artifact, not a release note. Every meaningful change to operator definitions, code geometry, instrument modeling, reconstruction, validation, recurrence analysis, or data contracts must be reflected here together with corresponding source code and test changes.
+
+\section{Canonical constant}
+The canonical information/intention operator uses
+\begin{equation}
+\boxed{\kappaInfo=\frac{\ln 2}{24\pi}}
+\approx 0.009193150006360484.
+\label{eq:kappa}
+\end{equation}
+The value is a project constant. It is not a classifier coefficient and is not tuned against holdout data. The complex operator is
+\begin{equation}
+I_{\kappa}(\phi)=\kappaInfo e^{i\phi}.
+\label{eq:infoop}
+\end{equation}
+The canonical module is \texttt{operators/information.py}.
+
+\section{Validation vocabulary}
+The repository distinguishes the following statuses:
+\begin{description}
+\item[Implemented] the mechanism exists in executable code;
+\item[Tested] the implementation is exercised by automated tests;
+\item[Synthetic validation] a controlled generated dataset passes declared gates;
+\item[Instrument-aware synthetic validation] the generated signal is passed through the declared instrument forward model before reconstruction;
+\item[Blind synthetic holdout] decision thresholds are frozen before evaluation on a disjoint generated holdout set;
+\item[Real-data gate] an instrument-bound data contract and calibrated data product are processed by the same frozen protocol.
+\end{description}
+These terms state the exact verification layer and avoid collapsing different validation stages into one label.

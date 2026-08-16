@@ -1,0 +1,16 @@
+\chapter{Testing Strategy}
+\section{Numerical invariants}
+Tests cover finite outputs, exact dimensional contracts, T36 channel count, canonical $\kappa$, scalar/vector equivalence, covariance positivity, Gram conditioning, and deterministic seed behavior.
+
+\section{Operator tests}
+Each operator must support direct unit testing independent of the complete telescope benchmark. In particular, the information operator test verifies
+\begin{equation}
+|I_{\kappa}(\phi)|=\kappaInfo
+\end{equation}
+for finite phases.
+
+\section{Integration tests}
+Integration tests instantiate the unified field, project to T36, pass source mixtures through the instrument model, reconstruct amplitudes, and validate shapes and finite results. Blind gates run with fixed split definitions and deterministic seeds.
+
+\section{Regression tests}
+Regression tests retain V2--V6 behavior during package migration. A modular refactor is not complete if the import layout changes but benchmark or test outcomes silently diverge.

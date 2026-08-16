@@ -1,0 +1,12 @@
+\chapter{Data Contracts}
+\section{Canonical spectral contract}
+A spectral data packet contains at minimum flux and wavelength arrays. Flux can be two-dimensional $(T,B)$ or batched three-dimensional $(N,T,B)$. The wavelength axis must match the spectral dimension. Optional fields include variance, bad-pixel mask, timestamps, instrument metadata, and provenance metadata.
+
+\section{Variance status}
+If variance is supplied, its shape and positivity are validated. If it is absent, the packet explicitly records that the noise model is estimated rather than known. Missing uncertainty information is not silently replaced with a claim of measured variance.
+
+\section{FITS adapter}
+The optional FITS loader is a boundary adapter into the same validated contract. FITS loading is not a separate reconstruction path. Once loaded, the data object must satisfy the same shape, mask, variance, timestamp, and metadata checks as in-memory arrays.
+
+\section{NOEMA projection}
+The canonical package includes a narrow T36 projection hook. It accepts an explicit axis of length 36 and moves that axis to the canonical final position. The function does not synthesize missing channels and fails if no 36-channel axis is supplied.

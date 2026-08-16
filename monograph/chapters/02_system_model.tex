@@ -1,0 +1,30 @@
+\chapter{System Model}
+\section{Source mixture}
+For $J$ source components, the pre-instrument spectral field is written
+\begin{equation}
+x(t,\lambda)=\sum_{j=1}^{J}a_j T_j(\lambda)C_j(t,\lambda),
+\label{eq:source-mixture}
+\end{equation}
+where $T_j(\lambda)$ is the source template, $a_j$ is its amplitude, and $C_j(t,\lambda)$ is the source-specific modulation code. The code is generated from a finite-dimensional phase trajectory rather than from a free random mask.
+
+A static unmixing reference uses time-averaged continuum-removed spectra and known templates. The coded receiver additionally uses temporal structure carried by $C_j$.
+
+\section{Observation operator}
+The instrument observation is
+\begin{equation}
+y(t,\lambda)=\instop_t\left[x(t,\lambda)\right]+n(t,\lambda),
+\label{eq:observation}
+\end{equation}
+with a calibrated receiver model $\calinst$ and an unknown realization-specific residual $\Delta\instop$:
+\begin{equation}
+\instop=\calinst+\Delta\instop.
+\end{equation}
+The receiver is allowed to know calibratable response parameters but is not given the exact random jitter, gain trajectory, or noise realization used to generate an observation.
+
+\section{Inverse problem}
+For a stacked observation vector $\mathbf y$, calibrated source basis $B$, source amplitudes $\mathbf a$, and noise $\mathbf n$,
+\begin{equation}
+\mathbf y=B\mathbf a+\mathbf n.
+\label{eq:linear-system}
+\end{equation}
+The project therefore contains both a modulation problem and an inverse problem. The modulation problem defines separable source trajectories. The inverse problem estimates amplitudes after instrument transformation and nuisance removal.

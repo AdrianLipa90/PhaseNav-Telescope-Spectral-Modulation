@@ -1,0 +1,36 @@
+\chapter{T36 Modulation Geometry}
+\section{State space}
+The channel phase state is
+\begin{equation}
+\Phi_j(t)=\left[\phi_{j,1}(t),\ldots,\phi_{j,36}(t)\right]\in\Tthirtysix.
+\end{equation}
+The corresponding complex field keeps amplitude as well as phase. The project therefore does not define the full state by a single scalar coherence measure.
+
+\section{Spectral windows}
+A bank of 36 normalized Gaussian windows $W_k(\lambda)$ maps the T36 field into spectral bands. For $B$ spectral samples,
+\begin{equation}
+\sum_{k=1}^{36}W_k(\lambda_b)=1
+\end{equation}
+for each band $b$ after normalization. The current contract requires at least 144 spectral samples for the canonical 36-window representation.
+
+\section{Code construction}
+The projected real code is computed from the normalized complex field:
+\begin{equation}
+\widetilde C_j(t,b)=\sum_{k=1}^{36}\Re\left[\frac{U_j(t,k)}{\kappaInfo}\right]W_k(b).
+\end{equation}
+The temporal mean is removed and each source code is normalized by its root-mean-square magnitude:
+\begin{equation}
+C_j=\frac{\widetilde C_j-\langle\widetilde C_j\rangle_t}{\sqrt{\langle(\widetilde C_j-\langle\widetilde C_j\rangle_t)^2\rangle_t}}.
+\end{equation}
+Division by $\kappaInfo$ at this numerical stage changes conditioning only; it does not replace the canonical information operator in the field definition.
+
+\section{Code separability metrics}
+For two source codes $C_i$ and $C_j$, the mean temporal-spectral correlation is
+\begin{equation}
+\rho_{ij}=\frac{1}{TB}\sum_{t,b}C_i(t,b)C_j(t,b).
+\end{equation}
+The code Gram matrix is
+\begin{equation}
+G_{ij}=\rho_{ij},
+\end{equation}
+and its condition number is recorded as a receiver stability diagnostic. Separability is measured after generation rather than imposed by an external orthogonalization transform.

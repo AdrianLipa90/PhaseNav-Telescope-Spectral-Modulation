@@ -1,0 +1,19 @@
+\chapter{Change-Control Rules}
+\section{Evidence preservation}
+Historical evidence packets are append-only with respect to their measured result. A later receiver improvement creates a new evidence packet; it does not rewrite the V5 or V6 result that motivated the change.
+
+\section{Monograph synchronization}
+A meaningful code change is complete only when the following are synchronized where applicable:
+\begin{enumerate}
+\item implementation;
+\item automated tests;
+\item benchmark or validation packet;
+\item provenance/manifest;
+\item changelog;
+\item monograph section and equations.
+\end{enumerate}
+
+\section{No silent fallbacks}
+Invalid shapes, non-finite arrays, singular or excessively ill-conditioned Gram matrices, invalid covariance, unsupported T36 dimensions, and malformed data contracts fail explicitly. A fallback that changes the mathematical problem must not be silently substituted.
+
+\appendix

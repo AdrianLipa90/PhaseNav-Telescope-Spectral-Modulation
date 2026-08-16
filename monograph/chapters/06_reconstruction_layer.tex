@@ -1,0 +1,29 @@
+\chapter{Reconstruction Layer}
+\section{Synchronous demodulation}
+After optional continuum removal and temporal centering, the per-band receiver solves
+\begin{equation}
+G_b\widehat{\mathbf x}_b=\mathbf r_b,
+\end{equation}
+where
+\begin{equation}
+(G_b)_{ij}=\sum_t C_i(t,b)C_j(t,b),
+\qquad
+(r_b)_i=\sum_t C_i(t,b)y(t,b).
+\end{equation}
+The batched implementation solves all bands with NumPy linear algebra and checks Gram conditioning before inversion.
+
+\section{Scalar reference}
+A scalar band-loop implementation is retained as a numerical-equivalence reference. It is not the production path. Vectorized and scalar outputs are compared to floating-point tolerance in tests and benchmarks.
+
+\section{Generalized least squares}
+With covariance $\Sigma_n$, the GLS estimator is
+\begin{equation}
+\widehat{\mathbf a}_{\rm GLS}=
+(B^{\dagger}\Sigma_n^{-1}B)^{-1}
+B^{\dagger}\Sigma_n^{-1}\mathbf y.
+\label{eq:gls}
+\end{equation}
+The covariance layer supports positive diagonal variance and regularized symmetric covariance matrices. Invalid or non-positive variance fails closed.
+
+\section{Static baseline}
+The principal uncoded baseline fits known continuum-removed source templates to the time-averaged observation. This is deliberately a strong reference: it uses all frames and the same source templates but not the temporal modulation identity.

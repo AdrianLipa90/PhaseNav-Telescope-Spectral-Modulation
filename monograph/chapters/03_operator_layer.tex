@@ -1,0 +1,67 @@
+\chapter{Operator Layer}
+\section{Sigma operator}
+The Sigma module stores the closed-loop phase invariant used by the unified modulation stack. The current numerical implementation evaluates a finite closed loop and returns a unit complex phase
+\begin{equation}
+\Sigma=e^{i\oint A\,d\ell}.
+\end{equation}
+The software contract requires finite inputs and rejects invalid loop parameters. Sigma enters the unified field multiplicatively and preserves phase.
+
+\section{Complex zeta modulation}
+Let $s$ denote the complex spectral coordinate and let $\{\rho_m\}$ be the finite zero set used by the implemented prototype. The finite-product operator is
+\begin{equation}
+Z(s)=\prod_{m=1}^{M}(s-\rho_m).
+\label{eq:zeta-product}
+\end{equation}
+The current zero list contains three complex coordinates with real part $1/2$. The implementation retains both amplitude and phase of $Z$. This is a deliberate difference from earlier magnitude-only prototypes.
+
+For numerical conditioning, the field is decomposed into
+\begin{equation}
+Z=Z_{\rm unit}\,A_Z,
+\qquad
+Z_{\rm unit}=\frac{Z}{|Z|},
+\end{equation}
+with normalized amplitude $A_Z$ scaled by its channel mean.
+
+\section{Temporal operator}
+The implemented temporal envelope uses a bounded exponential form derived from a one-dimensional spatial coordinate $x$:
+\begin{equation}
+\Theta(x,t)=\exp\left[-\frac12 v^2\nabla^2 x\,t\right],
+\label{eq:temporal}
+\end{equation}
+with exponent clipping to maintain finite numerical evaluation under stress input. The temporal field is normalized frame-wise before entering the unified modulation product.
+
+\section{Environmental plasma coupling}
+The environmental coupling module evaluates
+\begin{equation}
+\Lambda_{\rm plasma}=
+\frac{B^2}{\mu_0\rho c^2}\frac{1}{L^2}\,\mathcal R,
+\label{eq:plasma}
+\end{equation}
+where $B$ is magnetic-field magnitude, $\rho$ is density, $L$ is the declared length scale, and $\mathcal R$ is the channel resonance field. The software applies a bounded map before this factor enters the modulation product.
+
+$\Lambda_{\rm plasma}$ is kept separate from the V6 collective Kuramoto state $\LambdaK$. The distinction is structural in the codebase: \texttt{operators/plasma.py} contains the environmental term; \texttt{analysis/recurrence.py} contains collective-state calculations.
+
+\section{Harmonic carrier}
+The implemented harmonic carrier uses the frequency family
+\begin{equation}
+\{7.83,14.3,20.8,27.3,33.8\}\ \mathrm{Hz}.
+\end{equation}
+For channel $k$ and source $j$,
+\begin{equation}
+H_{j,k}(t)=\exp\left[i\left(2\pi f_{j,k}h_{j,k}t+\phi_{j,k}^{(0)}\right)\right],
+\end{equation}
+where the source label deterministically changes frequency and harmonic-order assignment. No Gram--Schmidt orthogonalization is applied to the generated source codes.
+
+\section{Unified operator field}
+The current complex T36 field is
+\begin{equation}
+U_j(t,k)=
+\Sigma_j\,
+Z_j(k)\,
+\Theta_j(t,k)\,
+\left[1+\Lambda_{{\rm plasma},j}(k)\right]\,
+I_{\kappa,j}(t,k)\,
+H_j(t,k).
+\label{eq:unified}
+\end{equation}
+The implementation preserves the complex field until the explicit T36 projection stage.

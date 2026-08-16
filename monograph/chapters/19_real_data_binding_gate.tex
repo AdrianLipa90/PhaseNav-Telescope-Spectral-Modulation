@@ -1,0 +1,19 @@
+\chapter{Real-Data Binding Gate}
+\section{Required inputs}
+A real-data execution requires flux, wavelength calibration, mask information, timestamps or exposure ordering, instrument metadata sufficient to instantiate a calibrated response, and uncertainty information when available.
+
+\section{Injection-recovery on measured backgrounds}
+The existing injection-recovery API can be applied to measured background data by injecting a known modulated source at the software boundary before the receiver. The injection amplitude grid, threshold calibration subset, and untouched evaluation subset must be declared before the final recovery curve is generated.
+
+\section{Frozen protocol}
+A real-data result packet should freeze:
+\begin{itemize}
+\item code generator version;
+\item instrument calibration version;
+\item data selection and masks;
+\item candidate source template;
+\item threshold calibration rule;
+\item negative-control set;
+\item evaluation metrics.
+\end{itemize}
+The same provenance machinery used by synthetic validation applies to this gate.

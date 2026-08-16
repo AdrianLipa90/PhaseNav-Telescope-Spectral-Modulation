@@ -1,0 +1,69 @@
+\chapter{Canonical Software Architecture}
+\section{Responsibility-oriented package}
+The canonical V5+ package is organized as follows.
+\begin{lstlisting}
+phasenav_telescope_v5/
+|-- operators/
+|   |-- information.py
+|   |-- zeta.py
+|   |-- sigma.py
+|   |-- temporal.py
+|   |-- plasma.py
+|   `-- harmonics.py
+|-- modulation/
+|   |-- unified_field.py
+|   |-- t36_projection.py
+|   `-- code_metrics.py
+|-- instrument/
+|   |-- forward_model.py
+|   |-- lsf.py
+|   |-- temporal_response.py
+|   |-- wavelength_jitter.py
+|   `-- noise.py
+|-- reconstruction/
+|   |-- synchronous.py
+|   |-- gls.py
+|   `-- covariance.py
+|-- validation/
+|   |-- negative_controls.py
+|   |-- threshold_calibration.py
+|   |-- holdout.py
+|   |-- injection_recovery.py
+|   |-- detector_quality.py
+|   `-- metrics.py
+|-- data/
+|   |-- fits_loader.py
+|   |-- noema_projection.py
+|   `-- contracts.py
+|-- provenance/
+|   |-- packet.py
+|   `-- manifest.py
+|-- analysis/
+|   |-- recurrence.py
+|   `-- equivalence_classes.py
+|-- receiver/
+|   |-- equivalence.py
+|   `-- nuisance_projection.py
+|-- benchmarks/
+|   |-- v3_unified.py
+|   `-- v4_instrument.py
+`-- tests/
+    `-- test_canonical_layout.py
+\end{lstlisting}
+
+\section{Legacy compatibility package}
+The earlier \texttt{phasenav\_telescope/} package is retained during migration to guarantee regression continuity. The canonical V5+ modules surface narrowly scoped functions from the tested implementation while future changes are added directly according to responsibility. This avoids a second monolithic \texttt{recurrence\_v7.py}-style growth path.
+
+\section{Extension rule}
+New functionality is placed according to the object it changes:
+\begin{itemize}
+\item new operator $\rightarrow$ \texttt{operators/};
+\item new code projection or geometry $\rightarrow$ \texttt{modulation/};
+\item new physical transfer effect $\rightarrow$ \texttt{instrument/};
+\item new inverse solver $\rightarrow$ \texttt{reconstruction/};
+\item new null or statistical gate $\rightarrow$ \texttt{validation/};
+\item new recurrence or identifiability decomposition $\rightarrow$ \texttt{analysis/};
+\item new quotient/nuisance-space receiver calculation $\rightarrow$ \texttt{receiver/};
+\item new input format $\rightarrow$ \texttt{data/};
+\item new evidence serialization $\rightarrow$ \texttt{provenance/}.
+\end{itemize}

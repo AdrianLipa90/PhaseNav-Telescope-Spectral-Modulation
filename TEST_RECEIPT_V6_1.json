@@ -1,0 +1,9 @@
+{
+  "canonical_package": "phasenav_telescope_v5",
+  "command": "python -m pytest -q",
+  "monograph_pages": 45,
+  "schema": "PHASENAV_TELESCOPE_TEST_RECEIPT_V6_1_MODULAR",
+  "status": "PASS",
+  "tests": "42/42 PASS",
+  "timestamp_utc": "2026-08-16T09:13:33.051772+00:00"
+}
