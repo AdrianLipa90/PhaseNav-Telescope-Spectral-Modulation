@@ -40,7 +40,7 @@
 \title{\textbf{PhaseNav Telescope Spectral Modulation}\\[0.5em]
 \Large Coded Spectral Separation, Instrument-Aware Reconstruction,\\
 Identifiability, Half-Duality, and Typed Vector Geometry\\[1.5em]
-\large Technical Monograph -- Vector Schema V2 Development Head}
+\large Technical Monograph -- Vector Schema V2 + Vector Algebra V2}
 \author{Adrian Lipa}
 \date{August 2026}
 
@@ -51,9 +51,9 @@ Identifiability, Half-Duality, and Typed Vector Geometry\\[1.5em]
 \begin{center}
 \begin{tabular}{ll}
 Canonical package & \texttt{phasenav\_telescope\_v5/}\\
-Current development head & PhaseNav Vector Schema V2\\
+Current development head & Vector Schema V2 + Vector Algebra V2\\
 Canonical information operator & $\kappa=\ln(2)/(24\pi)$\\
-Regression status & 65/65 PASS\\
+Regression status & 72/72 PASS\\
 Language & English\\
 \end{tabular}
 \end{center}
@@ -61,9 +61,9 @@ Language & English\\
 \clearpage
 
 \begin{abstract}
-PhaseNav Telescope Spectral Modulation is a coded spectral modulation and reconstruction system for separating weak source components in overlapping spectral observations. The system represents source-specific temporal-spectral modulation through a 36-channel phase state, applies a complex operator stack, propagates the resulting coded signal through an instrument-aware forward model, and reconstructs source amplitudes by synchronous and generalized least-squares methods. Statistical validation is separated from model development by disjoint train, calibration, and holdout partitions. Negative controls, injection-recovery, receiver-relative nulls, recurrence decomposition, identifiability analysis, complementary-pair feasibility, exact cyclic arithmetic, provenance packets, and typed vector geometry are treated as first-class repository components.
+PhaseNav Telescope Spectral Modulation is a coded spectral modulation and reconstruction system for separating weak source components in overlapping spectral observations. The system represents source-specific temporal-spectral modulation through a 36-channel phase state, applies a complex operator stack, propagates the resulting coded signal through an instrument-aware forward model, and reconstructs source amplitudes by synchronous and generalized least-squares methods. Statistical validation is separated from model development by disjoint train, calibration, and holdout partitions. Negative controls, injection-recovery, receiver-relative nulls, recurrence decomposition, identifiability analysis, complementary-pair feasibility, exact cyclic arithmetic, provenance packets, typed vector geometry, and the completed pair-space operator algebra are treated as first-class repository components.
 
-The current architecture covers development stages V1 through V8-A and PhaseNav Vector Schema V2. V6 decomposed temporal recurrence into collective-field, microstate, pre-instrument, post-instrument, and receiver-quotient components. V7 localized same-polarity observational equivalences across the instrument path. V8-A introduced a falsification-first complementary-pair probe and exact cyclic shift audit. Vector Schema V2 preserves the canonical 36-dimensional phase core while exposing independently typed pair, involution, recurrence, arithmetic, and instrument-transform subspaces. These subspaces are not flattened by default, and exact arithmetic coordinates remain epistemically separated from measured or derived coordinates. The canonical information/intention operator is
+The development trajectory is V1 vectorized detection, V2 coded source separation, V3 unified complex modulation, V4 instrument-aware propagation, V5 frozen-threshold validation and data/provenance contracts, V6 recurrence and receiver-quotient decomposition, V7 localization of same-polarity observational equivalence to the instrument layer, V8-A falsification-first half-duality pair geometry plus exact cyclic arithmetic, and finally PhaseNav Vector Schema V2 with Vector Algebra V2. The current schema preserves the canonical 36-dimensional phase core while exposing independently typed pair, involution, recurrence, arithmetic, and instrument-transform subspaces. The completed linear algebra provides the pair swap involution, symmetric/antisymmetric eigenspaces, complementary projectors, inverse analysis/synthesis, and norm preservation. Exact arithmetic coordinates remain epistemically separated from measured or derived coordinates. The canonical information/intention operator is
 \[
 \boxed{\kappa=\frac{\ln 2}{24\pi}}.
 \]
