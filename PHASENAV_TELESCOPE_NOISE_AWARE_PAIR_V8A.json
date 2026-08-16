@@ -1,0 +1,34 @@
+{
+  "schema": "PHASENAV_TELESCOPE_NOISE_AWARE_PAIR_V8A",
+  "status": "NOISE_AWARE_PARTIAL_RECOVERY_FAIL_CLOSED",
+  "promotion_status": "CANDIDATE_NOT_PROMOTED",
+  "shift_reveal_gate": "NOT_OPEN",
+  "v7_shift_labels_used": false,
+  "frozen_criteria": {
+    "win_fraction_min": 0.8,
+    "median_ratio_max_exclusive": 1.0
+  },
+  "method": {
+    "pairing": "FROZEN_INTERLEAVED_V8A",
+    "noise_model": "CURRENT_SYNTHETIC_SPECTROGRAPH_PROFILE",
+    "variance_propagation": "DELTA_METHOD_FOR_LOG_GAIN_RATIO",
+    "debiased_energy": "max(h^2-Var(h),0)",
+    "reliability_weight": "1/(1+Var(h))",
+    "bad_pixel_policy": "exclude pairs touching declared bad channels"
+  },
+  "summary": {
+    "n": 160,
+    "win_fraction": 0.78125,
+    "median_ratio": 0.8676372565979265,
+    "min_ratio": 0.17735559317496866,
+    "max_ratio": 2.8092666930252967,
+    "pass": false
+  },
+  "per_profile": {
+    "ideal": {"n": 40, "win_fraction": 1.0, "median_ratio": 0.8879785632248427, "min_ratio": 0.5138304566589422, "max_ratio": 0.9879837482888383, "pass": true},
+    "baseline": {"n": 40, "win_fraction": 0.65, "median_ratio": 0.8937484917122043, "min_ratio": 0.34651883628650393, "max_ratio": 1.8333747787466832, "pass": false},
+    "low_noise": {"n": 40, "win_fraction": 0.8, "median_ratio": 0.8278885444232101, "min_ratio": 0.49432990341305366, "max_ratio": 1.597475119175909, "pass": true},
+    "stress": {"n": 40, "win_fraction": 0.675, "median_ratio": 0.8099032007964005, "min_ratio": 0.17735559317496866, "max_ratio": 2.8092666930252967, "pass": false}
+  },
+  "claim_boundary": "The statistic is derived from the current synthetic detector noise model and is not fitted to V7 shifts. Failure does not falsify the deterministic pair geometry; it keeps the shift-reveal gate closed."
+}
