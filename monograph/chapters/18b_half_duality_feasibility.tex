@@ -111,9 +111,28 @@ A follow-up ablation localized the current synthetic-model limitation. With the 
 
 Machine-readable evidence: \path{PHASENAV_TELESCOPE_HALF_DUALITY_ROBUSTNESS_V8A.json}. Executable implementation: \path{phasenav_telescope/robustness_v8a.py}. The full regression suite after the robustness and ablation additions records \texttt{79/79 PASS}.
 
-\section{Status and next gate}
-The current status is \texttt{ROBUSTNESS\_PARTIAL\_PASS\_NOISE\_LIMITED} with promotion status \texttt{CANDIDATE\_NOT\_PROMOTED}. The implemented probe establishes a frozen pair geometry, null bank, deterministic robustness, and a synthetic noise-limited failure mode. It does not assert a canonical identification between telescope T36 and the Secret-of-a-Half theta state.
+\section{Detector-noise-aware pair statistic}
+The next statistic was fixed from the existing synthetic detector model rather than tuned to the V7 shifts. For pair log-gain coordinate
+\begin{equation}
+h_{ab}=\log\frac{|y_a|}{|y_b|},
+\end{equation}
+the detector covariance $C$ is propagated by the first-order delta method,
+\begin{equation}
+V_{ab}\approx\frac{C_{aa}}{|y_a|^2}+\frac{C_{bb}}{|y_b|^2}-\frac{2C_{ab}}{|y_a||y_b|}.
+\end{equation}
+The noise-aware energy and reliability weight are
+\begin{equation}
+q_{ab}=\max(h_{ab}^2-V_{ab},0),\qquad w_{ab}=\frac{1}{1+V_{ab}}.
+\end{equation}
+The pair defect averages the reliability-weighted $q_{ab}$ values over time and then over the same frozen pairing. Pairs touching channels declared bad by detector metadata are omitted. No V7 shift label enters this construction.
 
-The next gate is to determine whether a detector-noise-aware statistic can recover pair-geometry discrimination without changing the frozen pairing or fitting to V7 shift labels. Until that gate passes, the previously observed shifts are not re-opened as V8-A analysis targets.
+Across the same 160 source/profile/seed stochastic configurations, the noise-aware statistic produced aggregate win fraction $0.78125$ and median interleaved-to-shifted ratio approximately $0.86764$. The median criterion therefore passed, but the frozen win-fraction threshold $0.80$ was missed. Profile results were: ideal $1.00$ PASS, baseline $0.65$ FAIL, low-noise $0.80$ PASS, and stress $0.675$ FAIL. The result is recorded as \texttt{NOISE\_AWARE\_PARTIAL\_RECOVERY\_FAIL\_CLOSED}. The threshold was not modified after observing the result.
+
+Machine-readable evidence: \path{PHASENAV_TELESCOPE_NOISE_AWARE_PAIR_V8A.json}. Executable implementation: \path{phasenav_telescope/noise_aware_pair_v8a.py}. The full regression suite after this integration records \texttt{85/85 PASS}.
+
+\section{Status and next gate}
+The current status is \texttt{NOISE\_AWARE\_PARTIAL\_RECOVERY\_FAIL\_CLOSED} with promotion status \texttt{CANDIDATE\_NOT\_PROMOTED}. The deterministic pair geometry remains robust in the tested synthetic axes, while the stochastic detector gate remains unpassed. This does not assert a canonical identification between telescope T36 and the Secret-of-a-Half theta state.
+
+The detector-noise-aware statistic has now been tested and did not pass the frozen stochastic gate. Further estimator tuning on the same synthetic realizations is not used as a promotion path. The next admissible gate requires an independently calibrated detector-noise model or a separately preregistered multi-exposure test. Until such independent evidence passes the frozen criterion, the previously observed shifts are not re-opened as V8-A analysis targets.
 
 Executable implementation: \path{phasenav_telescope/half_duality_v8a.py}. Canonical modular surface: \path{phasenav_telescope_v5/analysis/half_duality.py}. Machine-readable feasibility evidence: \path{PHASENAV_TELESCOPE_HALF_DUALITY_FEASIBILITY_V8A.json}.
