@@ -1,7 +1,8 @@
 import numpy as np
 from phasenav_telescope.robustness_v8a import (
     WIN_FRACTION_THRESHOLD, pair_ratio, summarize, frame_count_axis,
-    deterministic_instrument_axis, stochastic_instrument_axis, robustness_packet,
+    deterministic_instrument_axis, stochastic_instrument_axis,
+    stochastic_ablation_axis, robustness_packet,
 )
 from phasenav_telescope.unified_modulation import unified_operator_field
 
@@ -29,6 +30,13 @@ def test_stochastic_axis_is_explicitly_profiled():
     assert set(a["per_profile"]) == {"ideal","baseline","low_noise","stress"}
     assert a["per_profile"]["ideal"]["pass"]
 
+def test_stochastic_ablation_localizes_model_noise_limit():
+    a=stochastic_ablation_axis(n_sources=2,n_frames=64,seeds=(7,31))
+    assert a["per_profile"]["jitter_only"]["pass"]
+    assert a["per_profile"]["gain_only"]["pass"]
+    assert a["per_profile"]["noise_uncorrelated"]["pass"] is False
+    assert a["classification"] == "MODEL_NOISE_LIMITED"
+
 def test_full_packet_is_fail_closed_and_blind_to_v7_shifts():
     p=robustness_packet()
     assert p["v7_shift_labels_used"] is False
@@ -37,4 +45,5 @@ def test_full_packet_is_fail_closed_and_blind_to_v7_shifts():
     assert p["axes"]["operator_perturbation"]["summary"]["pass"]
     assert p["axes"]["deterministic_instrument_resolution"]["summary"]["pass"]
     assert p["axes"]["stochastic_instrument"]["summary"]["pass"] is False
-    assert p["status"] == "ROBUSTNESS_PARTIAL_PASS_STOCHASTIC_FAIL"
+    assert p["status"] == "ROBUSTNESS_PARTIAL_PASS_NOISE_LIMITED"
+    assert p["axes"]["stochastic_ablation"]["classification"] == "MODEL_NOISE_LIMITED"
