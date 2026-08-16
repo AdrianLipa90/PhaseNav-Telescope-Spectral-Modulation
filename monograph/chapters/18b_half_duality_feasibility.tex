@@ -1,0 +1,61 @@
+\chapter{V8-A Half-Duality Pair-Geometry Feasibility}
+\section{Scope}
+V8-A introduces a falsification-first probe derived from the complementary-pair geometry used in the Secret-of-a-Half PhaseNav construction. The telescope code generator is not modified in this stage. The probe is evaluated independently of the V7 shift labels, and the result is recorded as \texttt{CANDIDATE\_NOT\_PROMOTED}.
+
+The reference Secret-of-a-Half construction uses eighteen interleaved complementary pairs in thirty-six dimensions. V8-A therefore freezes the telescope pairing
+\begin{equation}
+\mathcal P_{\mathrm{int}}=\{(0,1),(2,3),\ldots,(34,35)\}
+\end{equation}
+before evaluating V7 shift classes.
+
+\section{Radial pair defect}
+For a complex telescope field $F(t,k)$ and a perfect matching $\mathcal P$, define
+\begin{equation}
+C_T(F;\mathcal P)=\frac{1}{18}\sum_{(a,b)\in\mathcal P}\left\langle
+\log^2\frac{|F(t,a)|}{|F(t,b)|}
+\right\rangle_t.
+\end{equation}
+This quantity uses pairwise gain ratios and is invariant under a common nonzero multiplicative gain applied to both members of a pair.
+
+The telescope quantity $C_T$ is not identified with the Secret-of-a-Half theta closure identity. It is a separate probe using the same complementary-pair form.
+
+\section{Null bank}
+The frozen interleaved pairing is compared against three deterministic controls:
+\begin{enumerate}
+\item shifted nearest-neighbour pairing $\{(1,2),(3,4),\ldots,(35,0)\}$;
+\item half-offset pairing $\{(k,k+18)\}_{k=0}^{17}$;
+\item reversed pairing $\{(k,35-k)\}_{k=0}^{17}$.
+\end{enumerate}
+Each source is additionally compared with 512 deterministic random perfect matchings generated from a frozen source-specific seed.
+
+\section{Multi-source result}
+The current unified field was evaluated for all eight supported source labels using 128 frames. The frozen interleaved pairing produced a lower radial defect than the shifted nearest-neighbour control in all eight cases.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Source & $C_{\rm int}$ & $C_{\rm shift}$ & random-null $z$\\
+\midrule
+0 & 0.3391 & 0.6600 & -3.747\\
+1 & 0.8254 & 0.8817 & -2.988\\
+2 & 0.7142 & 0.7863 & -3.306\\
+3 & 0.4426 & 0.5102 & -3.617\\
+4 & 0.4268 & 0.4646 & -3.740\\
+5 & 0.4939 & 0.6206 & -3.567\\
+6 & 1.6606 & 1.6808 & -3.187\\
+7 & 0.4486 & 0.7109 & -4.106\\
+\bottomrule
+\end{tabular}
+\caption{V8-A frozen pair geometry against the nearest-neighbour and random perfect-matching controls.}
+\end{table}
+
+\section{Rejected direct involution}
+A separate feasibility check tested the naive spectral-index reflection $k\mapsto35-k$ as a candidate involution of the complete unified field. The measured relative covariance defect was approximately $1.41$, with negligible complex overlap. This candidate is therefore not used as the telescope half-duality operator.
+
+\section{Status and next gate}
+The current status is \texttt{CANDIDATE\_NOT\_PROMOTED}. The implemented probe establishes a frozen pair geometry and falsification bank only. It does not assert a canonical identification between telescope T36 and the Secret-of-a-Half theta state.
+
+The next gate is robustness across frame counts, spectral resolutions, instrument profiles, and bounded perturbations of the unified operator parameters before any V7 shift labels are used as analysis targets.
+
+Executable implementation: \texttt{phasenav\_telescope/half\_duality\_v8a.py}. Canonical modular surface: \texttt{phasenav\_telescope\_v5/analysis/half\_duality.py}. Machine-readable evidence: \texttt{PHASENAV\_TELESCOPE\_HALF\_DUALITY\_FEASIBILITY\_V8A.json}.
