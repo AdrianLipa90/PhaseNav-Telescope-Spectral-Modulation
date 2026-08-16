@@ -1,24 +1,24 @@
 \chapter{Repository File Responsibilities}
 \section*{Operators}
-\texttt{information.py} owns the canonical $\kappa$ operator. \texttt{zeta.py}, \texttt{sigma.py}, \texttt{temporal.py}, \texttt{plasma.py}, and \texttt{harmonics.py} own independent components of the unified field.
+\path{information.py} owns the canonical $\kappa$ operator. \path{zeta.py}, \path{sigma.py}, \path{temporal.py}, \path{plasma.py}, and \path{harmonics.py} own independent components of the unified field.
 
 \section*{Modulation}
-\texttt{unified\_field.py} composes the operator field. \texttt{t36\_projection.py} maps the field to a finite spectral code. \texttt{code\_metrics.py} evaluates correlation and Gram conditioning.
+\path{unified_field.py} composes the operator field. \path{t36_projection.py} maps the field to a finite spectral code. \path{code_metrics.py} evaluates correlation and Gram conditioning.
 
 \section*{Instrument}
-\texttt{forward\_model.py} composes the calibrated and stochastic instrument transformations. The remaining modules expose LSF, temporal response, wavelength shift, and noise-profile responsibilities separately.
+\path{forward_model.py} composes the calibrated and stochastic instrument transformations. The remaining modules expose LSF, temporal response, wavelength shift, and noise-profile responsibilities separately.
 
 \section*{Reconstruction}
-\texttt{synchronous.py} contains coded demodulation and static baselines. \texttt{gls.py} contains generalized least squares. \texttt{covariance.py} validates and regularizes covariance inputs.
+\path{synchronous.py} contains coded demodulation and static baselines. \path{gls.py} contains generalized least squares. \path{covariance.py} validates and regularizes covariance inputs.
 
 \section*{Validation}
 Null transformations, threshold calibration, holdout execution, injection-recovery, quality gates, and raw metrics are separate modules to prevent threshold logic from becoming embedded in the detector implementation.
 
 \section*{Analysis}
-\texttt{analysis/recurrence.py} measures state recurrence and \texttt{analysis/equivalence\_classes.py} stores structured equivalence signatures. \texttt{analysis/identifiability.py} exposes the V7 operator/instrument localization. \texttt{analysis/half\_duality.py} exposes the frozen V8-A complementary-pair probe. \texttt{analysis/shift\_arithmetic.py} exposes exact cyclic arithmetic without promoting it to a physical mechanism. \texttt{analysis/vector\_schema.py} owns the typed Vector Schema V2 public contract and \texttt{analysis/vector\_algebra.py} exposes the completed pair-space linear algebra.
+\path{analysis/recurrence.py} measures state recurrence and \path{analysis/equivalence_classes.py} stores structured equivalence signatures. \path{analysis/identifiability.py} exposes the V7 operator/instrument localization. \path{analysis/half_duality.py} exposes the frozen V8-A complementary-pair probe. \path{analysis/shift_arithmetic.py} exposes exact cyclic arithmetic without promoting it to a physical mechanism. \path{analysis/vector_schema.py} owns the typed Vector Schema V2 public contract and \path{analysis/vector_algebra.py} exposes the completed pair-space linear algebra.
 
 \section*{Receiver}
-\texttt{receiver/equivalence.py} measures quotient geometry at the receiver boundary. \texttt{receiver/nuisance\_projection.py} owns nuisance residualization.
+\path{receiver/equivalence.py} measures quotient geometry at the receiver boundary. \path{receiver/nuisance_projection.py} owns nuisance residualization.
 
 \section*{Regression-compatible implementation}
-The corresponding tested implementation modules remain under \texttt{phasenav\_telescope/} during migration. Their presence is a compatibility mechanism; the canonical responsibility map above defines the public architecture and extension boundary.
+The corresponding tested implementation modules remain under \path{phasenav_telescope/} during migration. Their presence is a compatibility mechanism; the canonical responsibility map above defines the public architecture and extension boundary.
