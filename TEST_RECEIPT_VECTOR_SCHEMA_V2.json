@@ -1,0 +1,9 @@
+{
+  "schema": "PHASENAV_VECTOR_SCHEMA_V2_TEST_RECEIPT",
+  "status": "PASS",
+  "tests": "65/65 PASS",
+  "command": "python -m pytest -q",
+  "scope": "V1-V8A regression plus PhaseNav Vector Schema V2 tests",
+  "architecture": "36D_CORE_PLUS_TYPED_RELATIONAL_SUBSPACES",
+  "flattening_policy": "FORBIDDEN_BY_DEFAULT"
+}
