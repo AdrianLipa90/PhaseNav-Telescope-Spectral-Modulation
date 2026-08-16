@@ -37,24 +37,30 @@ The existing V8-A scalar defect is the quadratic reduction
 \begin{equation}
 C_T=\frac1{18}\sum_{k=0}^{17}\langle h_k^2\rangle_t.
 \end{equation}
-The vector therefore retains information discarded by the scalar reduction.
 
-\section{Involution eigenbasis}
-For each frozen pair $(F_{k,+},F_{k,-})$, define
+\section{Involution eigenbasis and completed algebra}
+For each pair $(F_{k,+},F_{k,-})$, define
 \begin{align}
 S_k&=\frac{F_{k,+}+F_{k,-}}{\sqrt2},\\
 A_k&=\frac{F_{k,+}-F_{k,-}}{\sqrt2}.
 \end{align}
-Under member swap $X$, these coordinates satisfy
+Let $X$ exchange the two members of every pair. Then
 \begin{equation}
-XS_k=S_k,\qquad XA_k=-A_k.
+X^2=I,\qquad XS_k=S_k,\qquad XA_k=-A_k.
 \end{equation}
-Hence the pair space decomposes into explicit $+1$ and $-1$ eigenspaces,
+The corresponding projectors are
 \begin{equation}
-\mathcal V_{\rm sym}=\left(S_0,\ldots,S_{17}\right),\qquad
-\mathcal V_{\rm anti}=\left(A_0,\ldots,A_{17}\right).
+P_+=\frac{I+X}{2},\qquad P_-=\frac{I-X}{2},
 \end{equation}
-This decomposition is algebraic and is derived directly from the input field and frozen matching.
+and satisfy
+\begin{equation}
+P_+^2=P_+,\quad P_-^2=P_-,\quad P_+P_-=0,\quad P_++P_-=I.
+\end{equation}
+The pair transform $\mathcal A_{\rm pair}:F\mapsto(S,A)$ is inverted by $\mathcal S_{\rm pair}:(S,A)\mapsto F$ and preserves the Hermitian norm,
+\begin{equation}
+\|F\|^2=\|S\|^2+\|A\|^2.
+\end{equation}
+This completes the linear operator algebra required by Vector Schema V2. Recurrence, exact arithmetic and instrument subvectors remain typed metrics and are not promoted into the linear operator algebra.
 
 \section{Recurrence and identifiability subvector}
 V6 and V7 provide the ordered measured subvector
@@ -63,7 +69,6 @@ V6 and V7 provide the ordered measured subvector
 [D_R,D_\Psi,D_\epsilon,D_{\dot\epsilon},D_W,D_Z,D_\tau,D_H,
 \rho_{\rm pre},\rho_{\rm post},\rho_{\rm recv}].
 \end{equation}
-The schema records these coordinates as \texttt{MEASURED\_DERIVED} and does not mix them with exact arithmetic coordinates.
 
 \section{Exact cyclic-arithmetic subvector}
 For a shift $\Delta$ on a cycle of modulus $N$, define
@@ -72,40 +77,15 @@ For a shift $\Delta$ on a cycle of modulus $N$, define
 [\Delta\bmod N,-\Delta\bmod N,\gcd(\Delta,N),v_2(\Delta),
 \operatorname{prime}(\Delta),\operatorname{unit}_N(\Delta),N].
 \end{equation}
-These coordinates are marked \texttt{EXACT}. Their inclusion does not assert a causal or physical prime-generation mechanism.
+These coordinates are marked \texttt{EXACT}; no causal or physical prime-generation mechanism is asserted.
 
 \section{Instrument-transform subvector}
 The instrument layer is represented by
 \begin{equation}
 \mathcal V_{\rm inst}=
 [\rho_{\rm pre},\rho_{\rm post},\Delta\rho,
-C_T^{\rm pre},C_T^{\rm post},\Delta C_T],
+C_T^{\rm pre},C_T^{\rm post},\Delta C_T].
 \end{equation}
-with
-\begin{equation}
-\Delta\rho=\rho_{\rm post}-\rho_{\rm pre},\qquad
-\Delta C_T=C_T^{\rm post}-C_T^{\rm pre}.
-\end{equation}
-This subvector records a transformation through the instrument rather than only an endpoint state.
 
-\section{Epistemic typing and provenance}
-Each subvector carries an explicit epistemic status and provenance string. The current statuses are:
-\begin{center}
-\begin{tabular}{lll}
-\toprule
-Subspace & Dimension & Status\\
-\midrule
-core phase & 36 & DERIVED\_EXACT\_FROM\_INPUT\\
-pair log-gain & 18 & DERIVED\_EXACT\_FROM\_INPUT\\
-symmetric involution & 18 complex & DERIVED\_EXACT\_FROM\_INPUT\\
-antisymmetric involution & 18 complex & DERIVED\_EXACT\_FROM\_INPUT\\
-recurrence/identifiability & 11 & MEASURED\_DERIVED\\
-cyclic arithmetic & 7 & EXACT\\
-instrument transform & 6 & MEASURED\_DERIVED\\
-\bottomrule
-\end{tabular}
-\end{center}
-Exact and measured coordinates therefore remain distinguishable in every packet.
-
-\section{Executable contract}
-The normative machine-readable specification is \texttt{PHASENAV\_VECTOR\_SCHEMA\_V2.json}. The executable implementation is \texttt{phasenav\_telescope/vector\_schema\_v2.py}, with canonical public surface \texttt{phasenav\_telescope\_v5/analysis/vector\_schema.py}. The regression suite after introduction of the schema records \texttt{65/65 PASS}.
+\section{Epistemic typing and executable contract}
+Exact and measured coordinates retain distinct epistemic status. The normative schema is \texttt{PHASENAV\_VECTOR\_SCHEMA\_V2.json}. The schema implementation is \texttt{phasenav\_telescope/vector\_schema\_v2.py}. The completed algebra is \texttt{phasenav\_telescope/vector\_algebra\_v2.py}, exposed canonically by \texttt{phasenav\_telescope\_v5/analysis/vector\_algebra.py}. The full regression suite after algebra completion records \texttt{72/72 PASS}.
