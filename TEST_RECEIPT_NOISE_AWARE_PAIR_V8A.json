@@ -1,0 +1,10 @@
+{
+  "schema": "PHASENAV_TELESCOPE_TEST_RECEIPT_NOISE_AWARE_PAIR_V8A",
+  "status": "PASS",
+  "tests": "85/85 PASS",
+  "command": "python -m pytest -q",
+  "scope": "V1-Vector Algebra V2 regression plus V8-A robustness, stochastic ablation, and detector-noise-aware pair statistic",
+  "noise_aware_status": "NOISE_AWARE_PARTIAL_RECOVERY_FAIL_CLOSED",
+  "promotion_status": "CANDIDATE_NOT_PROMOTED",
+  "shift_reveal_gate": "NOT_OPEN"
+}
