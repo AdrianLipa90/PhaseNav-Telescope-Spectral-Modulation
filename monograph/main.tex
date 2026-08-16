@@ -40,7 +40,7 @@
 \title{\textbf{PhaseNav Telescope Spectral Modulation}\\[0.5em]
 \Large Coded Spectral Separation, Instrument-Aware Reconstruction,\\
 Identifiability, Half-Duality, and Typed Vector Geometry\\[1.5em]
-\large Technical Monograph -- V8-A Robustness + Vector Schema/Algebra V2}
+\large Technical Monograph -- V8-A Noise-Aware Robustness + Vector Schema/Algebra V2}
 \author{Adrian Lipa}
 \date{August 2026}
 
@@ -51,9 +51,9 @@ Identifiability, Half-Duality, and Typed Vector Geometry\\[1.5em]
 \begin{center}
 \begin{tabular}{ll}
 Canonical package & \texttt{phasenav\_telescope\_v5/}\\
-Current development head & V8-A Pair-Geometry Robustness\\
+Current development head & V8-A Noise-Aware Pair Robustness\\
 Canonical information operator & $\kappa=\ln(2)/(24\pi)$\\
-Regression status & 79/79 PASS\\
+Regression status & 85/85 PASS\\
 Language & English\\
 \end{tabular}
 \end{center}
@@ -63,7 +63,7 @@ Language & English\\
 \begin{abstract}
 PhaseNav Telescope Spectral Modulation is a coded spectral modulation and reconstruction system for separating weak source components in overlapping spectral observations. The system represents source-specific temporal-spectral modulation through a 36-channel phase state, applies a complex operator stack, propagates the resulting coded signal through an instrument-aware forward model, and reconstructs source amplitudes by synchronous and generalized least-squares methods. Statistical validation is separated from model development by disjoint train, calibration, and holdout partitions. Negative controls, injection-recovery, receiver-relative nulls, recurrence decomposition, identifiability analysis, complementary-pair feasibility, exact cyclic arithmetic, typed vector geometry, completed pair-space operator algebra, and preregistered robustness testing are treated as first-class repository components.
 
-The development trajectory is V1 vectorized detection, V2 coded source separation, V3 unified complex modulation, V4 instrument-aware propagation, V5 frozen-threshold validation and data/provenance contracts, V6 recurrence and receiver-quotient decomposition, V7 localization of same-polarity observational equivalence to the instrument layer, V8-A falsification-first half-duality pair geometry plus exact cyclic arithmetic, and PhaseNav Vector Schema V2 with Vector Algebra V2. The current V8-A robustness gate was frozen before re-use of V7 shift labels. Field/frame-count, bounded operator-perturbation, and deterministic instrument-resolution axes pass the frozen criterion, while the full stochastic detector axis does not. Synthetic-path ablation localizes the current limitation to detector noise rather than jitter or gain drift; the repository records this only as \texttt{MODEL\_NOISE\_LIMITED}. The candidate therefore remains unpromoted and the shift-reveal gate remains closed. The canonical information/intention operator is
+The development trajectory is V1 vectorized detection, V2 coded source separation, V3 unified complex modulation, V4 instrument-aware propagation, V5 frozen-threshold validation and data/provenance contracts, V6 recurrence and receiver-quotient decomposition, V7 localization of same-polarity observational equivalence to the instrument layer, V8-A falsification-first half-duality pair geometry plus exact cyclic arithmetic, and PhaseNav Vector Schema V2 with Vector Algebra V2. The current V8-A robustness gate was frozen before re-use of V7 shift labels. Field/frame-count, bounded operator-perturbation, and deterministic instrument-resolution axes pass the frozen criterion, while the full stochastic detector axis does not. Synthetic-path ablation localizes the current limitation to detector noise rather than jitter or gain drift; the repository records this only as \texttt{MODEL\_NOISE\_LIMITED}. A detector-noise-aware statistic derived from the same synthetic noise model improves the aggregate stochastic median pair ratio, but its win fraction is $0.78125$, below the frozen $0.80$ gate. The candidate therefore remains unpromoted and the shift-reveal gate remains closed. The canonical information/intention operator is
 \[
 \boxed{\kappa=\frac{\ln 2}{24\pi}}.
 \]
