@@ -1,87 +1,61 @@
 {
-  "schema": "PHASENAV_TELESCOPE_HALF_DUALITY_ROBUSTNESS_V8A",
-  "status": "ROBUSTNESS_PARTIAL_PASS_STOCHASTIC_FAIL",
-  "promotion_status": "CANDIDATE_NOT_PROMOTED",
-  "frozen_criteria": {
-    "win_fraction_min": 0.8,
-    "median_ratio_max_exclusive": 1.0
-  },
-  "v7_shift_labels_used": false,
-  "claim_boundary": "The frozen interleaved pair geometry is robust in field-level and deterministic instrument tests but is not promoted unless the stochastic detector axis also passes. No V7 shift labels are evaluated in this packet.",
   "axes": {
+    "deterministic_instrument_resolution": {
+      "summary": {
+        "max_ratio": 0.9879837482888384,
+        "median_ratio": 0.5189073829816833,
+        "min_ratio": 0.22244803060754892,
+        "n": 120,
+        "pass": true,
+        "win_fraction": 1.0
+      }
+    },
     "frame_count": {
       "summary": {
-        "n": 40,
-        "win_fraction": 1.0,
-        "median_ratio": 0.8879785632248427,
         "max_ratio": 0.9879837482888384,
+        "median_ratio": 0.8879785632248427,
         "min_ratio": 0.5138304566589422,
-        "pass": true
+        "n": 40,
+        "pass": true,
+        "win_fraction": 1.0
       }
     },
     "operator_perturbation": {
       "summary": {
-        "n": 80,
-        "win_fraction": 1.0,
-        "median_ratio": 0.8879785632248428,
         "max_ratio": 0.9879837482888383,
+        "median_ratio": 0.8879785632248428,
         "min_ratio": 0.5138304566589422,
-        "pass": true
+        "n": 80,
+        "pass": true,
+        "win_fraction": 1.0
       }
     },
-    "deterministic_instrument_resolution": {
-      "summary": {
-        "n": 120,
-        "win_fraction": 1.0,
-        "median_ratio": 0.5189073829816833,
-        "max_ratio": 0.9879837482888384,
-        "min_ratio": 0.22244803060754892,
-        "pass": true
+    "stochastic_ablation": {
+      "classification": "MODEL_NOISE_LIMITED",
+      "per_profile": {
+        "deterministic": {"max_ratio":0.623823717948524,"median_ratio":0.5284697731680048,"min_ratio":0.3800152494696319,"n":40,"pass":true,"win_fraction":1.0},
+        "jitter_only": {"max_ratio":0.6282637823695686,"median_ratio":0.5261509078560074,"min_ratio":0.3781094080948497,"n":40,"pass":true,"win_fraction":1.0},
+        "gain_only": {"max_ratio":0.6238237179485239,"median_ratio":0.5284697731680048,"min_ratio":0.38001524946963194,"n":40,"pass":true,"win_fraction":1.0},
+        "noise_uncorrelated": {"max_ratio":1.0729360983611804,"median_ratio":1.0007316715634924,"min_ratio":0.9270038221406159,"n":40,"pass":false,"win_fraction":0.5},
+        "noise_correlated": {"max_ratio":1.0738130189667496,"median_ratio":1.0051353376371628,"min_ratio":0.94783980734443,"n":40,"pass":false,"win_fraction":0.45},
+        "noise_badpixels": {"max_ratio":1.0738130189667496,"median_ratio":1.0051353376371628,"min_ratio":0.94783980734443,"n":40,"pass":false,"win_fraction":0.45},
+        "full_baseline": {"max_ratio":1.0737845543686206,"median_ratio":1.003509412543326,"min_ratio":0.9485621527954581,"n":40,"pass":false,"win_fraction":0.5}
       }
     },
     "stochastic_instrument": {
-      "summary": {
-        "n": 160,
-        "win_fraction": 0.63125,
-        "median_ratio": 0.9879837482888383,
-        "max_ratio": 1.0890693346401652,
-        "min_ratio": 0.5138304566589422,
-        "pass": false
-      },
+      "summary": {"max_ratio":1.0890693346401652,"median_ratio":0.9879837482888383,"min_ratio":0.5138304566589422,"n":160,"pass":false,"win_fraction":0.63125},
       "per_profile": {
-        "ideal": {
-          "n": 40,
-          "win_fraction": 1.0,
-          "median_ratio": 0.8879785632248427,
-          "max_ratio": 0.9879837482888383,
-          "min_ratio": 0.5138304566589422,
-          "pass": true
-        },
-        "baseline": {
-          "n": 40,
-          "win_fraction": 0.5,
-          "median_ratio": 1.003509412543326,
-          "max_ratio": 1.0737845543686206,
-          "min_ratio": 0.9485621527954581,
-          "pass": false
-        },
-        "low_noise": {
-          "n": 40,
-          "win_fraction": 0.475,
-          "median_ratio": 1.0011596136162975,
-          "max_ratio": 1.0890693346401652,
-          "min_ratio": 0.9407769215611742,
-          "pass": false
-        },
-        "stress": {
-          "n": 40,
-          "win_fraction": 0.55,
-          "median_ratio": 0.9976600212025188,
-          "max_ratio": 1.072505969997453,
-          "min_ratio": 0.9209978058968624,
-          "pass": false
-        }
+        "ideal": {"max_ratio":0.9879837482888383,"median_ratio":0.8879785632248427,"min_ratio":0.5138304566589422,"n":40,"pass":true,"win_fraction":1.0},
+        "baseline": {"max_ratio":1.0737845543686206,"median_ratio":1.003509412543326,"min_ratio":0.9485621527954581,"n":40,"pass":false,"win_fraction":0.5},
+        "low_noise": {"max_ratio":1.0890693346401652,"median_ratio":1.0011596136162975,"min_ratio":0.9407769215611742,"n":40,"pass":false,"win_fraction":0.475},
+        "stress": {"max_ratio":1.072505969997453,"median_ratio":0.9976600212025188,"min_ratio":0.9209978058968624,"n":40,"pass":false,"win_fraction":0.55}
       }
     }
-  }
+  },
+  "claim_boundary": "The frozen interleaved pair geometry is robust in field-level and deterministic instrument tests but is not promoted unless the stochastic detector axis also passes. No V7 shift labels are evaluated in this packet. MODEL_NOISE_LIMITED is a classification of the current synthetic detector model only.",
+  "frozen_criteria": {"median_ratio_max_exclusive":1.0,"win_fraction_min":0.8},
+  "promotion_status": "CANDIDATE_NOT_PROMOTED",
+  "schema": "PHASENAV_TELESCOPE_HALF_DUALITY_ROBUSTNESS_V8A",
+  "status": "ROBUSTNESS_PARTIAL_PASS_NOISE_LIMITED",
+  "v7_shift_labels_used": false
 }
