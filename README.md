@@ -4,7 +4,7 @@ Private project repository for PhaseNav coded spectral modulation, instrument-aw
 
 ## Current head
 
-**V8-A Pair-Geometry Robustness / PhaseNav Vector Schema V2 architecture**
+**V8-A Noise-Aware Pair Robustness / PhaseNav Vector Schema V2 architecture**
 
 Canonical package: `phasenav_telescope_v5/`.
 
@@ -17,7 +17,7 @@ The responsibility-oriented package contains:
 - `validation/` - controls, frozen threshold calibration, holdout, injection-recovery, detector quality, and metrics;
 - `data/` - FITS adapter, NOEMA/T36 projection hook, and validated contracts;
 - `provenance/` - evidence packets and SHA-256 manifests;
-- `analysis/` - V6 recurrence/equivalence decomposition, V7 identifiability localization, V8-A half-duality feasibility/robustness, exact cyclic arithmetic, PhaseNav Vector Schema V2, and completed vector algebra;
+- `analysis/` - V6 recurrence/equivalence decomposition, V7 identifiability localization, V8-A half-duality feasibility/robustness/noise-aware pair analysis, exact cyclic arithmetic, PhaseNav Vector Schema V2, and completed vector algebra;
 - `receiver/` - nuisance projection and receiver quotient geometry;
 - `benchmarks/` - versioned benchmark entry points.
 
@@ -63,9 +63,11 @@ V8-A retains the frozen interleaved 18-pair probe. Before any V7 shift labels we
 
 Field/frame-count, bounded operator-perturbation, and deterministic instrument-resolution axes all passed with `win_fraction = 1.00`. The full stochastic detector axis did not pass (`win_fraction = 0.63125`). Ablation retained the pair advantage for jitter-only and gain-only paths but lost it when detector noise was added, yielding the model-level classification `MODEL_NOISE_LIMITED`.
 
-Status: `ROBUSTNESS_PARTIAL_PASS_NOISE_LIMITED`; promotion remains `CANDIDATE_NOT_PROMOTED`; the V7 shift-reveal gate remains `NOT_OPEN`.
+A detector-noise-aware statistic was then derived directly from the current synthetic noise model using delta-method propagation for the log-gain ratio, subtraction of predicted noise energy, reliability weighting, and declared bad-pixel masking. It improved the aggregate stochastic median ratio to `0.867637`, but the frozen win-fraction gate remained unmet at `0.78125 < 0.80`. Profile results were: ideal PASS `1.00`, baseline FAIL `0.65`, low-noise PASS `0.80`, stress FAIL `0.675`.
 
-Evidence: `PHASENAV_TELESCOPE_HALF_DUALITY_ROBUSTNESS_V8A.json`.
+Status: `NOISE_AWARE_PARTIAL_RECOVERY_FAIL_CLOSED`; promotion remains `CANDIDATE_NOT_PROMOTED`; the V7 shift-reveal gate remains `NOT_OPEN`. No V7 shift labels were used in construction or evaluation of this statistic.
+
+Evidence: `PHASENAV_TELESCOPE_HALF_DUALITY_ROBUSTNESS_V8A.json` and `PHASENAV_TELESCOPE_NOISE_AWARE_PAIR_V8A.json`.
 
 ## Tests
 
@@ -73,11 +75,11 @@ Evidence: `PHASENAV_TELESCOPE_HALF_DUALITY_ROBUSTNESS_V8A.json`.
 python -m pytest -q
 ```
 
-Current regression: **79/79 PASS**.
+Current regression: **85/85 PASS**.
 
 ## Monograph
 
-The maintained canonical LaTeX monograph is rooted at `monograph/main.tex`. Chapter 18 contains V7 identifiability, Chapter `18b` records V8-A half-duality feasibility, cyclic arithmetic, robustness, and stochastic-path ablation, and Chapter `18c` formalizes PhaseNav Vector Schema V2 and its completed operator algebra.
+The maintained canonical LaTeX monograph is rooted at `monograph/main.tex`. Chapter 18 contains V7 identifiability, Chapter `18b` records V8-A half-duality feasibility, cyclic arithmetic, robustness, stochastic-path ablation, and detector-noise-aware pair analysis, and Chapter `18c` formalizes PhaseNav Vector Schema V2 and its completed operator algebra.
 
 ## Repository rules
 
