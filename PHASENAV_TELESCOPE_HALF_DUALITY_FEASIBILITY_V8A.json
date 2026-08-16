@@ -1,0 +1,20 @@
+{
+  "schema": "PHASENAV_TELESCOPE_HALF_DUALITY_FEASIBILITY_V8A_MULTI_SOURCE",
+  "status": "CANDIDATE_NOT_PROMOTED",
+  "source_count": 8,
+  "v7_shift_labels_used_in_pair_selection": false,
+  "frozen_pairing": "INTERLEAVED_(0,1),(2,3),...,(34,35)",
+  "interleaved_beats_shifted_nearest_count": 8,
+  "rows": [
+    {"source_index":0,"interleaved":0.33911710879661594,"shifted_nearest":0.6599786065653691,"half_offset":2.265165335456208,"reversed":2.5222287384165587,"random_null_z":-3.7465011370522276,"random_null_p_le":0.0},
+    {"source_index":1,"interleaved":0.8254068591082377,"shifted_nearest":0.8817104787286545,"half_offset":2.868790761748789,"reversed":2.978484169468391,"random_null_z":-2.988213755456277,"random_null_p_le":0.001953125},
+    {"source_index":2,"interleaved":0.7142176815342878,"shifted_nearest":0.7863063500425799,"half_offset":3.0949726575395267,"reversed":2.4467665598870116,"random_null_z":-3.3057051154663166,"random_null_p_le":0.00390625},
+    {"source_index":3,"interleaved":0.4426440117233028,"shifted_nearest":0.5101717432685459,"half_offset":3.284476705960522,"reversed":1.6269886252289583,"random_null_z":-3.6172321528877163,"random_null_p_le":0.0},
+    {"source_index":4,"interleaved":0.4267707355146136,"shifted_nearest":0.46464810464574785,"half_offset":3.7126697399026205,"reversed":1.7067578015699036,"random_null_z":-3.7404305295765417,"random_null_p_le":0.0},
+    {"source_index":5,"interleaved":0.49385486816473073,"shifted_nearest":0.620627638029575,"half_offset":4.314848934793942,"reversed":1.899969241197991,"random_null_z":-3.5674642700977732,"random_null_p_le":0.0},
+    {"source_index":6,"interleaved":1.6605936108834822,"shifted_nearest":1.6807904115422814,"half_offset":6.583887129479432,"reversed":3.2521403741570603,"random_null_z":-3.186610917905259,"random_null_p_le":0.0},
+    {"source_index":7,"interleaved":0.4486010565036584,"shifted_nearest":0.7108536284592665,"half_offset":4.9784032522779205,"reversed":1.4649669726324202,"random_null_z":-4.105974569127066,"random_null_p_le":0.0}
+  ],
+  "null_bank": ["shifted_nearest", "half_offset", "reversed", "512_random_perfect_matchings_per_source"],
+  "claim_boundary": "Secret-of-a-Half supplies the reference complementary-pair geometry. This packet tests an independent telescope probe only; no canonical identification between telescope T36 and the theta state is asserted."
+}
