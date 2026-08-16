@@ -1,10 +1,10 @@
 # PhaseNav Telescope Spectral Modulation
 
-Private project repository for PhaseNav coded spectral modulation, instrument-aware reconstruction, validation, recurrence decomposition, identifiability, receiver equivalence analysis, half-duality feasibility, exact cyclic arithmetic, and typed vector geometry.
+Private project repository for PhaseNav coded spectral modulation, instrument-aware reconstruction, validation, recurrence decomposition, identifiability, receiver equivalence analysis, half-duality feasibility, exact cyclic arithmetic, typed vector geometry, and preregistered robustness testing.
 
 ## Current head
 
-**PhaseNav Vector Schema V2 / V8-A modular architecture**
+**V8-A Pair-Geometry Robustness / PhaseNav Vector Schema V2 architecture**
 
 Canonical package: `phasenav_telescope_v5/`.
 
@@ -17,7 +17,7 @@ The responsibility-oriented package contains:
 - `validation/` - controls, frozen threshold calibration, holdout, injection-recovery, detector quality, and metrics;
 - `data/` - FITS adapter, NOEMA/T36 projection hook, and validated contracts;
 - `provenance/` - evidence packets and SHA-256 manifests;
-- `analysis/` - V6 recurrence/equivalence decomposition, V7 identifiability localization, V8-A half-duality feasibility, exact cyclic arithmetic, PhaseNav Vector Schema V2, and completed vector algebra;
+- `analysis/` - V6 recurrence/equivalence decomposition, V7 identifiability localization, V8-A half-duality feasibility/robustness, exact cyclic arithmetic, PhaseNav Vector Schema V2, and completed vector algebra;
 - `receiver/` - nuisance projection and receiver quotient geometry;
 - `benchmarks/` - versioned benchmark entry points.
 
@@ -57,9 +57,15 @@ Canonical algebra surface: `phasenav_telescope_v5/analysis/vector_algebra.py`.
 
 For the current calibrated instrument model, shifts `+8` and `+53` satisfy the explicit `INSTRUMENT_LAYER_EQUIVALENCE` criterion. Shifts `+19` and `+56` remain polarity-reversed receiver equivalences.
 
-## V8-A frozen pair-geometry probe
+## V8-A frozen pair geometry and robustness
 
-V8-A retains the frozen interleaved 18-pair feasibility probe and exact cyclic arithmetic audit. Status remains `CANDIDATE_NOT_PROMOTED` for the telescope/Secret-of-a-Half identification and `EXACT_ARITHMETIC_ONLY` for the cyclic arithmetic layer.
+V8-A retains the frozen interleaved 18-pair probe. Before any V7 shift labels were re-used, the robustness criterion was frozen at `win_fraction >= 0.80` and `median(C_int/C_shift) < 1`.
+
+Field/frame-count, bounded operator-perturbation, and deterministic instrument-resolution axes all passed with `win_fraction = 1.00`. The full stochastic detector axis did not pass (`win_fraction = 0.63125`). Ablation retained the pair advantage for jitter-only and gain-only paths but lost it when detector noise was added, yielding the model-level classification `MODEL_NOISE_LIMITED`.
+
+Status: `ROBUSTNESS_PARTIAL_PASS_NOISE_LIMITED`; promotion remains `CANDIDATE_NOT_PROMOTED`; the V7 shift-reveal gate remains `NOT_OPEN`.
+
+Evidence: `PHASENAV_TELESCOPE_HALF_DUALITY_ROBUSTNESS_V8A.json`.
 
 ## Tests
 
@@ -67,11 +73,11 @@ V8-A retains the frozen interleaved 18-pair feasibility probe and exact cyclic a
 python -m pytest -q
 ```
 
-Current regression: **72/72 PASS**.
+Current regression: **79/79 PASS**.
 
 ## Monograph
 
-The maintained canonical LaTeX monograph is rooted at `monograph/main.tex`. Chapter 18 contains V7 identifiability, Chapter `18b` records V8-A half-duality feasibility and cyclic arithmetic, and Chapter `18c` formalizes PhaseNav Vector Schema V2 and its completed operator algebra.
+The maintained canonical LaTeX monograph is rooted at `monograph/main.tex`. Chapter 18 contains V7 identifiability, Chapter `18b` records V8-A half-duality feasibility, cyclic arithmetic, robustness, and stochastic-path ablation, and Chapter `18c` formalizes PhaseNav Vector Schema V2 and its completed operator algebra.
 
 ## Repository rules
 
