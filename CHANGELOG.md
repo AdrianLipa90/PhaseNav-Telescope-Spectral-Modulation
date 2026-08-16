@@ -1,5 +1,16 @@
 # Changelog
 
+## V8-A Detector-Noise-Aware Pair Statistic
+- Derived a noise-aware pair statistic from the existing synthetic spectrograph noise model without changing the frozen interleaved pairing and without using V7 shift labels.
+- Propagated model channel covariance into the log-gain ratio with a delta-method variance, subtracted the predicted noise contribution via `max(h^2-Var(h),0)`, and used reliability weight `1/(1+Var(h))`.
+- Excluded pair terms touching detector channels declared bad by the instrument metadata.
+- Preserved the preregistered gate `win_fraction >= 0.80` and `median ratio < 1`; no threshold was changed after observing the result.
+- Aggregate stochastic result: win fraction `0.78125`, median ratio `0.867637`; therefore FAIL under the frozen criterion despite partial recovery.
+- Per profile: ideal PASS `1.00`, baseline FAIL `0.65`, low-noise PASS `0.80`, stress FAIL `0.675`.
+- Status `NOISE_AWARE_PARTIAL_RECOVERY_FAIL_CLOSED`; promotion remains `CANDIDATE_NOT_PROMOTED`; shift-reveal gate remains `NOT_OPEN`.
+- Added machine-readable evidence, canonical analysis surface, tests, and monograph updates.
+- Full regression suite: 85/85 PASS.
+
 ## V8-A Robustness and Stochastic Ablation
 - Froze the pair-geometry robustness criterion before re-use of V7 shift labels: `win_fraction >= 0.80` and `median(C_int/C_shift) < 1`.
 - Added frame-count robustness over 40 configurations: PASS, win fraction 1.00.
