@@ -1,5 +1,14 @@
 # Changelog
 
+## V7 - Identifiability & Spectral Equivalence Decomposition
+- Added operator-by-operator shift decomposition for zeta, temporal, plasma, information, harmonic, and derived Lambda_K components.
+- Added pre-instrument, post-instrument, and nuisance-reduced receiver correlations.
+- Added one-factor-at-a-time receiver ablation analysis.
+- Localized shifts +8 and +53 to `INSTRUMENT_LAYER_EQUIVALENCE` under the explicit V7 criterion.
+- Preserved shifts +19 and +56 as polarity-reversed receiver equivalences.
+- Added machine-readable V7 evidence and updated monograph Chapter 18.
+- Regression suite: 48/48 PASS.
+
 ## V6.1 - Modular Architecture and Full Monograph
 - Added canonical `phasenav_telescope_v5/` responsibility-oriented package tree.
 - Split public surfaces into operators, modulation, instrument, reconstruction, validation, data, provenance, analysis, receiver, and benchmarks.
