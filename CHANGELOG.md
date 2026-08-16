@@ -8,9 +8,10 @@
 - Rejected naive spectral reflection `k -> 35-k` as a unified-field involution after a failed covariance check.
 - Multi-source feasibility: interleaved pairing beat the shifted nearest-neighbour control for all 8 supported source labels.
 - Random-perfect-matching z-scores ranged from approximately -2.99 to -4.11 in the frozen 512-matching null bank.
+- Added an exact `Z/64Z` shift-arithmetic audit for `{8,19,53,56}`, including additive inverses, gcd, 2-adic valuation, primality, and the exact relations `56=-8` and `53=8-19 (mod 64)`; status `EXACT_ARITHMETIC_ONLY`.
 - Status remains `CANDIDATE_NOT_PROMOTED`; no canonical identification between telescope T36 and the Secret-of-a-Half theta state is asserted.
-- Added machine-readable evidence, canonical analysis surface, tests, and monograph Chapter 18b.
-- Regression suite: 53/53 PASS.
+- Added machine-readable evidence, canonical analysis surfaces, tests, and monograph Chapter 18b.
+- Regression suite: 58/58 PASS.
 
 ## V7 - Identifiability & Spectral Equivalence Decomposition
 - Added operator-by-operator shift decomposition for zeta, temporal, plasma, information, harmonic, and derived Lambda_K components.
