@@ -38,6 +38,10 @@ V8-A robustness & Stochastic ablation & Jitter-only and gain-only PASS; detector
 V8-A robustness & Stage regression & 79/79 PASS; promotion remains \texttt{CANDIDATE\_NOT\_PROMOTED}; shift-reveal gate remains closed.\\
 V8-A noise-aware & Delta-method correction & Aggregate win fraction 0.78125 and median ratio approximately 0.86764; FAIL under unchanged 0.80 win-fraction gate.\\
 V8-A noise-aware & Profile split & Ideal PASS 1.00; baseline FAIL 0.65; low-noise PASS 0.80; stress FAIL 0.675.\\
-V8-A noise-aware & Current full regression & 85/85 PASS; status \texttt{NOISE\_AWARE\_PARTIAL\_RECOVERY\_FAIL\_CLOSED}; shift-reveal gate remains closed.\\
+V8-A noise-aware & Stage regression & 85/85 PASS; status \texttt{NOISE\_AWARE\_PARTIAL\_RECOVERY\_FAIL\_CLOSED}; shift-reveal gate remains closed.\\
+V8-A multi-exposure & Preregistration & Calibration seeds $\{401,503,607,709,811\}$ and disjoint holdout seeds $\{907,1009,1103,1201,1301\}$ frozen before execution; five holdout exposures per source/profile.\\
+V8-A multi-exposure & Holdout result & FAIL under unchanged criterion; 32 source/profile rows, global win fraction 0.65625, median ratio approximately 0.96560.\\
+V8-A multi-exposure & Profile split & Ideal PASS 1.00; baseline FAIL 0.50; low-noise FAIL 0.75; stress FAIL 0.375.\\
+V8-A multi-exposure & Current full regression & 91/91 PASS; status \texttt{MULTI\_EXPOSURE\_HOLDOUT\_FAIL\_CLOSED}; shift-reveal gate remains \texttt{NOT\_OPEN}.\\
 \bottomrule
 \end{longtable}
