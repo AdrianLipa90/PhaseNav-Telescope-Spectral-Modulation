@@ -17,7 +17,7 @@ The responsibility-oriented package contains:
 - `validation/` - controls, frozen threshold calibration, holdout, injection-recovery, detector quality, and metrics;
 - `data/` - FITS adapter, NOEMA/T36 projection hook, and validated contracts;
 - `provenance/` - evidence packets and SHA-256 manifests;
-- `analysis/` - V6 recurrence/equivalence decomposition, V7 identifiability localization, V8-A half-duality feasibility, exact cyclic arithmetic, and PhaseNav Vector Schema V2;
+- `analysis/` - V6 recurrence/equivalence decomposition, V7 identifiability localization, V8-A half-duality feasibility, exact cyclic arithmetic, PhaseNav Vector Schema V2, and completed vector algebra;
 - `receiver/` - nuisance projection and receiver quotient geometry;
 - `benchmarks/` - versioned benchmark entry points.
 
@@ -43,49 +43,23 @@ cyclic_arithmetic_7            7 exact arithmetic coordinates
 instrument_transform_6         6 measured/derived transition metrics
 ```
 
-Architecture:
+Architecture: `36D_CORE_PLUS_TYPED_RELATIONAL_SUBSPACES`.
+Flattening policy: `FORBIDDEN_BY_DEFAULT`.
 
-```text
-36D_CORE_PLUS_TYPED_RELATIONAL_SUBSPACES
-```
+The pair algebra is complete. With pair-member swap `X`, the projectors `P_plus=(I+X)/2` and `P_minus=(I-X)/2` satisfy involution, idempotence, orthogonality, resolution of identity, inverse pair analysis/synthesis, swap eigenvalues `+1/-1`, and Hermitian norm conservation.
 
-Flattening policy:
-
-```text
-FORBIDDEN_BY_DEFAULT
-```
-
-The exact arithmetic subspace remains epistemically separate from measured or model-derived coordinates. The symmetric and antisymmetric 18-dimensional subspaces diagonalize the frozen pair-member swap algebraically.
-
-Normative contract: `PHASENAV_VECTOR_SCHEMA_V2.json`.
-Executable implementation: `phasenav_telescope/vector_schema_v2.py`.
-Canonical public surface: `phasenav_telescope_v5/analysis/vector_schema.py`.
+Normative schema: `PHASENAV_VECTOR_SCHEMA_V2.json`.
+Schema implementation: `phasenav_telescope/vector_schema_v2.py`.
+Algebra implementation: `phasenav_telescope/vector_algebra_v2.py`.
+Canonical algebra surface: `phasenav_telescope_v5/analysis/vector_algebra.py`.
 
 ## V7 measured localization
 
-For the current calibrated instrument model, shifts `+8` and `+53` satisfy the explicit `INSTRUMENT_LAYER_EQUIVALENCE` criterion: weak pre-instrument signed correlations become positive receiver correlations above `0.50` after calibrated instrument propagation. Shifts `+19` and `+56` remain polarity-reversed receiver equivalences.
-
-Machine-readable evidence: `PHASENAV_TELESCOPE_IDENTIFIABILITY_V7.json`.
+For the current calibrated instrument model, shifts `+8` and `+53` satisfy the explicit `INSTRUMENT_LAYER_EQUIVALENCE` criterion. Shifts `+19` and `+56` remain polarity-reversed receiver equivalences.
 
 ## V8-A frozen pair-geometry probe
 
-V8-A introduces an independent falsification-first probe based on the 18-pair interleaved geometry used by the Secret-of-a-Half PhaseNav construction. The telescope generator is unchanged and no canonical identification between telescope T36 and the Secret-of-a-Half theta state is asserted.
-
-Frozen pairing:
-
-```text
-(0,1), (2,3), ..., (34,35)
-```
-
-Across all eight supported source labels, the frozen interleaved pairing produced a lower radial pair defect than the shifted nearest-neighbour control. Random-perfect-matching z-scores ranged from approximately `-2.99` to `-4.11` in the frozen 512-matching null bank. Status: `CANDIDATE_NOT_PROMOTED`.
-
-Machine-readable evidence: `PHASENAV_TELESCOPE_HALF_DUALITY_FEASIBILITY_V8A.json`.
-
-### Exact cyclic audit of V7 shifts
-
-V8-A records an exact arithmetic audit of the shifts `{8,19,53,56}` in `Z/64Z`, including `56 = -8 (mod 64)`, `53 = 8 - 19 (mod 64)`, `v2(8)=v2(56)=3`, and the primality of `19` and `53`. Status: `EXACT_ARITHMETIC_ONLY`; no causal, physical, spectral, or prime-generation mechanism is asserted.
-
-Machine-readable evidence: `PHASENAV_TELESCOPE_SHIFT_ARITHMETIC_AUDIT_V8A.json`.
+V8-A retains the frozen interleaved 18-pair feasibility probe and exact cyclic arithmetic audit. Status remains `CANDIDATE_NOT_PROMOTED` for the telescope/Secret-of-a-Half identification and `EXACT_ARITHMETIC_ONLY` for the cyclic arithmetic layer.
 
 ## Tests
 
@@ -93,15 +67,11 @@ Machine-readable evidence: `PHASENAV_TELESCOPE_SHIFT_ARITHMETIC_AUDIT_V8A.json`.
 python -m pytest -q
 ```
 
-Current regression: **65/65 PASS**.
+Current regression: **72/72 PASS**.
 
 ## Monograph
 
-The maintained canonical LaTeX monograph is rooted at `monograph/main.tex`. Chapter 18 contains V7 identifiability, Chapter `18b` records V8-A half-duality feasibility and cyclic arithmetic, and Chapter `18c` formalizes PhaseNav Vector Schema V2.
-
-## Architecture
-
-See `ARCHITECTURE.md` for the canonical tree and extension rules.
+The maintained canonical LaTeX monograph is rooted at `monograph/main.tex`. Chapter 18 contains V7 identifiability, Chapter `18b` records V8-A half-duality feasibility and cyclic arithmetic, and Chapter `18c` formalizes PhaseNav Vector Schema V2 and its completed operator algebra.
 
 ## Repository rules
 
