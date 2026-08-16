@@ -1,6 +1,6 @@
 \chapter{Testing Strategy}
 \section{Numerical invariants}
-Tests cover finite outputs, exact dimensional contracts, T36 channel count, canonical $\kappa$, scalar/vector equivalence, covariance positivity, Gram conditioning, and deterministic seed behavior.
+Tests cover finite outputs, exact dimensional contracts, T36 channel count, canonical $\kappa$, scalar/vector equivalence, covariance positivity, Gram conditioning, deterministic seed behavior, perfect-matching contracts, and typed subvector dimensions.
 
 \section{Operator tests}
 Each operator must support direct unit testing independent of the complete telescope benchmark. In particular, the information operator test verifies
@@ -9,8 +9,14 @@ Each operator must support direct unit testing independent of the complete teles
 \end{equation}
 for finite phases.
 
+Vector Algebra V2 adds direct algebraic tests for
+\begin{equation}
+X^2=I,\qquad P_\pm^2=P_\pm,\qquad P_+P_-=0,\qquad P_++P_-=I,
+\end{equation}
+for inverse pair analysis/synthesis, swap eigenvalues of the symmetric and antisymmetric sectors, and Hermitian norm preservation.
+
 \section{Integration tests}
-Integration tests instantiate the unified field, project to T36, pass source mixtures through the instrument model, reconstruct amplitudes, and validate shapes and finite results. Blind gates run with fixed split definitions and deterministic seeds.
+Integration tests instantiate the unified field, project to T36, pass source mixtures through the instrument model, reconstruct amplitudes, and validate shapes and finite results. Blind gates run with fixed split definitions and deterministic seeds. V7--V8-A integration additionally checks identifiability localization, frozen complementary-pair diagnostics, exact cyclic-arithmetic serialization, and typed Vector Schema V2 packet construction.
 
 \section{Regression tests}
-Regression tests retain V2--V6 behavior during package migration. A modular refactor is not complete if the import layout changes but benchmark or test outcomes silently diverge.
+Regression tests preserve validated V2--V8-A behavior while extending the canonical package with Vector Schema V2 and Vector Algebra V2. Historical receipts retain their stage-local pass counts; the current complete regression suite records \texttt{72/72 PASS}. A refactor is not complete if import layout changes while benchmark, evidence, or algebraic outcomes silently diverge.
