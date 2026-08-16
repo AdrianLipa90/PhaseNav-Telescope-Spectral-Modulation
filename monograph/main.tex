@@ -39,8 +39,8 @@
 
 \title{\textbf{PhaseNav Telescope Spectral Modulation}\\[0.5em]
 \Large Coded Spectral Separation, Instrument-Aware Reconstruction,\\
-Blind Validation, and Recurrence Decomposition\\[1.5em]
-\large Technical Monograph -- V6 Architecture}
+Identifiability, Recurrence, and Half-Duality Feasibility\\[1.5em]
+\large Technical Monograph -- V8-A Development Head}
 \author{Adrian Lipa}
 \date{August 2026}
 
@@ -51,9 +51,9 @@ Blind Validation, and Recurrence Decomposition\\[1.5em]
 \begin{center}
 \begin{tabular}{ll}
 Canonical package & \texttt{phasenav\_telescope\_v5/}\\
-Current development head & V6 Recurrence Decomposition\\
+Current development head & V8-A Half-Duality Pair Geometry\\
 Canonical information operator & $\kappa=\ln(2)/(24\pi)$\\
-Regression status & 38/38 PASS before modular-layout extension\\
+Regression status & 53/53 PASS\\
 Language & English\\
 \end{tabular}
 \end{center}
@@ -61,13 +61,12 @@ Language & English\\
 \clearpage
 
 \begin{abstract}
-PhaseNav Telescope Spectral Modulation is a coded spectral modulation and reconstruction system for separating weak source components in overlapping spectral observations. The system represents source-specific temporal-spectral modulation through a 36-channel phase state, applies a complex operator stack, propagates the resulting coded signal through an instrument-aware forward model, and reconstructs source amplitudes by synchronous and generalized least-squares methods. Statistical validation is separated from model development by disjoint train, calibration, and holdout partitions. Negative controls, injection-recovery, receiver-relative nulls, recurrence decomposition, and provenance packets are treated as first-class repository components.
+PhaseNav Telescope Spectral Modulation is a coded spectral modulation and reconstruction system for separating weak source components in overlapping spectral observations. The system represents source-specific temporal-spectral modulation through a 36-channel phase state, applies a complex operator stack, propagates the resulting coded signal through an instrument-aware forward model, and reconstructs source amplitudes by synchronous and generalized least-squares methods. Statistical validation is separated from model development by disjoint train, calibration, and holdout partitions. Negative controls, injection-recovery, receiver-relative nulls, recurrence decomposition, identifiability analysis, provenance packets, and the V8-A complementary-pair feasibility probe are treated as first-class repository components.
 
-The current architecture covers development stages V1 through V6. V1 established the vectorized detector baseline. V2 reformulated the task as coded source separation. V3 introduced the unified complex operator field and retained complex phase. V4 added an explicit instrument forward model. V5 introduced frozen-threshold blind validation, data contracts, GLS reconstruction, null banks, and real-data input contracts. V6 decomposed temporal recurrence into collective-field, microstate, pre-instrument, post-instrument, and receiver-quotient components. The canonical information/intention operator is
+The current architecture covers development stages V1 through V8-A. V1 established the vectorized detector baseline. V2 reformulated the task as coded source separation. V3 introduced the unified complex operator field and retained complex phase. V4 added an explicit instrument forward model. V5 introduced frozen-threshold blind validation, data contracts, GLS reconstruction, null banks, and real-data input contracts. V6 decomposed temporal recurrence into collective-field, microstate, pre-instrument, post-instrument, and receiver-quotient components. V7 localized the remaining same-polarity observational equivalences across the instrument path. V8-A adds a falsification-first complementary-pair probe derived from the Secret-of-a-Half 18-pair geometry without modifying the telescope code generator or asserting a canonical identification of the two state spaces. The canonical information/intention operator is
 \[
 \boxed{\kappa=\frac{\ln 2}{24\pi}}.
 \]
-This monograph specifies equations, software architecture, validation gates, measured benchmark outcomes, repository organization, and reproducibility requirements corresponding to the current implementation.
 \end{abstract}
 
 \tableofcontents
@@ -93,6 +92,7 @@ This monograph specifies equations, software architecture, validation gates, mea
 \input{chapters/16_benchmark_record.tex}
 \input{chapters/17_reproducible_execution.tex}
 \input{chapters/18_identifiability_program.tex}
+\input{chapters/18b_half_duality_feasibility.tex}
 \input{chapters/19_real_data_binding_gate.tex}
 \input{chapters/20_operational_status.tex}
 \input{chapters/21_change_control_rules.tex}
