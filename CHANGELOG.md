@@ -1,5 +1,16 @@
 # Changelog
 
+## PhaseNav Vector Schema V2
+- Preserved the canonical 36-dimensional phase core instead of arbitrarily increasing the flat vector dimension.
+- Added typed relational subspaces for pair log-gain geometry, symmetric and antisymmetric involution modes, recurrence/identifiability metrics, exact cyclic arithmetic, and instrument transforms.
+- Added algebraic pair-basis decomposition with swap eigenvalues `+1` and `-1`.
+- Added explicit epistemic typing so exact arithmetic coordinates remain separate from measured/derived coordinates.
+- Set default architecture to `36D_CORE_PLUS_TYPED_RELATIONAL_SUBSPACES`.
+- Set flattening policy to `FORBIDDEN_BY_DEFAULT`.
+- Added normative machine-readable contract `PHASENAV_VECTOR_SCHEMA_V2.json`.
+- Added executable implementation, canonical modular analysis surface, regression tests, and monograph Chapter 18c.
+- Full regression suite: 65/65 PASS.
+
 ## V8-A - Half-Duality Pair-Geometry Feasibility
 - Added a frozen interleaved 18-pair telescope probe derived from the complementary-pair form used in the Secret-of-a-Half PhaseNav construction.
 - Kept the telescope modulation generator unchanged.
