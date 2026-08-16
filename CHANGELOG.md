@@ -1,5 +1,17 @@
 # Changelog
 
+## V8-A Robustness and Stochastic Ablation
+- Froze the pair-geometry robustness criterion before re-use of V7 shift labels: `win_fraction >= 0.80` and `median(C_int/C_shift) < 1`.
+- Added frame-count robustness over 40 configurations: PASS, win fraction 1.00.
+- Added bounded one-factor operator perturbations over 80 configurations: PASS, win fraction 1.00.
+- Added deterministic instrument-resolution robustness over 120 LSF/temporal-memory configurations: PASS, win fraction 1.00.
+- Added full stochastic detector robustness over 160 source/profile/seed configurations: FAIL under the frozen criterion, win fraction 0.63125.
+- Added stochastic-path ablation: jitter-only and gain-only retain the pair advantage, while detector-noise cases fail the frozen gate.
+- Recorded model-level classification `MODEL_NOISE_LIMITED`; no real-instrument validation claim is made.
+- Kept promotion status `CANDIDATE_NOT_PROMOTED` and shift-reveal gate `NOT_OPEN`.
+- Added `PHASENAV_TELESCOPE_HALF_DUALITY_ROBUSTNESS_V8A.json`, canonical robustness analysis surface, tests, and monograph updates.
+- Full regression suite: 79/79 PASS.
+
 ## Monograph SoT Synchronization
 - Synchronized the maintained monograph with the current V7, V8-A, Vector Schema V2, and Vector Algebra V2 state.
 - Replaced stale current-state language while preserving historical V4-V8 measurements and stage-local receipts.
