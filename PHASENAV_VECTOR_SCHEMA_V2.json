@@ -1,0 +1,37 @@
+{
+  "schema": "PHASENAV_VECTOR_SCHEMA_V2",
+  "architecture": "36D_CORE_PLUS_TYPED_RELATIONAL_SUBSPACES",
+  "flattening_policy": "FORBIDDEN_BY_DEFAULT",
+  "core": {
+    "name": "core_phase_36",
+    "dimension": 36,
+    "type": "angle_rad",
+    "role": "canonical PhaseNav phase core"
+  },
+  "subspaces": [
+    {"name": "pair_log_gain_ratio_18", "dimension": 18, "type": "real_log_ratio", "status": "DERIVED_EXACT_FROM_INPUT"},
+    {"name": "involution_symmetric_18", "dimension": 18, "type": "complex", "swap_eigenvalue": 1, "status": "DERIVED_EXACT_FROM_INPUT"},
+    {"name": "involution_antisymmetric_18", "dimension": 18, "type": "complex", "swap_eigenvalue": -1, "status": "DERIVED_EXACT_FROM_INPUT"},
+    {"name": "recurrence_identifiability_11", "dimension": 11, "type": "real_metric", "status": "MEASURED_DERIVED", "optional": true},
+    {"name": "cyclic_arithmetic_7", "dimension": 7, "type": "exact_integer_boolean", "status": "EXACT", "optional": true},
+    {"name": "instrument_transform_6", "dimension": 6, "type": "real_metric", "status": "MEASURED_DERIVED", "optional": true}
+  ],
+  "transition_order": [
+    "core_phase_36 -> pair_log_gain_ratio_18",
+    "core_complex_field -> involution_symmetric_18 + involution_antisymmetric_18",
+    "V6/V7 metrics -> recurrence_identifiability_11",
+    "shift + modulus -> cyclic_arithmetic_7",
+    "pre/post instrument metrics -> instrument_transform_6"
+  ],
+  "invariants": [
+    "T36 core dimension remains 36",
+    "typed subspaces are not concatenated unless an explicit downstream contract requests it",
+    "pair geometry requires a perfect matching of all 36 core channels",
+    "member swap leaves the symmetric subspace invariant and negates the antisymmetric subspace",
+    "exact arithmetic coordinates remain epistemically separate from measured physical/model coordinates"
+  ],
+  "validation": {
+    "local_regression": "65/65 PASS",
+    "command": "python -m pytest -q"
+  }
+}
