@@ -17,9 +17,10 @@ At the current development head, the repository contains:
 \item V8-A frozen complementary-pair feasibility testing and exact cyclic shift arithmetic;
 \item preregistered V8-A robustness across frame counts, bounded operator perturbations, deterministic instrument resolution, and stochastic detector profiles;
 \item stochastic-path ablation with current synthetic-model classification \texttt{MODEL\_NOISE\_LIMITED};
+\item detector-noise-aware pair statistic with delta-method variance propagation and fail-closed result \texttt{NOISE\_AWARE\_PARTIAL\_RECOVERY\_FAIL\_CLOSED};
 \item PhaseNav Vector Schema V2 with a 36D core plus typed relational subspaces;
 \item Vector Algebra V2 with pair analysis/synthesis, swap involution, symmetric/antisymmetric projectors, orthogonality, and norm preservation;
-\item modular V5+ canonical public surface with current full regression status \texttt{79/79 PASS}.
+\item modular V5+ canonical public surface with current full regression status \texttt{85/85 PASS}.
 \end{itemize}
 
 \section{Closed gates retained as evidence}
@@ -27,11 +28,13 @@ The former open task to decompose same-polarity shifts 8 and 53 is closed by V7.
 
 The deterministic portion of the V8-A robustness gate is also closed as PASS: frame-count, bounded operator-perturbation, and deterministic instrument-resolution axes each satisfy the frozen pair-geometry criterion. The full stochastic detector axis remains FAIL under that criterion and has been localized at model level to detector noise rather than jitter or gain drift.
 
+The detector-noise-aware statistic is also closed as a fail-closed result under the unchanged criterion. It improved the aggregate median ratio to approximately $0.86764$, but its win fraction was $0.78125<0.80$.
+
 \section{Open gates}
 Current technical gates are:
 \begin{enumerate}
-\item develop and preregister a detector-noise-aware pair statistic without changing the frozen interleaved pairing or fitting to the V7 shift labels;
-\item keep the V7 shift-reveal gate closed until that stochastic-noise gate passes;
+\item keep the V7 shift-reveal gate closed because the noise-aware statistic did not meet the unchanged frozen win-fraction criterion;
+\item evaluate the pair statistic against an independently calibrated detector-noise model or a separately preregistered multi-exposure protocol rather than tuning further estimators on the same synthetic realizations;
 \item bind a concrete calibrated instrument profile to measured data;
 \item run real-background injection-recovery with a frozen threshold protocol;
 \item complete migration from the legacy implementation package to direct canonical-module ownership while preserving all regression and evidence outputs.
