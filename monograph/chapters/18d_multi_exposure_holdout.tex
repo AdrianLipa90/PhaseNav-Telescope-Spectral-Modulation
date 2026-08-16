@@ -1,0 +1,78 @@
+\chapter{V8-A Preregistered Multi-Exposure Holdout}
+\section{Purpose and independence boundary}
+After the detector-noise-aware statistic missed the frozen stochastic win-fraction gate, no further estimator tuning on the same stochastic realizations was used as a promotion path. A new prospective multi-exposure holdout was therefore preregistered before execution.
+
+This test is independent only with respect to the calibration/holdout random realizations inside the current synthetic instrument model. It is not laboratory, telescope, or externally independent validation.
+
+The frozen V8-A interleaved pairing and shifted-nearest control remain unchanged. No V7 shift labels are used in calibration, holdout execution, aggregation, or decision logic.
+
+\section{Preregistered protocol}
+The preregistration freezes the calibration seeds
+\begin{equation}
+\{401,503,607,709,811\}
+\end{equation}
+and the disjoint holdout seeds
+\begin{equation}
+\{907,1009,1103,1201,1301\}.
+\end{equation}
+All eight source labels, 128 frames, and the four existing synthetic instrument profiles are retained. Five independent holdout exposures are evaluated for each source/profile pair.
+
+The decision criterion is unchanged:
+\begin{equation}
+\operatorname{win\ fraction}\geq0.80,
+\qquad
+\operatorname{median}(C_{\rm int}/C_{\rm shift})<1.
+\end{equation}
+No holdout result may change the seeds, exposure count, pairings, calibration rule, aggregation rule, or thresholds within this test.
+
+Machine-readable preregistration: \path{PHASENAV_TELESCOPE_MULTI_EXPOSURE_PREREG_V8A.json}.
+
+\section{Calibration-only detector-noise scale}
+For each synthetic instrument profile, one multiplicative variance scale $\alpha$ is estimated using calibration exposures only. For each source, the median calibration exposure is used as the calibration reference. The pooled empirical residual energy is divided by the pooled detector-noise variance predicted by the current synthetic instrument model. Declared bad channels are excluded from this calibration sum.
+
+The resulting calibration scales are
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Profile & $\alpha$\\
+\midrule
+ideal & 1.000000\\
+baseline & 0.806626\\
+low-noise & 0.853912\\
+stress & 0.772465\\
+\bottomrule
+\end{tabular}
+\end{center}
+No holdout exposure contributes to these values.
+
+\section{Multi-exposure holdout aggregation}
+For each source/profile pair, the calibrated noise-aware interleaved and shifted-nearest defects are computed separately for all five holdout exposures. Each defect is then averaged across the five exposures, and the holdout ratio is formed from these two exposure means.
+
+This produces 32 independent source/profile holdout rows. The global summary is
+\begin{equation}
+\operatorname{win\ fraction}=0.65625,
+\qquad
+\operatorname{median}(C_{\rm int}/C_{\rm shift})\approx0.96560.
+\end{equation}
+The median criterion passes, but the frozen $0.80$ win-fraction criterion fails.
+
+The profile summaries are:
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Profile & Win fraction & Median ratio & Gate\\
+\midrule
+ideal & 1.000 & 0.88798 & PASS\\
+baseline & 0.500 & 0.98932 & FAIL\\
+low-noise & 0.750 & 0.89617 & FAIL\\
+stress & 0.375 & 1.07155 & FAIL\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Decision}
+The preregistered result is \texttt{MULTI\_EXPOSURE\_HOLDOUT\_FAIL\_CLOSED}. Promotion remains \texttt{CANDIDATE\_NOT\_PROMOTED}, and the V7 shift-reveal gate remains \texttt{NOT\_OPEN}. No threshold or estimator rule is modified after observing the holdout result.
+
+The failed holdout does not negate the previously measured deterministic pair-geometry robustness. It establishes that, under the current synthetic detector model and the preregistered multi-exposure protocol, the stochastic promotion criterion is not met.
+
+Executable implementation: \path{phasenav_telescope/multi_exposure_holdout_v8a.py}. Canonical analysis surface: \path{phasenav_telescope_v5/analysis/multi_exposure_holdout.py}. Evidence: \path{PHASENAV_TELESCOPE_MULTI_EXPOSURE_HOLDOUT_V8A.json}. Regression receipt: \path{TEST_RECEIPT_MULTI_EXPOSURE_HOLDOUT_V8A.json}. Current full regression: \texttt{91/91 PASS}.
