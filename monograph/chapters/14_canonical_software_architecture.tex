@@ -56,10 +56,10 @@ phasenav_telescope_v5/
     `-- test_canonical_layout.py
 \end{lstlisting}
 
-The canonical analysis wrappers expose tested implementations from the regression-compatible \texttt{phasenav\_telescope/} package, including \texttt{identifiability\_v7.py}, \texttt{half\_duality\_v8a.py}, \texttt{shift\_arithmetic\_v8a.py}, \texttt{vector\_schema\_v2.py}, and \texttt{vector\_algebra\_v2.py}.
+The canonical analysis wrappers expose tested implementations from the regression-compatible \path{phasenav_telescope/} package: \path{identifiability_v7.py}, \path{half_duality_v8a.py}, \path{shift_arithmetic_v8a.py}, \path{vector_schema_v2.py}, and \path{vector_algebra_v2.py}.
 
 \section{Legacy compatibility package}
-The earlier \texttt{phasenav\_telescope/} package remains part of the tested implementation during migration and is not treated as a second source of truth. The responsibility-oriented V5+ namespace is the canonical public surface; historical implementation modules remain regression dependencies until ownership is moved without changing validated behavior.
+The earlier \path{phasenav_telescope/} package remains part of the tested implementation during migration and is not treated as a second source of truth. The responsibility-oriented V5+ namespace is the canonical public surface; historical implementation modules remain regression dependencies until ownership is moved without changing validated behavior.
 
 \section{Extension rule}
 New functionality is placed according to the object it changes:
