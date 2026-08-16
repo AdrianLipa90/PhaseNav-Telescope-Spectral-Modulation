@@ -1,5 +1,13 @@
 # Changelog
 
+## Monograph SoT Synchronization
+- Synchronized the maintained monograph with the current V7, V8-A, Vector Schema V2, and Vector Algebra V2 state.
+- Replaced stale current-state language while preserving historical V4-V8 measurements and stage-local receipts.
+- Closed the obsolete open-gate statement for shifts +8 and +53 and recorded the V7 `INSTRUMENT_LAYER_EQUIVALENCE` localization as the current measured model result.
+- Updated provenance, canonical architecture, testing strategy, operational status, validation matrix, repository responsibilities, and current repository statement.
+- Updated the monograph head to Vector Schema V2 + Vector Algebra V2 with current full regression status `72/72 PASS`.
+- Added `MONOGRAPH_SOT_SYNC_RECEIPT.json` and verified a 55-page inspection build by PDF preflight and rendered-page inspection.
+
 ## PhaseNav Vector Schema V2
 - Preserved the canonical 36-dimensional phase core instead of arbitrarily increasing the flat vector dimension.
 - Added typed relational subspaces for pair log-gain geometry, symmetric and antisymmetric involution modes, recurrence/identifiability metrics, exact cyclic arithmetic, and instrument transforms.
