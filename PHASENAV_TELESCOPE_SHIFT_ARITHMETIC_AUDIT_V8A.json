@@ -1,0 +1,21 @@
+{
+  "schema": "PHASENAV_TELESCOPE_SHIFT_ARITHMETIC_AUDIT_V8A",
+  "status": "EXACT_ARITHMETIC_ONLY",
+  "modulus": 64,
+  "reference_shifts": [8, 19, 53, 56],
+  "rows": [
+    {"delta":8,"modulus":64,"additive_inverse":56,"gcd_with_modulus":8,"is_prime":false,"v2":3,"is_unit_mod_modulus":false},
+    {"delta":19,"modulus":64,"additive_inverse":45,"gcd_with_modulus":1,"is_prime":true,"v2":0,"is_unit_mod_modulus":true},
+    {"delta":53,"modulus":64,"additive_inverse":11,"gcd_with_modulus":1,"is_prime":true,"v2":0,"is_unit_mod_modulus":true},
+    {"delta":56,"modulus":64,"additive_inverse":8,"gcd_with_modulus":8,"is_prime":false,"v2":3,"is_unit_mod_modulus":false}
+  ],
+  "relations": {
+    "56_is_minus_8_mod_64": true,
+    "53_is_8_minus_19_mod_64": true,
+    "19_and_53_are_prime": true,
+    "8_is_2_cubed": true,
+    "56_is_2_cubed_times_7": true,
+    "generated_from_8_and_19": {"8":8,"56":56,"19":19,"53":53}
+  },
+  "claim_boundary": "The listed congruences, gcd values, 2-adic valuations, and primality labels are exact arithmetic facts. No causal, physical, spectral, or prime-generation mechanism is asserted by this audit."
+}
