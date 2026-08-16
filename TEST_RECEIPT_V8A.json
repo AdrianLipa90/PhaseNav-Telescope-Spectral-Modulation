@@ -1,0 +1,8 @@
+{
+  "schema": "PHASENAV_TELESCOPE_TEST_RECEIPT_V8A",
+  "status": "PASS",
+  "tests": "53/53 PASS",
+  "command": "python -m pytest -q",
+  "scope": "V1-V7 regression plus V8-A half-duality feasibility tests",
+  "claim_status": "CANDIDATE_NOT_PROMOTED"
+}
