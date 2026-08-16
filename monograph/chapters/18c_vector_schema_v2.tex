@@ -1,0 +1,111 @@
+\chapter{PhaseNav Vector Schema V2}
+\section{Purpose}
+PhaseNav Vector Schema V2 formalizes the additional state coordinates exposed by the V6--V8 development sequence without replacing or arbitrarily enlarging the canonical 36-dimensional phase core. The architecture is
+\begin{equation}
+\mathcal V_{\rm PNV}^{(2)}=
+\mathcal V_{36}\oplus
+\mathcal V_{\rm pair}\oplus
+\mathcal V_{\rm sym}\oplus
+\mathcal V_{\rm anti}\oplus
+\mathcal V_{\rm rec}\oplus
+\mathcal V_{\rm arith}\oplus
+\mathcal V_{\rm inst},
+\end{equation}
+where the direct-sum notation denotes typed coexistence rather than mandatory numerical concatenation. Flattening is forbidden by default.
+
+\section{Canonical 36-dimensional core}
+The core remains the PhaseNav phase state
+\begin{equation}
+\mathcal V_{36}=\left(\phi_0,\ldots,\phi_{35}\right),
+\end{equation}
+with phases derived componentwise from the complex unified field. Its dimension is unchanged.
+
+\section{Complementary-pair geometry}
+Using the frozen V8-A interleaved matching
+\begin{equation}
+\mathcal P=\{(0,1),(2,3),\ldots,(34,35)\},
+\end{equation}
+define the pair log-gain coordinate
+\begin{equation}
+h_k(t)=\log\frac{|F_{2k}(t)|}{|F_{2k+1}(t)|},\qquad k=0,\ldots,17.
+\end{equation}
+Thus
+\begin{equation}
+\mathcal V_{\rm pair}=\left(h_0,\ldots,h_{17}\right).
+\end{equation}
+The existing V8-A scalar defect is the quadratic reduction
+\begin{equation}
+C_T=\frac1{18}\sum_{k=0}^{17}\langle h_k^2\rangle_t.
+\end{equation}
+The vector therefore retains information discarded by the scalar reduction.
+
+\section{Involution eigenbasis}
+For each frozen pair $(F_{k,+},F_{k,-})$, define
+\begin{align}
+S_k&=\frac{F_{k,+}+F_{k,-}}{\sqrt2},\\
+A_k&=\frac{F_{k,+}-F_{k,-}}{\sqrt2}.
+\end{align}
+Under member swap $X$, these coordinates satisfy
+\begin{equation}
+XS_k=S_k,\qquad XA_k=-A_k.
+\end{equation}
+Hence the pair space decomposes into explicit $+1$ and $-1$ eigenspaces,
+\begin{equation}
+\mathcal V_{\rm sym}=\left(S_0,\ldots,S_{17}\right),\qquad
+\mathcal V_{\rm anti}=\left(A_0,\ldots,A_{17}\right).
+\end{equation}
+This decomposition is algebraic and is derived directly from the input field and frozen matching.
+
+\section{Recurrence and identifiability subvector}
+V6 and V7 provide the ordered measured subvector
+\begin{equation}
+\mathcal V_{\rm rec}=
+[D_R,D_\Psi,D_\epsilon,D_{\dot\epsilon},D_W,D_Z,D_\tau,D_H,
+\rho_{\rm pre},\rho_{\rm post},\rho_{\rm recv}].
+\end{equation}
+The schema records these coordinates as \texttt{MEASURED\_DERIVED} and does not mix them with exact arithmetic coordinates.
+
+\section{Exact cyclic-arithmetic subvector}
+For a shift $\Delta$ on a cycle of modulus $N$, define
+\begin{equation}
+\mathcal V_{\rm arith}(\Delta;N)=
+[\Delta\bmod N,-\Delta\bmod N,\gcd(\Delta,N),v_2(\Delta),
+\operatorname{prime}(\Delta),\operatorname{unit}_N(\Delta),N].
+\end{equation}
+These coordinates are marked \texttt{EXACT}. Their inclusion does not assert a causal or physical prime-generation mechanism.
+
+\section{Instrument-transform subvector}
+The instrument layer is represented by
+\begin{equation}
+\mathcal V_{\rm inst}=
+[\rho_{\rm pre},\rho_{\rm post},\Delta\rho,
+C_T^{\rm pre},C_T^{\rm post},\Delta C_T],
+\end{equation}
+with
+\begin{equation}
+\Delta\rho=\rho_{\rm post}-\rho_{\rm pre},\qquad
+\Delta C_T=C_T^{\rm post}-C_T^{\rm pre}.
+\end{equation}
+This subvector records a transformation through the instrument rather than only an endpoint state.
+
+\section{Epistemic typing and provenance}
+Each subvector carries an explicit epistemic status and provenance string. The current statuses are:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Subspace & Dimension & Status\\
+\midrule
+core phase & 36 & DERIVED\_EXACT\_FROM\_INPUT\\
+pair log-gain & 18 & DERIVED\_EXACT\_FROM\_INPUT\\
+symmetric involution & 18 complex & DERIVED\_EXACT\_FROM\_INPUT\\
+antisymmetric involution & 18 complex & DERIVED\_EXACT\_FROM\_INPUT\\
+recurrence/identifiability & 11 & MEASURED\_DERIVED\\
+cyclic arithmetic & 7 & EXACT\\
+instrument transform & 6 & MEASURED\_DERIVED\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exact and measured coordinates therefore remain distinguishable in every packet.
+
+\section{Executable contract}
+The normative machine-readable specification is \texttt{PHASENAV\_VECTOR\_SCHEMA\_V2.json}. The executable implementation is \texttt{phasenav\_telescope/vector\_schema\_v2.py}, with canonical public surface \texttt{phasenav\_telescope\_v5/analysis/vector\_schema.py}. The regression suite after introduction of the schema records \texttt{65/65 PASS}.
