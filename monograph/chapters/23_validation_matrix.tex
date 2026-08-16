@@ -35,6 +35,9 @@ V8-A robustness & Operator perturbations & PASS; 80 configurations, win fraction
 V8-A robustness & Deterministic instrument resolution & PASS; 120 configurations, win fraction 1.00, median ratio approximately 0.5189.\\
 V8-A robustness & Full stochastic detector & FAIL under frozen criterion; 160 configurations, win fraction 0.63125, median ratio approximately 0.9880.\\
 V8-A robustness & Stochastic ablation & Jitter-only and gain-only PASS; detector-noise cases FAIL. Classification: \texttt{MODEL\_NOISE\_LIMITED}.\\
-V8-A robustness & Current full regression & 79/79 PASS; promotion remains \texttt{CANDIDATE\_NOT\_PROMOTED}; shift-reveal gate remains closed.\\
+V8-A robustness & Stage regression & 79/79 PASS; promotion remains \texttt{CANDIDATE\_NOT\_PROMOTED}; shift-reveal gate remains closed.\\
+V8-A noise-aware & Delta-method correction & Aggregate win fraction 0.78125 and median ratio approximately 0.86764; FAIL under unchanged 0.80 win-fraction gate.\\
+V8-A noise-aware & Profile split & Ideal PASS 1.00; baseline FAIL 0.65; low-noise PASS 0.80; stress FAIL 0.675.\\
+V8-A noise-aware & Current full regression & 85/85 PASS; status \texttt{NOISE\_AWARE\_PARTIAL\_RECOVERY\_FAIL\_CLOSED}; shift-reveal gate remains closed.\\
 \bottomrule
 \end{longtable}
