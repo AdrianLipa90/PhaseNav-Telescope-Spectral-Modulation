@@ -1,0 +1,9 @@
+{
+  "schema": "PHASENAV_TELESCOPE_TEST_RECEIPT_V8A_ROBUSTNESS",
+  "status": "PASS",
+  "tests": "78/78 PASS",
+  "command": "python -m pytest -q",
+  "scope": "V1-Vector Algebra V2 regression plus V8-A robustness gate",
+  "robustness_status": "ROBUSTNESS_PARTIAL_PASS_STOCHASTIC_FAIL",
+  "promotion_status": "CANDIDATE_NOT_PROMOTED"
+}
