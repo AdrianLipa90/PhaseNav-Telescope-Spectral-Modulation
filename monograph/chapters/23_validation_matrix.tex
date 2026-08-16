@@ -28,6 +28,13 @@ V8-A & Regression receipt & 58/58 PASS for half-duality and cyclic-audit scope.\
 Vector Schema V2 & Typed subspace contract & 36D core preserved; pair, involution, recurrence, arithmetic, and instrument subspaces typed separately; flattening forbidden by default.\\
 Vector Schema V2 & Regression receipt & 65/65 PASS after schema integration.\\
 Vector Algebra V2 & Linear pair algebra & $X^2=I$, $P_\pm^2=P_\pm$, $P_+P_-=0$, $P_++P_-=I$, inverse pair analysis/synthesis, and norm preservation verified.\\
-Vector Algebra V2 & Current full regression & 72/72 PASS.\\
+Vector Algebra V2 & Regression receipt & 72/72 PASS after algebra completion.\\
+V8-A robustness & Frozen criterion & Win fraction $\geq0.80$ and median $C_{\rm int}/C_{\rm shift}<1$, fixed before V7 shift re-use.\\
+V8-A robustness & Frame-count axis & PASS; 40 configurations, win fraction 1.00, median ratio approximately 0.8880.\\
+V8-A robustness & Operator perturbations & PASS; 80 configurations, win fraction 1.00, median ratio approximately 0.8880.\\
+V8-A robustness & Deterministic instrument resolution & PASS; 120 configurations, win fraction 1.00, median ratio approximately 0.5189.\\
+V8-A robustness & Full stochastic detector & FAIL under frozen criterion; 160 configurations, win fraction 0.63125, median ratio approximately 0.9880.\\
+V8-A robustness & Stochastic ablation & Jitter-only and gain-only PASS; detector-noise cases FAIL. Classification: \texttt{MODEL\_NOISE\_LIMITED}.\\
+V8-A robustness & Current full regression & 79/79 PASS; promotion remains \texttt{CANDIDATE\_NOT\_PROMOTED}; shift-reveal gate remains closed.\\
 \bottomrule
 \end{longtable}
