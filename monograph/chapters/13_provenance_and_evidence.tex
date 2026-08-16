@@ -19,4 +19,6 @@ A result packet should identify at least:
 The provenance subsystem computes SHA-256 hashes for repository and evidence files. Manifests are generated from actual bytes and are not reconstructed from filenames or timestamps.
 
 \section{Test receipts}
-A test receipt states the executed suite, pass/fail count, and relevant diagnostic values. V6 records 38/38 passing tests for the regression suite before this modular-layout extension. The modular package adds additional layout/import tests and must be included in the next receipt.
+Test receipts are versioned evidence objects. Historical receipts are preserved with their original scope rather than rewritten after later development stages. V6 recorded 38/38 PASS at the recurrence-decomposition stage, V7 recorded 48/48 PASS after identifiability localization, V8-A recorded 58/58 PASS after half-duality feasibility and exact cyclic arithmetic, Vector Schema V2 recorded 65/65 PASS, and the completed Vector Algebra V2 integration records the current full-regression status of \texttt{72/72 PASS}.
+
+The current authoritative receipts are \texttt{TEST\_RECEIPT\_VECTOR\_SCHEMA\_V2.json} and \texttt{TEST\_RECEIPT\_VECTOR\_ALGEBRA\_V2.json}. Earlier receipts remain valid only for the historical code state and gate named by each receipt.
