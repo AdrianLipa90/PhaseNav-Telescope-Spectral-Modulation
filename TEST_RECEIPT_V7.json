@@ -1,0 +1,7 @@
+{
+  "schema": "PHASENAV_TELESCOPE_TEST_RECEIPT_V7",
+  "status": "PASS",
+  "tests": "48/48 PASS",
+  "terminal36d_receipt_sha256": "574c5e1af05b9e8fe06e3f8c842421a7ab6c556256038e73379943955b79f3a8",
+  "terminal36d_shell_used": false
+}
