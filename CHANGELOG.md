@@ -1,5 +1,17 @@
 # Changelog
 
+## V8-A - Half-Duality Pair-Geometry Feasibility
+- Added a frozen interleaved 18-pair telescope probe derived from the complementary-pair form used in the Secret-of-a-Half PhaseNav construction.
+- Kept the telescope modulation generator unchanged.
+- Added the radial pair defect based on logarithmic gain ratios.
+- Added deterministic null controls: shifted nearest-neighbour, half-offset, reversed, and random perfect matchings.
+- Rejected naive spectral reflection `k -> 35-k` as a unified-field involution after a failed covariance check.
+- Multi-source feasibility: interleaved pairing beat the shifted nearest-neighbour control for all 8 supported source labels.
+- Random-perfect-matching z-scores ranged from approximately -2.99 to -4.11 in the frozen 512-matching null bank.
+- Status remains `CANDIDATE_NOT_PROMOTED`; no canonical identification between telescope T36 and the Secret-of-a-Half theta state is asserted.
+- Added machine-readable evidence, canonical analysis surface, tests, and monograph Chapter 18b.
+- Regression suite: 53/53 PASS.
+
 ## V7 - Identifiability & Spectral Equivalence Decomposition
 - Added operator-by-operator shift decomposition for zeta, temporal, plasma, information, harmonic, and derived Lambda_K components.
 - Added pre-instrument, post-instrument, and nuisance-reduced receiver correlations.
