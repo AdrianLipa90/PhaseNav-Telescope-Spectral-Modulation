@@ -1,10 +1,10 @@
 # PhaseNav Telescope Spectral Modulation
 
-Private project repository for PhaseNav coded spectral modulation, instrument-aware reconstruction, validation, recurrence decomposition, identifiability, and receiver equivalence analysis.
+Private project repository for PhaseNav coded spectral modulation, instrument-aware reconstruction, validation, recurrence decomposition, identifiability, receiver equivalence analysis, and half-duality feasibility testing.
 
 ## Current head
 
-**V7 - Identifiability & Spectral Equivalence Decomposition / modular V5+ architecture**
+**V8-A - Half-Duality Pair-Geometry Feasibility / modular V5+ architecture**
 
 Canonical package: `phasenav_telescope_v5/`.
 
@@ -17,7 +17,7 @@ The responsibility-oriented package contains:
 - `validation/` - controls, frozen threshold calibration, holdout, injection-recovery, detector quality, and metrics;
 - `data/` - FITS adapter, NOEMA/T36 projection hook, and validated contracts;
 - `provenance/` - evidence packets and SHA-256 manifests;
-- `analysis/` - V6 recurrence/equivalence decomposition and V7 identifiability localization;
+- `analysis/` - V6 recurrence/equivalence decomposition, V7 identifiability localization, and V8-A half-duality feasibility;
 - `receiver/` - nuisance projection and receiver quotient geometry;
 - `benchmarks/` - versioned benchmark entry points.
 
@@ -35,17 +35,31 @@ For the current calibrated instrument model, shifts `+8` and `+53` satisfy the e
 
 Machine-readable evidence: `PHASENAV_TELESCOPE_IDENTIFIABILITY_V7.json`.
 
+## V8-A frozen pair-geometry probe
+
+V8-A introduces an independent falsification-first probe based on the 18-pair interleaved geometry used by the Secret-of-a-Half PhaseNav construction. The telescope generator is unchanged and no canonical identification between telescope T36 and the Secret-of-a-Half theta state is asserted.
+
+Frozen pairing:
+
+```text
+(0,1), (2,3), ..., (34,35)
+```
+
+Across all eight supported source labels, the frozen interleaved pairing produced a lower radial pair defect than the shifted nearest-neighbour control. Random-perfect-matching z-scores ranged from approximately `-2.99` to `-4.11` in the frozen 512-matching null bank. Status: `CANDIDATE_NOT_PROMOTED`.
+
+Machine-readable evidence: `PHASENAV_TELESCOPE_HALF_DUALITY_FEASIBILITY_V8A.json`.
+
 ## Tests
 
 ```text
 python -m pytest -q
 ```
 
-Current V7 regression receipt: **48/48 PASS**.
+Current V8-A regression receipt: **53/53 PASS**.
 
 ## Monograph
 
-The maintained canonical LaTeX monograph is rooted at `monograph/main.tex` with responsibility-split chapters in `monograph/chapters/`. Chapter 18 contains the V7 identifiability and spectral-equivalence decomposition.
+The maintained canonical LaTeX monograph is rooted at `monograph/main.tex` with responsibility-split chapters in `monograph/chapters/`. Chapter 18 contains the V7 identifiability decomposition and Chapter `18b` records the V8-A half-duality feasibility gate.
 
 ## Architecture
 
