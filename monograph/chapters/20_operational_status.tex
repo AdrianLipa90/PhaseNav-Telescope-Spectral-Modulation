@@ -15,18 +15,23 @@ At the current development head, the repository contains:
 \item receiver quotient geometry and polarity-sensitive diagnostics;
 \item V7 operator-by-operator identifiability localization, including instrument-layer equivalence at shifts 8 and 53;
 \item V8-A frozen complementary-pair feasibility testing and exact cyclic shift arithmetic;
+\item preregistered V8-A robustness across frame counts, bounded operator perturbations, deterministic instrument resolution, and stochastic detector profiles;
+\item stochastic-path ablation with current synthetic-model classification \texttt{MODEL\_NOISE\_LIMITED};
 \item PhaseNav Vector Schema V2 with a 36D core plus typed relational subspaces;
 \item Vector Algebra V2 with pair analysis/synthesis, swap involution, symmetric/antisymmetric projectors, orthogonality, and norm preservation;
-\item modular V5+ canonical public surface with current full regression status \texttt{72/72 PASS}.
+\item modular V5+ canonical public surface with current full regression status \texttt{79/79 PASS}.
 \end{itemize}
 
-\section{Closed gate retained as evidence}
+\section{Closed gates retained as evidence}
 The former open task to decompose same-polarity shifts 8 and 53 is closed by V7. Both shifts satisfy the explicit \texttt{INSTRUMENT\_LAYER\_EQUIVALENCE} criterion in the current calibrated synthetic instrument model. This closure is a measured model result, not a claim of universal physical equivalence.
+
+The deterministic portion of the V8-A robustness gate is also closed as PASS: frame-count, bounded operator-perturbation, and deterministic instrument-resolution axes each satisfy the frozen pair-geometry criterion. The full stochastic detector axis remains FAIL under that criterion and has been localized at model level to detector noise rather than jitter or gain drift.
 
 \section{Open gates}
 Current technical gates are:
 \begin{enumerate}
-\item complete the V8-A robustness gate across frame counts, spectral resolutions, instrument profiles, and bounded operator perturbations before any promotion of the half-duality candidate;
+\item develop and preregister a detector-noise-aware pair statistic without changing the frozen interleaved pairing or fitting to the V7 shift labels;
+\item keep the V7 shift-reveal gate closed until that stochastic-noise gate passes;
 \item bind a concrete calibrated instrument profile to measured data;
 \item run real-background injection-recovery with a frozen threshold protocol;
 \item complete migration from the legacy implementation package to direct canonical-module ownership while preserving all regression and evidence outputs.
