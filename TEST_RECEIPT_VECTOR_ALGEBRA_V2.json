@@ -1,0 +1,8 @@
+{
+  "schema": "PHASENAV_VECTOR_ALGEBRA_V2_TEST_RECEIPT",
+  "status": "PASS",
+  "tests": "72/72 PASS",
+  "command": "python -m pytest -q",
+  "laws_verified": ["X^2=I", "P_plus^2=P_plus", "P_minus^2=P_minus", "P_plus P_minus=0", "P_plus+P_minus=I", "pair_analysis/pair_synthesis inverse", "swap eigenvalues +/-1", "Hermitian norm conservation"],
+  "claim_status": "EXACT_LINEAR_ALGEBRA_UP_TO_FLOATING_POINT"
+}
