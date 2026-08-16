@@ -1,0 +1,24 @@
+{
+  "schema": "PHASENAV_TELESCOPE_MULTI_EXPOSURE_PREREG_V8A",
+  "status": "FROZEN_BEFORE_HOLDOUT_EXECUTION",
+  "branch": "noema/v8a-robustness",
+  "purpose": "Prospective multi-exposure holdout for the frozen V8-A pair geometry using a detector-noise calibration derived only from disjoint calibration exposures.",
+  "independence_boundary": "Prospective holdout inside the same synthetic instrument model. This is not laboratory, telescope, or externally independent validation.",
+  "v7_shift_labels_used": false,
+  "frozen_pairing": "INTERLEAVED_(0,1),(2,3),...,(34,35)",
+  "control_pairing": "SHIFTED_NEAREST_(1,2),(3,4),...,(35,0)",
+  "calibration_seeds": [401, 503, 607, 709, 811],
+  "holdout_seeds": [907, 1009, 1103, 1201, 1301],
+  "n_sources": 8,
+  "n_frames": 128,
+  "profiles": ["ideal", "baseline", "low_noise", "stress"],
+  "calibration_rule": "For each profile, estimate one multiplicative variance scale alpha from calibration-only repeated exposures by dividing pooled empirical residual energy about the calibration median exposure by pooled predicted detector-noise variance. No holdout observation enters alpha.",
+  "holdout_rule": "For each source/profile, compute calibrated noise-aware interleaved and shifted-nearest defects independently for all five holdout exposures, then aggregate each defect by the arithmetic mean across exposures and form their ratio.",
+  "frozen_gate": {
+    "win_fraction_min": 0.8,
+    "median_ratio_max_exclusive": 1.0
+  },
+  "decision_rule": "PASS only if the global source-profile holdout summary satisfies the frozen gate. Profile summaries are diagnostics and do not alter the decision rule.",
+  "shift_reveal_rule": "OPEN only after PASS. No V7 shift labels may be evaluated if this holdout fails.",
+  "no_retuning_rule": "Holdout results may not change seeds, exposure count, aggregation, pairing, variance calibration rule, or thresholds in this test."
+}
