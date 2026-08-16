@@ -1,0 +1,11 @@
+{
+  "schema": "PHASENAV_TELESCOPE_TEST_RECEIPT_MULTI_EXPOSURE_HOLDOUT_V8A",
+  "status": "PASS",
+  "tests": "91/91 PASS",
+  "command": "python -m pytest -q",
+  "scope": "V1-Vector Algebra V2 regression plus V8-A robustness, detector-noise-aware statistic, and preregistered multi-exposure holdout",
+  "holdout_status": "MULTI_EXPOSURE_HOLDOUT_FAIL_CLOSED",
+  "promotion_status": "CANDIDATE_NOT_PROMOTED",
+  "shift_reveal_gate": "NOT_OPEN",
+  "v7_shift_labels_used": false
+}
