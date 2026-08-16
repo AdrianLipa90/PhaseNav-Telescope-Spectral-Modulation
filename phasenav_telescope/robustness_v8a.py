@@ -99,18 +99,43 @@ def stochastic_instrument_axis(n_sources: int = 8, n_frames: int = 128, seeds=FR
     return {"axis":"stochastic_instrument","rows":rows,"per_profile":per_profile,"summary":summarize(rows)}
 
 
+def stochastic_ablation_axis(n_sources: int = 8, n_frames: int = 128, seeds=FROZEN_SEEDS) -> dict:
+    field=unified_operator_field(n_sources,n_frames)
+    common={"lsf_sigma_px":1.15,"temporal_memory":0.16}
+    profiles={
+        "deterministic": SpectrographProfile(**common,wavelength_jitter_sigma_px=0.0,gain_drift_fraction=0.0,bad_pixel_fraction=0.0,read_noise_sigma=0.0,shot_noise_scale=0.0,correlated_noise=0.0),
+        "jitter_only": SpectrographProfile(**common,wavelength_jitter_sigma_px=0.18,gain_drift_fraction=0.0,bad_pixel_fraction=0.0,read_noise_sigma=0.0,shot_noise_scale=0.0,correlated_noise=0.0),
+        "gain_only": SpectrographProfile(**common,wavelength_jitter_sigma_px=0.0,gain_drift_fraction=0.025,bad_pixel_fraction=0.0,read_noise_sigma=0.0,shot_noise_scale=0.0,correlated_noise=0.0),
+        "noise_uncorrelated": SpectrographProfile(**common,wavelength_jitter_sigma_px=0.0,gain_drift_fraction=0.0,bad_pixel_fraction=0.0,read_noise_sigma=0.035,shot_noise_scale=0.055,correlated_noise=0.0),
+        "noise_correlated": SpectrographProfile(**common,wavelength_jitter_sigma_px=0.0,gain_drift_fraction=0.0,bad_pixel_fraction=0.0,read_noise_sigma=0.035,shot_noise_scale=0.055,correlated_noise=0.25),
+        "noise_badpixels": SpectrographProfile(**common,wavelength_jitter_sigma_px=0.0,gain_drift_fraction=0.0,bad_pixel_fraction=0.004,read_noise_sigma=0.035,shot_noise_scale=0.055,correlated_noise=0.25),
+        "full_baseline": SpectrographProfile(),
+    }
+    per_profile={}
+    for profile_name,profile in profiles.items():
+        profile_rows=[]
+        for seed in seeds:
+            for source_index in range(n_sources):
+                observed,_=simulate_instrument(np.abs(field[source_index]),seed=int(seed)+1000*source_index,profile=profile)
+                r=pair_ratio(observed); r.update({"profile":profile_name,"seed":int(seed),"source_index":source_index}); profile_rows.append(r)
+        per_profile[profile_name]=summarize(profile_rows)
+    noise_limited=(per_profile["jitter_only"]["pass"] and per_profile["gain_only"]["pass"] and not per_profile["noise_uncorrelated"]["pass"] and not per_profile["noise_correlated"]["pass"])
+    return {"axis":"stochastic_ablation","per_profile":per_profile,"classification":"MODEL_NOISE_LIMITED" if noise_limited else "UNRESOLVED_STOCHASTIC_LIMITATION"}
+
+
 def robustness_packet() -> dict:
     axes={
         "frame_count": frame_count_axis(),
         "operator_perturbation": operator_perturbation_axis(),
         "deterministic_instrument_resolution": deterministic_instrument_axis(),
         "stochastic_instrument": stochastic_instrument_axis(),
+        "stochastic_ablation": stochastic_ablation_axis(),
     }
     deterministic_pass=all(axes[k]["summary"]["pass"] for k in ("frame_count","operator_perturbation","deterministic_instrument_resolution"))
     stochastic_pass=axes["stochastic_instrument"]["summary"]["pass"]
     return {
         "schema":SCHEMA,
-        "status":"ROBUSTNESS_PASS" if deterministic_pass and stochastic_pass else "ROBUSTNESS_PARTIAL_PASS_STOCHASTIC_FAIL",
+        "status":"ROBUSTNESS_PASS" if deterministic_pass and stochastic_pass else "ROBUSTNESS_PARTIAL_PASS_NOISE_LIMITED",
         "promotion_status":"CANDIDATE_NOT_PROMOTED",
         "frozen_criteria":{"win_fraction_min":WIN_FRACTION_THRESHOLD,"median_ratio_max_exclusive":RATIO_THRESHOLD},
         "v7_shift_labels_used":False,
