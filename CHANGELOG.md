@@ -1,5 +1,17 @@
 # Changelog
 
+## V8-A Preregistered Multi-Exposure Holdout
+- Preregistered the holdout before execution in `PHASENAV_TELESCOPE_MULTI_EXPOSURE_PREREG_V8A.json`.
+- Froze disjoint calibration seeds `[401,503,607,709,811]` and holdout seeds `[907,1009,1103,1201,1301]` before evaluating the holdout.
+- Kept the frozen interleaved pairing, shifted-nearest control, five holdout exposures per source/profile, and the unchanged gate `win_fraction >= 0.80` with median ratio `< 1`.
+- Estimated one calibration-only detector-variance scale per synthetic profile; no holdout observation entered calibration.
+- Prospective synthetic holdout result: global win fraction `0.65625`, median ratio `0.965597`; therefore FAIL under the frozen criterion.
+- Per profile: ideal PASS `1.00`, baseline FAIL `0.50`, low-noise FAIL `0.75`, stress FAIL `0.375`.
+- Status `MULTI_EXPOSURE_HOLDOUT_FAIL_CLOSED`; promotion remains `CANDIDATE_NOT_PROMOTED`; shift-reveal gate remains `NOT_OPEN`.
+- No V7 shift labels were used. The holdout is internal to the same synthetic instrument model and is not laboratory, telescope, or externally independent validation.
+- Added executable implementation, canonical analysis surface, machine-readable evidence, regression tests, and monograph Chapter 18d.
+- Full regression suite: 91/91 PASS.
+
 ## V8-A Detector-Noise-Aware Pair Statistic
 - Derived a noise-aware pair statistic from the existing synthetic spectrograph noise model without changing the frozen interleaved pairing and without using V7 shift labels.
 - Propagated model channel covariance into the log-gain ratio with a delta-method variance, subtracted the predicted noise contribution via `max(h^2-Var(h),0)`, and used reliability weight `1/(1+Var(h))`.
