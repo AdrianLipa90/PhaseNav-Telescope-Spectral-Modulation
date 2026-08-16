@@ -53,6 +53,46 @@ Source & $C_{\rm int}$ & $C_{\rm shift}$ & random-null $z$\\
 \section{Rejected direct involution}
 A separate feasibility check tested the naive spectral-index reflection $k\mapsto35-k$ as a candidate involution of the complete unified field. The measured relative covariance defect was approximately $1.41$, with negligible complex overlap. This candidate is therefore not used as the telescope half-duality operator.
 
+\section{Cyclic and number-theoretic audit of the V7 shifts}
+A separate exact-arithmetic audit records the four previously measured shift labels
+\begin{equation}
+\Delta\in\{8,19,53,56\}\subset \mathbb Z/64\mathbb Z.
+\end{equation}
+This audit is descriptive only: it does not use these arithmetic properties to define, select, or fit the V8-A pair geometry.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\Delta$ & $-\Delta\pmod{64}$ & $\gcd(\Delta,64)$ & $v_2(\Delta)$ & prime\\
+\midrule
+8  & 56 & 8 & 3 & no\\
+19 & 45 & 1 & 0 & yes\\
+53 & 11 & 1 & 0 & yes\\
+56 & 8  & 8 & 3 & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two exact relations reduce the apparent four-label set:
+\begin{equation}
+56\equiv -8\pmod{64},
+\qquad
+53\equiv 8-19\pmod{64}.
+\end{equation}
+Thus all four labels can be generated from the pair $\{8,19\}$ using additive inversion and subtraction in $\mathbb Z/64\mathbb Z$.
+
+The arithmetic split is also exact:
+\begin{equation}
+8=2^3,
+\qquad
+56=2^3\cdot 7,
+\end{equation}
+while $19$ and $53$ are prime. Because $64=2^6$, the even pair belongs to the non-unit sector with common $2$-adic valuation three, whereas the two odd primes are units modulo 64.
+
+The repository records these statements with status \texttt{EXACT\_ARITHMETIC\_ONLY}. No causal, physical, spectral, or prime-generation mechanism is inferred from them. The purpose of the audit is to preserve the algebraic structure for later comparison against recurrence, half-duality, instrument-equivalence, and null results without post-hoc reconstruction.
+
+Executable implementation: \texttt{phasenav\_telescope/shift\_arithmetic\_v8a.py}. Machine-readable evidence: \texttt{PHASENAV\_TELESCOPE\_SHIFT\_ARITHMETIC\_AUDIT\_V8A.json}.
+
 \section{Status and next gate}
 The current status is \texttt{CANDIDATE\_NOT\_PROMOTED}. The implemented probe establishes a frozen pair geometry and falsification bank only. It does not assert a canonical identification between telescope T36 and the Secret-of-a-Half theta state.
 
