@@ -1,21 +1,49 @@
-\chapter{Identifiability Program}
-\section{Current target}
-V6 leaves same-polarity receiver degeneracies at shifts 8 and 53 as active decomposition targets. The next analysis should determine at which stage each similarity is introduced: operator field, T36 projection, cadence, calibrated instrument basis, continuum removal, nuisance projection, or candidate statistic.
+\chapter{Identifiability and Spectral Equivalence Decomposition}
+\section{V7 target}
+V7 decomposes the same-polarity receiver equivalences previously measured at shifts $\Delta=8$ and $\Delta=53$. The decomposition is evaluated at explicit stages rather than assigning a single alias label to the complete pipeline.
 
-\section{Component-wise signature}
-For each shift $\Delta$, the project can store an identifiability signature
+For each shift, the implemented signature is
 \begin{equation}
-E(\Delta)=
-\left[
-E_R,E_\Psi,E_{\epsilon},E_{\dot\epsilon},E_W,
-E_Z,E_{\Theta},E_H,E_{\rm pre},E_{\rm post},E_{\rm recv}
-\right].
+E(\Delta)=\left[E_Z,E_{\Theta},E_{\Lambda_{\rm plasma}},E_{I_\kappa},E_H,E_{\Lambda_K},E_{\rm pre},E_{\rm post},E_{\rm recv}\right].
 \end{equation}
-Each component must be computed from an explicitly defined distance or correlation, not assigned from a qualitative label alone.
+The software also performs one-factor-at-a-time ablation at the receiver stage.
 
-\section{Multi-epoch extension}
-A future multi-epoch code can be evaluated without modifying the operator definitions. Let epoch $e$ have sampling times $t_{e,n}$. The joint basis is the direct concatenation
+\section{Operator-factor distances}
+The current generator contains three factors that are invariant under a circular shift of the time axis: the source-specific zeta factor, the current temporal envelope specialization, and the current plasma weight. Their V7 relative shift distances are zero for the tested shifts. The time-dependent information and harmonic factors are nonzero.
+
+For $\Delta=8$, the normalized information-factor distance is approximately $0.7654$, with phase distance $0.25\pi$. The harmonic-factor relative distance is approximately $1.5003$, with phase distance $0.5537\pi$.
+
+For $\Delta=53$, the corresponding information-factor relative distance is approximately $1.0282$, with phase distance $0.34375\pi$. The harmonic-factor relative distance is approximately $1.3427$, with phase distance $0.4459\pi$.
+
+\section{Derived collective state}
+V7 records
+\begin{align}
+\Delta=8:&\quad D_R\approx0.0805,\qquad D_\Psi/\pi\approx0.4786,\\
+\Delta=53:&\quad D_R\approx0.0731,\qquad D_\Psi/\pi\approx0.5060.
+\end{align}
+These measured component distances do not satisfy the V6 full-recurrence criterion.
+
+\section{Localization across the forward path}
+For shift $8$,
 \begin{equation}
-B_j^{\rm joint}=B_j^{(1)}\oplus B_j^{(2)}\oplus\cdots\oplus B_j^{(E)}.
+\rho_{\rm pre}\approx-0.2073,\qquad
+\rho_{\rm post}\approx+0.6035,\qquad
+\rho_{\rm recv}\approx+0.6039.
 \end{equation}
-The same recurrence decomposition can then test whether a single-shift equivalence persists across independent cadences. This is an analysis option, not an automatic alteration of the current code family.
+For shift $53$,
+\begin{equation}
+\rho_{\rm pre}\approx-0.1580,\qquad
+\rho_{\rm post}\approx+0.5501,\qquad
+\rho_{\rm recv}\approx+0.5505.
+\end{equation}
+Under the explicit V7 criterion $|\rho_{\rm pre}|<0.30$ and $\rho_{\rm post}>0.50$, both shifts are recorded as \texttt{INSTRUMENT\_LAYER\_EQUIVALENCE}. The nuisance-reduction step changes these correlations only marginally.
+
+Shift $19$ gives $\rho_{\rm recv}\approx-0.6731$ and is recorded as \texttt{POLARITY\_REVERSED\_RECEIVER\_EQUIVALENCE}; shift $56$ gives approximately $-0.5304$ under the same metric.
+
+\section{Factor ablation}
+For shift $8$, removing the information factor changes the receiver correlation from approximately $0.6039$ to $0.3361$, while removing the harmonic factor changes it to approximately $0.7070$. For shift $53$, removing zeta changes the correlation from approximately $0.5505$ to $-0.0577$, removing information changes it to approximately $0.2686$, and removing the harmonic factor changes it to approximately $0.4712$.
+
+These are measured ablation outputs. No Gram--Schmidt orthogonalization or artificial code replacement is introduced.
+
+\section{Implementation}
+The executable implementation is \texttt{phasenav\_telescope/identifiability\_v7.py}. The canonical modular surface is \texttt{phasenav\_telescope\_v5/analysis/identifiability.py}. The machine-readable result is \texttt{PHASENAV\_TELESCOPE\_IDENTIFIABILITY\_V7.json}. The V7 regression receipt records \texttt{48/48 PASS}.
