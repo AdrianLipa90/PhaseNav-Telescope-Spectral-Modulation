@@ -14,5 +14,11 @@
 \section*{Validation}
 Null transformations, threshold calibration, holdout execution, injection-recovery, quality gates, and raw metrics are separate modules to prevent threshold logic from becoming embedded in the detector implementation.
 
-\section*{Analysis and receiver}
-\texttt{analysis/recurrence.py} measures state recurrence. \texttt{analysis/equivalence\_classes.py} stores structured equivalence signatures. \texttt{receiver/equivalence.py} measures quotient geometry at the receiver boundary. \texttt{receiver/nuisance\_projection.py} owns nuisance residualization.
+\section*{Analysis}
+\texttt{analysis/recurrence.py} measures state recurrence and \texttt{analysis/equivalence\_classes.py} stores structured equivalence signatures. \texttt{analysis/identifiability.py} exposes the V7 operator/instrument localization. \texttt{analysis/half\_duality.py} exposes the frozen V8-A complementary-pair probe. \texttt{analysis/shift\_arithmetic.py} exposes exact cyclic arithmetic without promoting it to a physical mechanism. \texttt{analysis/vector\_schema.py} owns the typed Vector Schema V2 public contract and \texttt{analysis/vector\_algebra.py} exposes the completed pair-space linear algebra.
+
+\section*{Receiver}
+\texttt{receiver/equivalence.py} measures quotient geometry at the receiver boundary. \texttt{receiver/nuisance\_projection.py} owns nuisance residualization.
+
+\section*{Regression-compatible implementation}
+The corresponding tested implementation modules remain under \texttt{phasenav\_telescope/} during migration. Their presence is a compatibility mechanism; the canonical responsibility map above defines the public architecture and extension boundary.
