@@ -1,0 +1,66 @@
+{
+  "schema": "PHASENAV_TELESCOPE_MULTI_EXPOSURE_HOLDOUT_V8A",
+  "status": "MULTI_EXPOSURE_HOLDOUT_FAIL_CLOSED",
+  "promotion_status": "CANDIDATE_NOT_PROMOTED",
+  "shift_reveal_gate": "NOT_OPEN",
+  "v7_shift_labels_used": false,
+  "preregistration": "PHASENAV_TELESCOPE_MULTI_EXPOSURE_PREREG_V8A.json",
+  "frozen_criteria": {
+    "win_fraction_min": 0.8,
+    "median_ratio_max_exclusive": 1.0
+  },
+  "calibration_seeds": [401, 503, 607, 709, 811],
+  "holdout_seeds": [907, 1009, 1103, 1201, 1301],
+  "n_sources": 8,
+  "n_frames": 128,
+  "n_holdout_exposures_per_source_profile": 5,
+  "calibrated_variance_scale": {
+    "ideal": 1.0,
+    "baseline": 0.806625845163803,
+    "low_noise": 0.8539122423373635,
+    "stress": 0.7724650860390901
+  },
+  "summary": {
+    "n": 32,
+    "win_fraction": 0.65625,
+    "median_ratio": 0.9655969845750918,
+    "min_ratio": 0.5138304566589422,
+    "max_ratio": 1.2453869101073203,
+    "pass": false
+  },
+  "per_profile": {
+    "ideal": {
+      "n": 8,
+      "win_fraction": 1.0,
+      "median_ratio": 0.8879785632248427,
+      "min_ratio": 0.5138304566589422,
+      "max_ratio": 0.9879837482888382,
+      "pass": true
+    },
+    "baseline": {
+      "n": 8,
+      "win_fraction": 0.5,
+      "median_ratio": 0.9893241606406339,
+      "min_ratio": 0.8980683376346112,
+      "max_ratio": 1.1593266033502154,
+      "pass": false
+    },
+    "low_noise": {
+      "n": 8,
+      "win_fraction": 0.75,
+      "median_ratio": 0.8961726352960907,
+      "min_ratio": 0.7024980374427291,
+      "max_ratio": 1.0842553012075669,
+      "pass": false
+    },
+    "stress": {
+      "n": 8,
+      "win_fraction": 0.375,
+      "median_ratio": 1.071550167820592,
+      "min_ratio": 0.8724950488945579,
+      "max_ratio": 1.2453869101073203,
+      "pass": false
+    }
+  },
+  "claim_boundary": "Prospective holdout inside the same synthetic instrument model. Calibration and holdout exposures are disjoint. Failure keeps the shift-reveal gate closed. This is not laboratory, telescope, or externally independent validation."
+}
