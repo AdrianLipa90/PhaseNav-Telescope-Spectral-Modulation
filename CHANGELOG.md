@@ -1,5 +1,14 @@
 # Changelog
 
+## V8-B Pairwise Exposure Variance Calibration — Candidate
+- Added a repeated-exposure variance calibration that cancels the shared source signal exactly through pairwise exposure differences before estimating the detector variance scale.
+- Uses `Var(y_i-y_j)=Var(e_i)+Var(e_j)` for independent repeated-exposure noise and excludes channels declared bad in either member of each exposure pair.
+- Preserves the V8-A calibration/holdout seed split, interleaved pairing, shifted-nearest control, noise-aware holdout statistic, and frozen success criteria; no V7 shift labels are used.
+- Added exact unit-test coverage for invariance under addition of an arbitrary signal shared by all exposures and for a known pairwise-variance case.
+- Added canonical validation surface `phasenav_telescope_v5/validation/pairwise_variance.py`, regression-compatible implementation `phasenav_telescope/pairwise_variance_v8b.py`, machine-readable numerical replay, and monograph Chapter 18e.
+- Local numerical replay against the current synthetic equations moved the global win fraction from `0.65625` to `0.6875` and the median ratio from `0.965597` to `0.938863`; the frozen gate still FAILS and the candidate remains unpromoted.
+- The numerical replay is not a repository CI receipt, telescope observation, laboratory measurement, or independent validation.
+
 ## V8-A Preregistered Multi-Exposure Holdout
 - Preregistered the holdout before execution in `PHASENAV_TELESCOPE_MULTI_EXPOSURE_PREREG_V8A.json`.
 - Froze disjoint calibration seeds `[401,503,607,709,811]` and holdout seeds `[907,1009,1103,1201,1301]` before evaluating the holdout.
