@@ -1,0 +1,30 @@
+{
+  "schema": "PHASENAV_TELESCOPE_V10_PREREG",
+  "status": "PREREGISTERED_BEFORE_FRESH_HOLDOUT_EXECUTION",
+  "base_main_sha": "871619ed18cd493277296c696ff4b0b1642dd7df",
+  "candidate": "V9_CONJUGATE_ZETA_PLUS_V8B_PAIRWISE_VARIANCE_CALIBRATION",
+  "motivation": "Integrate the already-merged V8-B exact shared-signal cancellation calibration into the already-merged V9 conjugate-symmetric zeta holdout. V9 still called the older V8-A variance calibrator, so the merged improvements were not yet composed in one prospective test.",
+  "operator": "V9_CONJUGATE_CLOSED_FINITE_PRODUCT_ZETA_UNCHANGED",
+  "variance_calibration": "V8B_PAIRWISE_EXPOSURE_DIFFERENCE_UNCHANGED",
+  "holdout_statistic": "V8A_CALIBRATED_NOISE_AWARE_LOG_GAIN_DEFECT_UNCHANGED",
+  "pairing": "INTERLEAVED_(0,1),(2,3),...,(34,35)",
+  "control": "SHIFTED_NEAREST_(1,2),(3,4),...,(35,0)",
+  "n_sources": 8,
+  "n_frames": 128,
+  "holdout_exposures_per_source_profile": 5,
+  "fresh_calibration_seeds": [2411, 2503, 2609, 2707, 2801],
+  "fresh_holdout_seeds": [2903, 3001, 3109, 3203, 3301],
+  "seed_disjointness_required": true,
+  "historical_v8a_or_v9_holdout_used_for_promotion": false,
+  "v7_shift_labels_used": false,
+  "frozen_success_criteria": {
+    "conjugation_covariance_relative_residual_max": 1e-12,
+    "global_win_fraction_min": 0.80,
+    "global_median_ratio_max_exclusive": 1.0,
+    "every_profile_win_fraction_min": 0.80,
+    "every_profile_median_ratio_max_exclusive": 1.0
+  },
+  "allowed_change_after_preregistration": "NONE_TO_OPERATOR_CALIBRATOR_PAIRING_CONTROL_STATISTIC_THRESHOLDS_PROFILE_PARAMETERS_SOURCE_COUNT_FRAME_COUNT_OR_SEEDS",
+  "promotion_rule": "PASS requires the covariance gate, aggregate gate, every-profile gate, and full repository regression. Otherwise fail closed.",
+  "claim_boundary": "This is a prospective synthetic integration test of two existing repository improvements. It is not laboratory or telescope validation, analytic-zeta proof, or independent replication."
+}
