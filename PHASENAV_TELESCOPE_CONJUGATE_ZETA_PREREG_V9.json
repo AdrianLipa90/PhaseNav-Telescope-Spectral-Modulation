@@ -1,0 +1,27 @@
+{
+  "schema": "PHASENAV_TELESCOPE_CONJUGATE_ZETA_PREREG_V9",
+  "status": "PREREGISTERED_BEFORE_FRESH_HOLDOUT_EXECUTION",
+  "candidate": "CONJUGATE_CLOSED_FINITE_PRODUCT_ZETA",
+  "base_main_sha": "acbd0a61c5892c84390a8616a064adca92c52f89",
+  "motivation": "Close the finite root set under complex conjugation so the finite-product surrogate satisfies Z(conj(s)) = conj(Z(s)) up to floating-point error.",
+  "historical_v8a_data_used_for_candidate_generation": true,
+  "historical_data_policy": "Historical V8-A results may motivate the candidate but are excluded from V9 promotion evidence.",
+  "fresh_calibration_seeds": [1409, 1511, 1601, 1709, 1801],
+  "fresh_holdout_seeds": [1901, 2003, 2111, 2203, 2309],
+  "seed_disjointness_required": true,
+  "n_sources": 8,
+  "n_frames": 128,
+  "holdout_exposures_per_source_profile": 5,
+  "frozen_pairing": "INTERLEAVED_(0,1),(2,3),...,(34,35)",
+  "frozen_control": "SHIFTED_NEAREST_(1,2),(3,4),...,(35,0)",
+  "frozen_detector_statistic": "V8A_CALIBRATED_NOISE_AWARE_LOG_GAIN_DEFECT",
+  "frozen_success_criteria": {
+    "win_fraction_min": 0.8,
+    "median_ratio_max_exclusive": 1.0,
+    "conjugation_covariance_relative_residual_max": 1e-12
+  },
+  "operator_change_only": "Replace the V3 positive-imaginary-only finite root product by the same root set closed under complex conjugation. No threshold, detector profile, pairing, source count, frame count, or holdout statistic changes are permitted after fresh holdout execution.",
+  "v7_shift_labels_used": false,
+  "promotion_rule": "Candidate remains unpromoted unless the exact operator covariance test passes, the repository regression suite passes, and the fresh V9 holdout meets all frozen success criteria.",
+  "claim_boundary": "This preregistration concerns a finite computational zeta surrogate and synthetic Telescope validation. It does not identify the surrogate with the analytic Riemann zeta function or constitute laboratory/telescope validation."
+}
