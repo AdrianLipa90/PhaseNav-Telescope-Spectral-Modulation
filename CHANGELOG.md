@@ -1,5 +1,16 @@
 # Changelog
 
+## V9 Conjugate-Symmetric Zeta Surrogate — Candidate
+- Added a versioned finite-product zeta candidate whose root set is closed under complex conjugation; the historical V3 operator remains unchanged.
+- Preregistered fresh calibration seeds `[1409,1511,1601,1709,1801]` and fresh holdout seeds `[1901,2003,2111,2203,2309]` before executing the new holdout.
+- Froze the existing V8-A pairing, shifted-nearest control, detector statistic, source/frame counts, and success criteria; added an operator covariance gate `relative residual <= 1e-12`.
+- The conjugate-closed finite product satisfies `Z(conj(s)) = conj(Z(s))` to relative residual `1.6923820041499879e-16` in the frozen probe.
+- Fresh post-preregistration numerical replay: global win fraction `0.875`, median ratio `0.8685873939731033`; aggregate frozen gate PASS.
+- Per profile: ideal PASS `1.00`, baseline PASS `0.875`, low-noise PASS `1.00`, stress FAIL `0.625`; stress remains the profile-level bottleneck.
+- Historical V8-A holdout data are excluded from V9 promotion evidence, and no V7 shift labels are used.
+- V9 remains `CANDIDATE_NOT_PROMOTED` until the full repository regression suite passes on the branch. The replay is synthetic and is not repository CI, laboratory, telescope, analytic-zeta, or independent validation.
+- Added canonical operator/modulation/validation surfaces, tests, preregistration, machine-readable replay evidence, architecture updates, and monograph Chapter 18f.
+
 ## V8-A Preregistered Multi-Exposure Holdout
 - Preregistered the holdout before execution in `PHASENAV_TELESCOPE_MULTI_EXPOSURE_PREREG_V8A.json`.
 - Froze disjoint calibration seeds `[401,503,607,709,811]` and holdout seeds `[907,1009,1103,1201,1301]` before evaluating the holdout.
