@@ -1,0 +1,51 @@
+\chapter{V8-B Pairwise Exposure Variance Calibration}
+
+\section{Motivation}
+The V8-A prospective multi-exposure holdout uses repeated calibration exposures to estimate a multiplicative detector-variance scale. In V8-A, each exposure is compared with a source-specific median reference constructed from the same calibration exposure set. The resulting reference is therefore statistically coupled to every residual used in the scale estimate.
+
+V8-B introduces a signal-cancelling calibration identity that does not require an estimated source reference. For two independent repeated exposures of the same source,
+\[
+y_i=\mu+\varepsilon_i,\qquad y_j=\mu+\varepsilon_j,
+\]
+the shared source term cancels exactly:
+\[
+y_i-y_j=\varepsilon_i-\varepsilon_j.
+\]
+For independent exposure noise,
+\[
+\operatorname{Var}(y_i-y_j)=\operatorname{Var}(\varepsilon_i)+\operatorname{Var}(\varepsilon_j).
+\]
+The variance-scale estimate is therefore formed from pairwise difference energy divided by the corresponding sum of predicted detector variances.
+
+\section{Estimator}
+For every source and every unordered pair of calibration exposures $(i,j)$, channels declared bad in either exposure are excluded. The accumulated quantities are
+\[
+E_{\mathrm{emp}}=\sum_{i<j}\sum_{t,k\in G_{ij}}(y_{i,t,k}-y_{j,t,k})^2,
+\]
+\[
+E_{\mathrm{pred}}=\sum_{i<j}\sum_{t,k\in G_{ij}}
+\left(v_{i,t,k}+v_{j,t,k}\right),
+\]
+where $G_{ij}$ is the common valid-channel set and $v$ is the detector-model channel variance propagated through the current mixing matrix. The candidate scale is
+\[
+\alpha_{\mathrm{pair}}=\frac{E_{\mathrm{emp}}}{E_{\mathrm{pred}}}.
+\]
+If both empirical and predicted energies vanish, the deterministic limit is assigned $\alpha_{\mathrm{pair}}=1$; inconsistent nonzero empirical energy with zero predicted variance fails closed.
+
+\section{Frozen holdout boundary}
+V8-B changes only the calibration treatment of the nuisance source term. The V8-A holdout seeds, calibration seeds, complementary-pair geometry, noise-aware log-ratio defect, and frozen success criteria are unchanged. In particular,
+\[
+\text{win fraction}\ge 0.80,
+\qquad
+\operatorname{median}(C_{\mathrm{int}}/C_{\mathrm{shift}})<1
+\]
+remain the promotion criteria. V7 shift labels are not used by the V8-B calibration path.
+
+\section{Implementation status}
+The implementation is exposed through
+\texttt{phasenav\_telescope\_v5/validation/pairwise\_variance.py}
+with regression compatibility in
+\texttt{phasenav\_telescope/pairwise\_variance\_v8b.py}.
+The unit-test contract includes exact invariance of the variance-scale estimate under addition of an arbitrary signal shared by all repeated exposures.
+
+V8-B remains a candidate until the repository test suite and the frozen prospective holdout are executed against the branch. No V8-A receipt or frozen criterion is overwritten.

@@ -1,0 +1,51 @@
+{
+  "schema": "GREMLIN_TELESCOPE_PAIRWISE_VARIANCE_V8B_REPLAY_V1",
+  "status": "CANDIDATE_NUMERIC_REPLAY_NOT_PROMOTED",
+  "base_main_sha": "acbd0a61c5892c84390a8616a064adca92c52f89",
+  "method": "PAIRWISE_EXPOSURE_DIFFERENCE_VARIANCE_CALIBRATION",
+  "frozen_v8a_criteria_changed": false,
+  "v7_shift_labels_used": false,
+  "calibration_seeds": [401, 503, 607, 709, 811],
+  "holdout_seeds": [907, 1009, 1103, 1201, 1301],
+  "v8a_reference": {
+    "variance_scale": {
+      "ideal": 1.0,
+      "baseline": 0.806625845163803,
+      "low_noise": 0.8539122423373635,
+      "stress": 0.7724650860390901
+    },
+    "summary": {
+      "win_fraction": 0.65625,
+      "median_ratio": 0.9655969845750918,
+      "pass": false
+    }
+  },
+  "v8b_pairwise_replay": {
+    "variance_scale": {
+      "ideal": 1.0,
+      "baseline": 0.9098539269336098,
+      "low_noise": 0.9632307715591468,
+      "stress": 0.8647822216011577
+    },
+    "summary": {
+      "n": 32,
+      "win_fraction": 0.6875,
+      "median_ratio": 0.9388633711573535,
+      "min_ratio": 0.5138304566589422,
+      "max_ratio": 1.3800750376838542,
+      "pass": false
+    },
+    "per_profile": {
+      "ideal": {"win_fraction": 1.0, "median_ratio": 0.8879785632248427, "pass": true},
+      "baseline": {"win_fraction": 0.625, "median_ratio": 0.9478141288652293, "pass": false},
+      "low_noise": {"win_fraction": 0.75, "median_ratio": 0.8792291777660997, "pass": false},
+      "stress": {"win_fraction": 0.375, "median_ratio": 1.1301926692590534, "pass": false}
+    }
+  },
+  "delta": {
+    "win_fraction": 0.03125,
+    "median_ratio": -0.0267336134177383,
+    "gate_outcome_changed": false
+  },
+  "replay_boundary": "Numerical replay of the current repository equations in the analysis environment. It is not a repository CI receipt, laboratory result, telescope observation, or independent validation. The V8-B candidate remains fail-closed until repository tests and the frozen holdout are executed from the branch."
+}
