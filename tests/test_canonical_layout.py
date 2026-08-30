@@ -5,6 +5,7 @@ from phasenav_telescope_v5.modulation.unified_field import unified_operator_fiel
 from phasenav_telescope_v5.modulation.t36_projection import unified_modulation_codes
 from phasenav_telescope_v5.analysis.recurrence import lambda_kuramoto_state
 from phasenav_telescope_v5.receiver.equivalence import receiver_quotient_geometry
+from phasenav_telescope_v5.validation.pairwise_variance import estimate_pairwise_variance_scale
 
 
 def test_canonical_kappa():
@@ -28,3 +29,10 @@ def test_lambda_kuramoto_collective_state_is_finite():
     _,p,_=unified_modulation_codes(1,32,144)
     state=lambda_kuramoto_state(p[0])
     assert np.all(np.isfinite(state["R"])) and np.all(np.isfinite(state["Psi"]))
+
+
+def test_pairwise_variance_surface_is_canonical_and_finite():
+    exposures=np.zeros((2,4,36),dtype=np.float64)
+    predicted=np.ones_like(exposures)
+    result=estimate_pairwise_variance_scale(exposures,predicted)
+    assert result["alpha"]==1.0
