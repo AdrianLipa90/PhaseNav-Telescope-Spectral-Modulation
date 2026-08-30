@@ -10,12 +10,14 @@ phasenav_telescope_v5/
 ├── operators/
 │   ├── information.py
 │   ├── zeta.py
+│   ├── zeta_conjugate_v9.py
 │   ├── sigma.py
 │   ├── temporal.py
 │   ├── plasma.py
 │   └── harmonics.py
 ├── modulation/
 │   ├── unified_field.py
+│   ├── conjugate_zeta_field_v9.py
 │   ├── t36_projection.py
 │   └── code_metrics.py
 ├── instrument/
@@ -35,7 +37,8 @@ phasenav_telescope_v5/
 │   ├── injection_recovery.py
 │   ├── detector_quality.py
 │   ├── metrics.py
-│   └── pairwise_variance.py
+│   ├── pairwise_variance.py
+│   └── conjugate_zeta_holdout_v9.py
 ├── data/
 │   ├── fits_loader.py
 │   ├── noema_projection.py
@@ -57,7 +60,9 @@ phasenav_telescope_v5/
 ```
 
 The `analysis/` and `receiver/` branches are the V6 additions. V8-B adds the
-pairwise repeated-exposure variance calibration under `validation/` while the
-legacy package retains the exact implementation for regression compatibility.
-Future results must extend this tree by responsibility rather than creating new
-monolithic version modules.
+pairwise repeated-exposure variance calibration under `validation/`. V9 adds a
+versioned conjugate-symmetric zeta operator, a matching candidate modulation
+surface, and a preregistered fresh synthetic validation surface. The historical
+V3 zeta operator and legacy implementations remain available for regression and
+evidence lineage. Future results must extend this tree by responsibility rather
+than creating new monolithic version modules.

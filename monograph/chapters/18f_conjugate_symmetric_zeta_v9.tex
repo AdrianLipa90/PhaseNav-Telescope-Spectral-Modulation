@@ -1,0 +1,55 @@
+\chapter{V9 Conjugate-Symmetric Zeta Surrogate}
+
+\section{Structural motivation}
+The historical Telescope V3 finite-product zeta modulation uses the three stored critical-line roots with positive imaginary part. V9 introduces a versioned candidate in which the same finite root set is closed under complex conjugation. The historical V3 operator is preserved unchanged.
+
+For a finite product
+\[
+Z_{\mathrm{V9}}(s)=\prod_{\rho\in\mathcal R\cup\overline{\mathcal R}}(s-\rho),
+\]
+closure of the root set under conjugation gives the covariance
+\[
+Z_{\mathrm{V9}}(\overline{s})=\overline{Z_{\mathrm{V9}}(s)}
+\]
+up to floating-point roundoff in the executable implementation. This is an operator-level property of the finite surrogate; it is not an identification with the analytic Riemann zeta function.
+
+The change is also compatible with the paired-state programme in the Secret of a Half, where the typed covariance target has the form
+\[
+P(-\overline z)=\mathsf S\,\overline{P(z)}.
+\]
+The Telescope candidate uses this only as a structural crosswalk: no semantic pairing is assigned a holonomy solely because the two formalisms share a conjugation/involution pattern.
+
+\section{Frozen V9 validation}
+Before the fresh V9 holdout was executed, the repository committed
+\texttt{PHASENAV\_TELESCOPE\_CONJUGATE\_ZETA\_PREREG\_V9.json}.
+The preregistration freezes calibration seeds
+\[
+\{1409,1511,1601,1709,1801\},
+\]
+and holdout seeds
+\[
+\{1901,2003,2111,2203,2309\}.
+\]
+The V8-A interleaved pairing, shifted-nearest control, detector statistic, source count, frame count and performance criteria remain unchanged. The additional exact-operator criterion is
+\[
+\frac{\lVert Z(\overline s)-\overline{Z(s)}\rVert}{\lVert Z(s)\rVert}\le 10^{-12}.
+\]
+Historical V8-A holdout values may motivate V9 development but are excluded from V9 promotion evidence.
+
+\section{Fresh numerical replay}
+After preregistration, an analysis-environment replay on the frozen fresh seeds produced conjugation covariance residual
+\[
+1.6923820041499879\times 10^{-16},
+\]
+with aggregate holdout win fraction
+\[
+0.875
+\]
+and median interleaved-to-shifted ratio
+\[
+0.8685873939731033.
+\]
+The aggregate frozen performance criterion therefore passes in this replay. Per profile, ideal, baseline and low-noise pass; the stress profile remains the unresolved profile-level bottleneck with win fraction $0.625$.
+
+\section{Promotion boundary}
+The V9 candidate remains unpromoted until the full repository regression suite passes on the branch. The fresh replay is synthetic and is not a repository CI receipt, laboratory measurement, telescope observation, analytic-zeta proof or independent replication.

@@ -1,0 +1,68 @@
+{
+  "schema": "PHASENAV_TELESCOPE_CONJUGATE_ZETA_FRESH_HOLDOUT_V9_REPLAY",
+  "status": "FRESH_SYNTHETIC_HOLDOUT_REPLAY_PASS_PENDING_REPOSITORY_REGRESSION",
+  "promotion_status": "CANDIDATE_NOT_PROMOTED",
+  "preregistration": "PHASENAV_TELESCOPE_CONJUGATE_ZETA_PREREG_V9.json",
+  "preregistration_commit": "214da81adbc40be93a20951d2e0fe83a68948dbf",
+  "fresh_calibration_seeds": [1409, 1511, 1601, 1709, 1801],
+  "fresh_holdout_seeds": [1901, 2003, 2111, 2203, 2309],
+  "v7_shift_labels_used": false,
+  "historical_v8a_holdout_used_for_promotion": false,
+  "frozen_criteria": {
+    "win_fraction_min": 0.8,
+    "median_ratio_max_exclusive": 1.0,
+    "conjugation_covariance_relative_residual_max": 1e-12
+  },
+  "conjugation_covariance_relative_residual": 1.6923820041499879e-16,
+  "calibrated_variance_scale": {
+    "ideal": 1.0,
+    "baseline": 0.8057477592718636,
+    "low_noise": 0.8539787918170073,
+    "stress": 0.7698764851413895
+  },
+  "summary": {
+    "n": 32,
+    "win_fraction": 0.875,
+    "median_ratio": 0.8685873939731033,
+    "min_ratio": 0.3933934436846545,
+    "max_ratio": 1.1569120050003967,
+    "pass": true
+  },
+  "per_profile": {
+    "ideal": {
+      "n": 8,
+      "win_fraction": 1.0,
+      "median_ratio": 0.6842363117348742,
+      "min_ratio": 0.3933934436846545,
+      "max_ratio": 0.9133873211231446,
+      "pass": true
+    },
+    "baseline": {
+      "n": 8,
+      "win_fraction": 0.875,
+      "median_ratio": 0.9338796885355823,
+      "min_ratio": 0.865329555719494,
+      "max_ratio": 1.0587390631621014,
+      "pass": true
+    },
+    "low_noise": {
+      "n": 8,
+      "win_fraction": 1.0,
+      "median_ratio": 0.7111305132013471,
+      "min_ratio": 0.5388820914584932,
+      "max_ratio": 0.9635532624130154,
+      "pass": true
+    },
+    "stress": {
+      "n": 8,
+      "win_fraction": 0.625,
+      "median_ratio": 0.9772677029442156,
+      "min_ratio": 0.8186068031510864,
+      "max_ratio": 1.1569120050003967,
+      "pass": false
+    }
+  },
+  "frozen_gate_result": "PASS",
+  "remaining_promotion_gate": "FULL_REPOSITORY_REGRESSION_PASS",
+  "replay_boundary": "The seed sets and criteria were committed before this fresh numerical replay. This is still an analysis-environment replay rather than a repository CI receipt, laboratory measurement, telescope observation, analytic-zeta proof, or independent replication."
+}
