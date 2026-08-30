@@ -34,7 +34,8 @@ phasenav_telescope_v5/
 │   ├── holdout.py
 │   ├── injection_recovery.py
 │   ├── detector_quality.py
-│   └── metrics.py
+│   ├── metrics.py
+│   └── pairwise_variance.py
 ├── data/
 │   ├── fits_loader.py
 │   ├── noema_projection.py
@@ -55,6 +56,8 @@ phasenav_telescope_v5/
     └── test_canonical_layout.py
 ```
 
-The `analysis/` and `receiver/` branches are the V6 additions. Future results
-must extend this tree by responsibility rather than creating new monolithic
-version modules.
+The `analysis/` and `receiver/` branches are the V6 additions. V8-B adds the
+pairwise repeated-exposure variance calibration under `validation/` while the
+legacy package retains the exact implementation for regression compatibility.
+Future results must extend this tree by responsibility rather than creating new
+monolithic version modules.
