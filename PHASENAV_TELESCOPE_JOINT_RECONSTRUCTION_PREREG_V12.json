@@ -1,0 +1,31 @@
+{
+  "schema": "PHASENAV_TELESCOPE_JOINT_RECONSTRUCTION_PREREG_V12",
+  "status": "FROZEN_BEFORE_HOLDOUT",
+  "base_main": "bc891614ad0ff3bd2a21458f300e3f934c33c1e6",
+  "candidate": "JOINT_SOURCE_NUISANCE_RECONSTRUCTION",
+  "candidate_generation_only_seeds_excluded": [33000, 43000],
+  "signal_seeds": [61001,61007,61027,61031,61043,61051,61057,61091,61099,61121,61129,61141,61151,61153,61169,61211,61223,61231,61253,61261,61283,61291,61297,61331],
+  "null_seeds": [71011,71023,71039,71059,71069,71081,71089,71119,71129,71143,71147,71153,71161,71167,71171,71191,71209,71233,71237,71249,71257,71261,71263,71287],
+  "profiles": ["ideal", "baseline", "low_noise", "stress"],
+  "n_frames": 192,
+  "n_bands": 256,
+  "weak_signal_amplitude": 0.06,
+  "modulation_depth": 0.35,
+  "legacy_reference": "phasenav_telescope.instrument.estimate_dynamic_amplitudes",
+  "candidate_model": "y_t = S_t a + D c_t + epsilon_t; a is global across frames; c_t is a per-frame degree-2 continuum nuisance vector",
+  "source_design": "calibrated static template plus calibrated dynamic modulation basis",
+  "nuisance_design": "degree-2 spectral polynomial propagated through the declared LSF",
+  "bad_pixel_policy": "exclude declared bad output channels from the fit",
+  "hidden_simulator_metadata_allowed": false,
+  "variance_oracle_allowed": false,
+  "v9_required_for_gate": false,
+  "frozen_gates": {
+    "ideal_candidate_absolute_rmse_max": 1e-11,
+    "noisy_profile_weak_signal_rmse_gain_min": 1.10,
+    "noisy_profile_null_crosstalk_rmse_gain_min": 1.15,
+    "noisy_profile_strong_signal_rmse_ratio_max": 1.15,
+    "all_outputs_finite": true,
+    "normal_matrix_condition_max": 1e10
+  },
+  "promotion_boundary": "Synthetic receiver validation only. PASS does not constitute laboratory, telescope, or independent validation. Full repository regression remains a separate gate."
+}

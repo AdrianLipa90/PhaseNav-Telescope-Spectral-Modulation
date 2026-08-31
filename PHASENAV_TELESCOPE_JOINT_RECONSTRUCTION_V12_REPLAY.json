@@ -1,0 +1,61 @@
+{
+  "schema": "PHASENAV_TELESCOPE_JOINT_RECONSTRUCTION_V12_REPLAY",
+  "status": "V12_FRESH_HOLDOUT_PASS",
+  "promotion_status": "CANDIDATE_NOT_PROMOTED",
+  "preregistration_commit": "179fb892a54b1dce5a3450b1e305b308958e22aa",
+  "base_main": "bc891614ad0ff3bd2a21458f300e3f934c33c1e6",
+  "replay_class": "LOCAL_EQUATION_FAITHFUL_REPLAY_NOT_REPOSITORY_CI",
+  "gremlin": {
+    "skill_id": "GREMLIN_GLOBAL_RESEARCH_TOOL_V1",
+    "live_binding_status": "ACTIVE_BOUND",
+    "generation": "7a20f24f3e8be9c8c00822e38f2519e3573c6197d7a8a97657597f516fa43941",
+    "authority": "CANDIDATE_ONLY",
+    "roles": ["HOUND", "MOLE", "MANTIS"]
+  },
+  "terminal36d": {
+    "runtime": "V8",
+    "live_surface": "/dev/shm/ciel_noema",
+    "live_qlift_status": "PASS",
+    "live_qlift_receipt_sha256": "a1672a335af6c2e49300ea5cd5dca3133dffcbdad8da32f2f1ad71bc865252ef",
+    "live_phi_sha256": "0ff77964fd7a0e1987bdb33639e3b2bf94df2f898dd08ce1a1dba67c5f2e1950",
+    "qlift_norm": 0.9999999999999999
+  },
+  "profiles": {
+    "ideal": {
+      "signal": {"legacy_weak_rmse": 8.395058004708509e-17, "joint_weak_rmse": 1.680169614458336e-15, "weak_gain": 0.04996553879124259, "legacy_strong_rmse": 1.868783819980842e-16, "joint_strong_rmse": 1.7538068640862486e-15, "strong_ratio": 9.38474983213536, "max_condition": 13.53923353945228, "all_finite": true},
+      "null": {"legacy_weak_rmse": 9.890925255624723e-17, "joint_weak_rmse": 1.929218875096905e-15, "weak_gain": 0.05126906741013458, "legacy_strong_rmse": 9.064933036736789e-17, "joint_strong_rmse": 2.058907526560125e-15, "strong_ratio": 22.71288180746776, "max_condition": 13.53923353945228, "all_finite": true}
+    },
+    "baseline": {
+      "signal": {"legacy_weak_rmse": 0.008050821620006194, "joint_weak_rmse": 0.005280305472402185, "weak_gain": 1.5246886116881435, "legacy_strong_rmse": 0.010598304557061827, "joint_strong_rmse": 0.00958980280775723, "strong_ratio": 0.9048431054349524, "max_condition": 17.828999415640563, "all_finite": true},
+      "null": {"legacy_weak_rmse": 0.005964118705704926, "joint_weak_rmse": 0.0043822602430905674, "weak_gain": 1.360968626888019, "legacy_strong_rmse": 0.00759898442555221, "joint_strong_rmse": 0.0065151561089576, "strong_ratio": 0.8573719518426504, "max_condition": 17.66452506951552, "all_finite": true}
+    },
+    "low_noise": {
+      "signal": {"legacy_weak_rmse": 0.0031931193039343576, "joint_weak_rmse": 0.0022450679554635446, "weak_gain": 1.4222818049510073, "legacy_strong_rmse": 0.004342596013484535, "joint_strong_rmse": 0.0038937884735618235, "strong_ratio": 0.8966499442892951, "max_condition": 15.42324963047763, "all_finite": true},
+      "null": {"legacy_weak_rmse": 0.00249666061442025, "joint_weak_rmse": 0.001832371175260661, "weak_gain": 1.362529954699321, "legacy_strong_rmse": 0.0030050793022048444, "joint_strong_rmse": 0.00259172081137759, "strong_ratio": 0.8624467279369398, "max_condition": 15.42324963047763, "all_finite": true}
+    },
+    "stress": {
+      "signal": {"legacy_weak_rmse": 0.01889540019560545, "joint_weak_rmse": 0.011035823721010307, "weak_gain": 1.7121875696176503, "legacy_strong_rmse": 0.020043364556158107, "joint_strong_rmse": 0.019365396421712772, "strong_ratio": 0.9661749337270306, "max_condition": 25.46791585746041, "all_finite": true},
+      "null": {"legacy_weak_rmse": 0.012385011039573936, "joint_weak_rmse": 0.008970356102558016, "weak_gain": 1.3806599089240377, "legacy_strong_rmse": 0.015515221528139386, "joint_strong_rmse": 0.013060592627897119, "strong_ratio": 0.8417922105855598, "max_condition": 25.159757364653736, "all_finite": true}
+    }
+  },
+  "gates": {
+    "ideal_absolute_rmse": true,
+    "baseline_weak_gain": true,
+    "baseline_null_gain": true,
+    "baseline_strong_nonregression": true,
+    "low_noise_weak_gain": true,
+    "low_noise_null_gain": true,
+    "low_noise_strong_nonregression": true,
+    "stress_weak_gain": true,
+    "stress_null_gain": true,
+    "stress_strong_nonregression": true,
+    "condition": true,
+    "pass": true
+  },
+  "limitations": [
+    "Synthetic instrument model only",
+    "Full repository pytest has not yet executed on this branch",
+    "No laboratory/telescope/independent validation",
+    "Current operational modulation remains the repository default V3 path; V12 changes reconstruction only"
+  ]
+}

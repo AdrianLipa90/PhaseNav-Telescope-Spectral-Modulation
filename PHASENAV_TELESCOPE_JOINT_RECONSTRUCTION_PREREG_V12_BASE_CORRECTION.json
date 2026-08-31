@@ -1,0 +1,16 @@
+{
+  "schema": "PHASENAV_TELESCOPE_JOINT_RECONSTRUCTION_PREREG_V12_BASE_CORRECTION",
+  "status": "PROVENANCE_CORRECTION_APPEND_ONLY",
+  "original_prereg_commit": "179fb892a54b1dce5a3450b1e305b308958e22aa",
+  "original_prereg_base_field": "bc891614ad0ff3bd2a21458f300e3f934c33c1e6",
+  "actual_parent_of_prereg_commit": "435ec1bbdda71bb0ec1583d3ffc45a5e321b0fdb",
+  "actual_parent_message": "Merge V13 factor-preserving modulation codes",
+  "reason": "main advanced concurrently before the V12 branch was created; the preregistration used a previously observed main SHA in its descriptive base_main field",
+  "holdout_order_preserved": true,
+  "seed_banks_changed": false,
+  "gates_changed": false,
+  "candidate_definition_changed": false,
+  "holdout_executed_after_original_prereg_commit": true,
+  "effect_on_preregistration": "DESCRIPTIVE_BASE_FIELD_CORRECTED; FROZEN_SEEDS_AND_GATES_UNCHANGED",
+  "lineage_note": "The branch and all V12 commits are descendants of the actual parent SHA above. V13 preserves the existing transmitted code while exposing factors, so the V12 legacy receiver comparison remains on the same transmitted-code path."
+}
