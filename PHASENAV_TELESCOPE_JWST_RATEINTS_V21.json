@@ -1,6 +1,6 @@
 {
   "schema": "PHASENAV_TELESCOPE_JWST_RATEINTS_V21",
-  "status": "IMPLEMENTED_STRUCTURE_VALIDATED_DATA_EXECUTION_PENDING",
+  "status": "IMPLEMENTED_TARGETED_VALIDATED_DATA_EXECUTION_PENDING",
   "source_product": "JWST_RATEINTS",
   "canonical_adapter": "phasenav_telescope_v5/data/jwst_rateints.py",
   "implementation": "phasenav_telescope/jwst_rateints_v21.py",
@@ -39,7 +39,13 @@
     "isolated_aperture_sum": "PASS",
     "isolated_variance_propagation": "PASS",
     "isolated_dq_fail_closed": "PASS",
+    "targeted_v21_assertions": "17_OF_17_PASS",
     "v21_v20_repository_test_added": true,
+    "v21_v20_bridge": "PASS",
+    "bridge_injected_amplitudes": [1.0, 0.06],
+    "bridge_recovered_amplitudes": [1.0, 0.06],
+    "bridge_max_abs_recovery_error": 1.2562173523633646e-13,
+    "bridge_gate": 1e-10,
     "full_repository_pytest": "UNKNOWN_NOT_EXECUTED",
     "github_actions": "INFRASTRUCTURE_BLOCKED_BEFORE_TEST_STEPS",
     "github_actions_receipt": "PHASENAV_TELESCOPE_JWST_RATEINTS_V21_CI_RECEIPT.json"
