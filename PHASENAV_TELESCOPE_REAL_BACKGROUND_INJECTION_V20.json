@@ -1,0 +1,49 @@
+{
+  "schema": "PHASENAV_TELESCOPE_REAL_BACKGROUND_INJECTION_V20",
+  "status": "IMPLEMENTED_HARNESS_REAL_DATA_EXECUTION_PENDING",
+  "promotion_status": "VALIDATION_TOOL_NOT_SCIENTIFIC_PROMOTION",
+  "receiver": "V12_JOINT_SOURCE_NUISANCE_RECONSTRUCTION",
+  "transmitted_code_path": "CURRENT_V3_UNIFIED_MODULATION_CODES",
+  "protocol": {
+    "control": "a_hat_background = R(y_real)",
+    "injected": "a_hat_injected = R(y_real + S_known)",
+    "reported": "delta_a_hat = a_hat_injected - a_hat_background",
+    "truth": "known injected source amplitudes",
+    "null_control": "optional nonzero temporal roll of generated codes"
+  },
+  "data_origin_boundary": {
+    "background_noise_systematics": "OBSERVATIONAL_CONTRACT_MAY_BE_REAL",
+    "phase_nav_injected_signal": "SYNTHETIC_POST_ACQUISITION_INJECTION",
+    "claim_that_observatory_acquired_phase_nav_modulation": false
+  },
+  "implementation_gates": {
+    "minimum_integrations": 16,
+    "minimum_bands": 144,
+    "receiver_good_mask": "V18_CONSERVATIVE_UNIVERSALLY_GOOD_CHANNELS",
+    "implicit_ensemble_collapse": false,
+    "variance_oracle_used": false,
+    "hidden_simulator_metadata_used": false,
+    "already_extracted_observation_forward_profile": "IDENTITY"
+  },
+  "tests_added": [
+    "differential recovery on arbitrary structured background",
+    "conservative bad-channel handling",
+    "nonzero null-shift contract",
+    "shifted null reporting",
+    "ensemble fail-closed behavior"
+  ],
+  "validation": {
+    "real_observational_file_executed": false,
+    "full_repository_regression": "UNKNOWN_NOT_EXECUTED",
+    "github_actions_runner_state": "INFRASTRUCTURE_BLOCKED_BEFORE_TEST_STEPS"
+  },
+  "next_empirical_target": {
+    "observatory": "JWST",
+    "program": "01366",
+    "observation": "003",
+    "target": "WASP-39b",
+    "instrument_mode": "NIRSpec BOTS",
+    "desired_product": "x1dints"
+  },
+  "claim_boundary": "V20 is an injection-recovery protocol for using observational backgrounds and systematics. Until a real file is executed, it is an implemented validation harness, not empirical telescope validation. Even after execution, recovery of a post-acquisition injected PhaseNav signal tests detectability on real background; it does not establish naturally occurring PhaseNav modulation in the acquired data."
+}
