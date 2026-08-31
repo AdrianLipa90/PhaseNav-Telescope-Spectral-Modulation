@@ -1,0 +1,18 @@
+{
+  "schema": "PHASENAV_TELESCOPE_JOINT_RECONSTRUCTION_V12_CI_RECEIPT",
+  "status": "INFRASTRUCTURE_BLOCKED_BEFORE_TEST_STEPS",
+  "workflow_run_id": 33344638111,
+  "job_id": 99346333552,
+  "workflow_head_sha": "c5521b05e02d1c86cf610040d03c38ebca7b64ac",
+  "job_conclusion": "failure",
+  "runner_id": 0,
+  "runner_name": "",
+  "steps_observed": [],
+  "created_to_completed_seconds": 3,
+  "pytest_started": false,
+  "code_failure_inferred": false,
+  "repository_regression_status": "UNKNOWN_NOT_EXECUTED",
+  "one_shot_workflow_removed_before_merge": true,
+  "promotion_effect": "NO_REPOSITORY_CI_PASS_CLAIM",
+  "note": "The GitHub Actions job terminated before any declared workflow step was started. This receipt classifies the event as infrastructure-blocked and does not convert it into a code PASS or code FAIL."
+}
