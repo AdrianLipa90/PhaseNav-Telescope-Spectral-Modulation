@@ -1,6 +1,6 @@
 {
   "schema": "PHASENAV_TELESCOPE_JWST_RATEINTS_V21_CI_RECEIPT",
-  "status": "INFRASTRUCTURE_BLOCKED_BEFORE_TEST_STEPS",
+  "status": "LOCAL_TARGETED_PASS_REPOSITORY_REGRESSION_UNKNOWN",
   "workflow_run_id": 33346463082,
   "job_id": 99351434065,
   "workflow_head_sha": "137a72e89e3d579d5f009a367c8c6083519f09a2",
@@ -13,7 +13,18 @@
   "code_failure_inferred": false,
   "logs_status": "BLOB_NOT_FOUND_NO_RUNNER_LOG_CREATED",
   "repository_regression_status": "UNKNOWN_NOT_EXECUTED",
-  "temporary_workflow_policy": "REMOVE_BEFORE_MERGE",
-  "promotion_effect": "NO_REPOSITORY_CI_PASS_OR_FAIL_CLAIM",
-  "note": "The GitHub Actions job completed with failure before any workflow step started. runner_id=0, runner_name is empty, steps are empty, and the logs blob does not exist. This is classified as infrastructure-blocked rather than a code failure."
+  "temporary_workflow_removed_before_merge": true,
+  "targeted_local_validation": {
+    "v21_assertions_passed": 17,
+    "v21_assertions_total": 17,
+    "v21_status": "PASS",
+    "v21_v20_bridge_status": "PASS",
+    "bridge_injected_amplitudes": [1.0, 0.06],
+    "bridge_recovered_amplitudes": [1.0, 0.06],
+    "bridge_max_abs_recovery_error": 1.2562173523633646e-13,
+    "bridge_gate": 1e-10,
+    "null_control_finite": true
+  },
+  "promotion_effect": "V21_TARGETED_IMPLEMENTATION_VALIDATED_FULL_REPOSITORY_REGRESSION_REMAINS_UNKNOWN",
+  "note": "GitHub Actions failed before any workflow step started (runner_id=0, empty runner name, no steps, no logs blob). Targeted V21 and V21-to-V20 checks were then replayed locally from the current branch equations and passed. This does not constitute a full repository pytest pass."
 }
