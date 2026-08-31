@@ -21,10 +21,10 @@ def merge_observational_segments(
 ) -> ObservationalSpectralContract:
     """Merge already-normalized observational segments without resampling.
 
-    V22 is deliberately lossless with respect to spectral samples.  Every
+    V22 is deliberately lossless with respect to spectral samples. Every
     segment must already use the same band count and an equal spectral grid
-    under the explicitly supplied tolerance.  Flux, variance and masks are
-    concatenated only along time.  When timestamps are required, the merged
+    under the explicitly supplied tolerance. Flux, variance and masks are
+    concatenated only along time. When timestamps are required, the merged
     samples are stably ordered by timestamp and duplicate/non-increasing times
     are rejected.
     """
@@ -36,7 +36,7 @@ def merge_observational_segments(
 
     validated = [item.validate() for item in items]
     for item in validated:
-        if item.flux.ndim != 2:
+        if np.asarray(item.flux).ndim != 2:
             raise ValueError("V22 merges only explicit [time,bands] segments; ensemble policy is separate")
 
     reference = validated[0]
@@ -66,6 +66,7 @@ def merge_observational_segments(
     segment_receipts = []
 
     for index, item in enumerate(validated):
+        flux_item = np.asarray(item.flux, dtype=np.float64)
         if item.n_bands != n_bands:
             raise ValueError("segment band counts disagree")
         if str(item.axis_mode) != reference_axis_mode:
@@ -85,11 +86,11 @@ def merge_observational_segments(
                 f"max_rel={float(np.max(delta / scale))})"
             )
 
-        flux_parts.append(np.asarray(item.flux, dtype=np.float64))
+        flux_parts.append(flux_item)
         if item.variance is not None:
             variance_parts.append(np.asarray(item.variance, dtype=np.float64))
         if item.bad_pixel_mask is None:
-            mask_parts.append(np.zeros(item.flux.shape, dtype=bool))
+            mask_parts.append(np.zeros(flux_item.shape, dtype=bool))
         else:
             mask_parts.append(np.asarray(item.bad_pixel_mask, dtype=bool))
         if item.timestamps is not None:
