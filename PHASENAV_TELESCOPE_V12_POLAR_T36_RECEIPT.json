@@ -1,0 +1,48 @@
+{
+  "schema": "PHASENAV_TELESCOPE_V12_POLAR_T36_RECEIPT",
+  "status": "CANDIDATE_PASS_STRUCTURAL_NUMERICAL",
+  "promotion_status": "CANDIDATE_ONLY",
+  "live_runtime": {
+    "surface": "/dev/shm/ciel_noema",
+    "gremlin_generation": "7a20f24f3e8be9c8c00822e38f2519e3573c6197d7a8a97657597f516fa43941",
+    "gremlin_status": "ACTIVE_BOUND",
+    "terminal36d_profile": "V8_HASH_EXACT",
+    "terminal36d_vectorize_receipt_sha256": "e352ab992f2796ffab87f492639704f4f9499dfc7144bcceccdd1f63c0ad9fb3",
+    "terminal36d_candidate_append_receipt_sha256": "503cd622ee2b84802333d3dc6f99910cce0d6228f9cec2aabe8034efb1fc69bd"
+  },
+  "gremlin_roles": ["MOLE", "OWL", "MANTIS"],
+  "probe": {
+    "phase_dimension": 36,
+    "phase_probe_count": 256,
+    "spectral_bands": 256
+  },
+  "metrics": {
+    "factorization_relative_residual": 2.9080584505594006e-15,
+    "q_orthonormal_relative_residual": 1.5197557695581652e-15,
+    "a_symmetry_relative_residual": 1.1944810371490232e-16,
+    "a_min_eigenvalue": 1.1209125903790441e-07,
+    "probe_forward_equivalence_relative_residual": 2.9362345811424248e-15,
+    "stable_analysis_coordinate_relative_residual": 1.524785390460984e-15,
+    "spectral_subspace_reconstruction_relative_residual": 2.22412188750605e-15,
+    "legacy_gram_condition": 582625635365396.6,
+    "stable_coordinate_gram_condition": 1.0000000000000018,
+    "legacy_coordinate_white_noise_gain": 2474230733881.5967,
+    "stable_coordinate_white_noise_gain": 0.9999999999999998
+  },
+  "mantis_gates": {
+    "factorization_1e-10": true,
+    "orthonormality_1e-12": true,
+    "symmetric_metric_1e-12": true,
+    "positive_metric": true,
+    "forward_unchanged_1e-10": true,
+    "analysis_coordinate_1e-10": true,
+    "subspace_reconstruction_1e-10": true,
+    "stable_noise_gain_le_1p1": true
+  },
+  "mantis_pass": true,
+  "rejected_candidates": {
+    "replace_forward_map_with_qr_basis": "REJECTED_STRONG_SOURCE_RMSE_REGRESSION",
+    "replace_forward_map_with_lowdin_basis": "REJECTED_END_TO_END_RMSE_REGRESSION"
+  },
+  "claim_boundary": "V12 is an exact polar coordinate factorization of the existing Gaussian T36 spectral map. The forward Telescope signal is preserved; stable Q coordinates are an analysis representation and do not promote scientific claims."
+}
