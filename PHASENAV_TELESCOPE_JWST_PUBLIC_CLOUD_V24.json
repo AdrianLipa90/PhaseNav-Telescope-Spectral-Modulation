@@ -1,0 +1,40 @@
+{
+  "schema": "PHASENAV_TELESCOPE_JWST_PUBLIC_CLOUD_V24",
+  "status": "IMPLEMENTED_LOCAL_URI_VALIDATION_PASS_NETWORK_EXECUTION_PENDING",
+  "implementation": "phasenav_telescope/jwst_public_cloud_v24.py",
+  "canonical_adapter": "phasenav_telescope_v5/data/jwst_cloud.py",
+  "aws_public_dataset": {
+    "bucket": "stpubdata/jwst",
+    "anonymous_read": true,
+    "canonical_prefix": "s3://stpubdata/jwst/public"
+  },
+  "target_product": {
+    "filename": "jw01366003001_04101_00001-seg002_nrs1_rateints.fits",
+    "program": "01366",
+    "observation_id": "jw01366003001",
+    "uri": "s3://stpubdata/jwst/public/jw01366/jw01366003001/jw01366003001_04101_00001-seg002_nrs1_rateints.fits"
+  },
+  "contract": {
+    "identity_source": "JWST_FILENAME",
+    "program_directory_derived_from_filename": true,
+    "observation_directory_derived_from_filename": true,
+    "wildcard_discovery": false,
+    "path_components_in_filename": "REJECTED",
+    "program_directory_mismatch": "FAIL_CLOSED",
+    "observation_directory_mismatch": "FAIL_CLOSED",
+    "noncanonical_bucket_prefix": "FAIL_CLOSED",
+    "network_backend": "OPTIONAL_S3FS_ANONYMOUS",
+    "download_policy": "EXACT_OBJECT_ONLY"
+  },
+  "validation": {
+    "local_identity_and_uri_checks": "9_OF_9_PASS",
+    "exact_wasp39_uri": "PASS",
+    "path_traversal_rejection": "PASS",
+    "program_mismatch_rejection": "PASS",
+    "observation_mismatch_rejection": "PASS",
+    "bucket_mismatch_rejection": "PASS",
+    "full_repository_pytest": "UNKNOWN_NOT_EXECUTED",
+    "network_object_exists_check": "PENDING_SESSION_NETWORK_ACCESS"
+  },
+  "next_bridge": "V25_PUBLIC_CLOUD_RATEINTS_TO_V21_TO_V20"
+}
