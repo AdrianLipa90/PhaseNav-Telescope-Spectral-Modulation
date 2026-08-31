@@ -1,0 +1,80 @@
+{
+  "schema": "PHASENAV_TELESCOPE_JOINT_ORTHOGONAL_RECEIVER_V16",
+  "status": "FAIL_CLOSED_STRESS_NULL_NONREGRESSION_GATE",
+  "promotion_status": "CANDIDATE_ONLY",
+  "preregistration": "PHASENAV_TELESCOPE_JOINT_ORTHOGONAL_RECEIVER_PREREG_V16.json",
+  "code_max_abs_cross_correlation": 0.000018625072834922245,
+  "profiles": {
+    "ideal": {
+      "v12_joint_weak_rmse": 4.1793294241162956e-14,
+      "v16_joint_weak_rmse": 4.328276879537714e-14,
+      "v16_joint_strong_rmse": 4.3402632902610517e-14,
+      "v16_joint_null_weak_rmse": 8.765653171628786e-16,
+      "max_condition": 13.961669674116251
+    },
+    "baseline": {
+      "legacy_v3_weak_rmse": 0.006922576004478725,
+      "v12_joint_weak_rmse": 0.004841086529918386,
+      "v16_joint_weak_rmse": 0.004670538573063111,
+      "v16_weak_gain_over_legacy_v3": 1.4821793881339567,
+      "v16_weak_ratio_to_v12": 0.964770727438712,
+      "legacy_v3_null_weak_rmse": 0.010752685952887432,
+      "v12_joint_null_weak_rmse": 0.0046615581586754475,
+      "v16_joint_null_weak_rmse": 0.004496909230105937,
+      "v16_null_gain_over_legacy_v3": 2.3911280843518656,
+      "v16_null_ratio_to_v12": 0.964679421994749,
+      "v16_strong_ratio_to_legacy_v3": 0.8346717041438928,
+      "v16_strong_ratio_to_v12": 0.8964768455753976,
+      "max_condition": 18.09636259408972
+    },
+    "low_noise": {
+      "legacy_v3_weak_rmse": 0.002640736031980604,
+      "v12_joint_weak_rmse": 0.0019538632018149746,
+      "v16_joint_weak_rmse": 0.001908772700546248,
+      "v16_weak_gain_over_legacy_v3": 1.3834732816667403,
+      "v16_weak_ratio_to_v12": 0.976922385750015,
+      "legacy_v3_null_weak_rmse": 0.004239717316928611,
+      "v12_joint_null_weak_rmse": 0.001938575584708434,
+      "v16_joint_null_weak_rmse": 0.0018568162760536394,
+      "v16_null_gain_over_legacy_v3": 2.283326235129433,
+      "v16_null_ratio_to_v12": 0.9578250601628766,
+      "v16_strong_ratio_to_legacy_v3": 0.8098770188060632,
+      "v16_strong_ratio_to_v12": 0.8946791284957422,
+      "max_condition": 15.62987851153764
+    },
+    "stress": {
+      "legacy_v3_weak_rmse": 0.01601617604047492,
+      "v12_joint_weak_rmse": 0.009930945294304657,
+      "v16_joint_weak_rmse": 0.00998098720191507,
+      "v16_weak_gain_over_legacy_v3": 1.6046685279189483,
+      "v16_weak_ratio_to_v12": 1.0050389873398167,
+      "legacy_v3_null_weak_rmse": 0.02396650633410761,
+      "v12_joint_null_weak_rmse": 0.009619680067631793,
+      "v16_joint_null_weak_rmse": 0.009854519886794949,
+      "v16_null_gain_over_legacy_v3": 2.4320318604483933,
+      "v16_null_ratio_to_v12": 1.0244124354980726,
+      "v16_strong_ratio_to_legacy_v3": 0.9070627461285602,
+      "v16_strong_ratio_to_v12": 0.9004760786159641,
+      "max_condition": 25.453408503412646
+    }
+  },
+  "frozen_gate_results": {
+    "code_cross_correlation": true,
+    "ideal_absolute_rmse": true,
+    "baseline_all_gates": true,
+    "low_noise_all_gates": true,
+    "stress_weak_gain": true,
+    "stress_null_gain": true,
+    "stress_strong_nonregression": true,
+    "stress_weak_nonregression_to_v12": true,
+    "stress_strong_nonregression_to_v12": true,
+    "stress_null_nonregression_to_v12": false,
+    "condition": true,
+    "all_outputs_finite": true,
+    "pass": false
+  },
+  "gremlin_verdict": "COMPOSITION_NEAR_PASS_STRESS_NULL_COVARIANCE_LIMIT",
+  "next_candidate": "COVARIANCE_AWARE_JOINT_SOURCE_NUISANCE_GLS",
+  "execution_note": "Fresh equation-faithful replay; full repository regression remains a separate gate.",
+  "claim_boundary": "Synthetic receiver evidence only. V16 remains candidate-only because one preregistered stress-null nonregression gate failed."
+}

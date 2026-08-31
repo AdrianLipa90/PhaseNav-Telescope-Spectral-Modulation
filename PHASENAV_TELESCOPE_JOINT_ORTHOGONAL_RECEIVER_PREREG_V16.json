@@ -1,0 +1,36 @@
+{
+  "schema": "PHASENAV_TELESCOPE_JOINT_ORTHOGONAL_RECEIVER_PREREG_V16",
+  "status": "PREREGISTERED_BEFORE_EXECUTION",
+  "candidate": "V12_JOINT_SOURCE_NUISANCE_RECEIVER_PLUS_V15_SOURCE_ORTHOGONAL_CODES",
+  "comparators": ["LEGACY_DYNAMIC_RECEIVER_V3", "JOINT_RECEIVER_V12_WITH_V3_CODES"],
+  "signal_seeds": [81001,81013,81031,81043,81049,81071,81077,81083,81101,81119,81131,81157],
+  "null_seeds": [91009,91019,91033,91079,91081,91121,91127,91139,91153,91159,91183,91229],
+  "profiles": ["ideal", "baseline", "low_noise", "stress"],
+  "n_frames": 192,
+  "n_bands": 256,
+  "weak_signal_amplitude": 0.06,
+  "modulation_depth": 0.35,
+  "nuisance_degree": 2,
+  "frozen_gates": {
+    "code_max_abs_cross_correlation_max": 0.0001,
+    "ideal_v16_absolute_rmse_max": 1e-11,
+    "noisy_profile_v16_weak_gain_over_legacy_min": 1.10,
+    "noisy_profile_v16_null_gain_over_legacy_min": 1.15,
+    "noisy_profile_v16_strong_ratio_to_legacy_max": 1.15,
+    "noisy_profile_v16_weak_rmse_ratio_to_v12_max": 1.02,
+    "noisy_profile_v16_null_rmse_ratio_to_v12_max": 1.02,
+    "noisy_profile_v16_strong_rmse_ratio_to_v12_max": 1.02,
+    "all_outputs_finite": true,
+    "normal_matrix_condition_max": 10000000000.0
+  },
+  "controls": {
+    "same_signal_and_noise_seed_for_all_receivers": true,
+    "same_templates_instrument_profile_and_bad_pixel_mask_policy": true,
+    "v12_nuisance_model_unchanged": true,
+    "v15_code_transform_uses_only_generated_code_gram": true,
+    "hidden_simulator_metadata_allowed": false,
+    "variance_oracle_allowed": false
+  },
+  "promotion_rule": "PASS only if every frozen gate passes on every declared noisy profile and the ideal absolute gate passes; otherwise FAIL_CLOSED",
+  "claim_boundary": "Synthetic receiver validation only; full repository regression and external telescope/laboratory validation remain separate gates."
+}
