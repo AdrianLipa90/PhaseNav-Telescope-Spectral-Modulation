@@ -40,7 +40,9 @@
     "isolated_variance_propagation": "PASS",
     "isolated_dq_fail_closed": "PASS",
     "v21_v20_repository_test_added": true,
-    "full_repository_pytest": "UNKNOWN_NOT_EXECUTED"
+    "full_repository_pytest": "UNKNOWN_NOT_EXECUTED",
+    "github_actions": "INFRASTRUCTURE_BLOCKED_BEFORE_TEST_STEPS",
+    "github_actions_receipt": "PHASENAV_TELESCOPE_JWST_RATEINTS_V21_CI_RECEIPT.json"
   },
   "external_data_execution": {
     "status": "PENDING_BINARY_ACCESS",
