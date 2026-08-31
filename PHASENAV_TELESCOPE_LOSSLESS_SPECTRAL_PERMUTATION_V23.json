@@ -1,0 +1,44 @@
+{
+  "schema": "PHASENAV_TELESCOPE_LOSSLESS_SPECTRAL_PERMUTATION_V23",
+  "status": "IMPLEMENTED_LOCAL_INVARIANT_PASS_REAL_BINARY_EXECUTION_PENDING",
+  "implementation": "phasenav_telescope/spectral_permutation_v23.py",
+  "canonical_adapter": "phasenav_telescope_v5/data/spectral_permutation.py",
+  "integrated_consumer": "phasenav_telescope/jwst_x1dints_v19.py",
+  "contract": {
+    "operation": "ONE_STABLE_PERMUTATION_APPLIED_TO_FINAL_SPECTRAL_AXIS",
+    "default_direction": "ASCENDING_WAVELENGTH",
+    "interpolation": false,
+    "resampling": false,
+    "sample_value_modification": false,
+    "duplicate_wavelength_policy": "FAIL_CLOSED",
+    "provenance": ["sort_index", "inverse_index", "sort_index_sha256_le_i64"],
+    "roundtrip_supported": true
+  },
+  "local_invariant_replay": {
+    "n_bands": 16,
+    "sorted_monotonic": true,
+    "sorted_wavelength_exact": true,
+    "sorted_flux_exact": true,
+    "dq_flag_preserved": true,
+    "roundtrip_wavelength_exact": true,
+    "roundtrip_flux_exact": true,
+    "roundtrip_error_exact": true,
+    "roundtrip_dq_exact": true,
+    "sort_index": [0, 8, 1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15],
+    "sort_index_sha256_le_i64": "1f87f0259b258d2b58c89a9476d4f3dedf0686a4dd155cc8d621f96e9b8fa626"
+  },
+  "external_observed_motivation": {
+    "dataset": "JWST ERO WASP-96b NIRISS/SOSS x1dints",
+    "proposal_id": "2734",
+    "segment_count": 3,
+    "reported_shape": "2048 wavelength x 280 time",
+    "reported_input_wavelength_order": "NOT_MONOTONICALLY_INCREASING",
+    "reference": "https://zkbt.github.io/chromatic/quickstart/"
+  },
+  "validation": {
+    "generic_roundtrip_tests_added": true,
+    "v19_nonmonotonic_table_integration_tests_added": true,
+    "full_repository_pytest": "UNKNOWN_NOT_EXECUTED",
+    "github_actions": "NOT_RETRIED_KNOWN_RUNNER_INFRASTRUCTURE_BLOCKER"
+  }
+}
