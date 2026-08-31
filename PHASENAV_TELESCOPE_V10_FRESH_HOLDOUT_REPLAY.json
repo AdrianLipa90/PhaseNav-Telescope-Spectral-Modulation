@@ -1,0 +1,39 @@
+{
+  "schema": "PHASENAV_TELESCOPE_V10_FRESH_HOLDOUT_REPLAY",
+  "status": "V10_FAIL_CLOSED_STRESS_PROFILE",
+  "promotion_status": "CANDIDATE_NOT_PROMOTED",
+  "preregistration": "PHASENAV_TELESCOPE_V10_PREREG.json",
+  "preregistration_commit": "2ad86e411d2ed0509d6e0eda9c4a8dfc928e7f11",
+  "fresh_calibration_seeds": [2411, 2503, 2609, 2707, 2801],
+  "fresh_holdout_seeds": [2903, 3001, 3109, 3203, 3301],
+  "covariance_relative_residual": 1.6923820041499879e-16,
+  "calibrated_variance_scale": {
+    "ideal": 1.0,
+    "baseline": 0.9079695164670902,
+    "low_noise": 0.9604102821101203,
+    "stress": 0.8647355741702627
+  },
+  "summary": {
+    "n": 32,
+    "win_fraction": 0.875,
+    "median_ratio": 0.8322795261599514,
+    "min_ratio": 0.3933934436846545,
+    "max_ratio": 1.172923529483632,
+    "pass": true
+  },
+  "per_profile": {
+    "ideal": {"n": 8, "win_fraction": 1.0, "median_ratio": 0.6842363117348742, "min_ratio": 0.3933934436846545, "max_ratio": 0.9133873211231446, "pass": true},
+    "baseline": {"n": 8, "win_fraction": 0.875, "median_ratio": 0.9078637316707242, "min_ratio": 0.8145686666609786, "max_ratio": 1.0757794769274986, "pass": true},
+    "low_noise": {"n": 8, "win_fraction": 1.0, "median_ratio": 0.6826130451665834, "min_ratio": 0.4748243269711461, "max_ratio": 0.8481729502539074, "pass": true},
+    "stress": {"n": 8, "win_fraction": 0.625, "median_ratio": 0.9879825084316365, "min_ratio": 0.763443053846914, "max_ratio": 1.172923529483632, "pass": false}
+  },
+  "frozen_gate_result": "FAIL",
+  "failed_gate": "EVERY_PROFILE_WIN_FRACTION_MIN",
+  "post_holdout_diagnostic": {
+    "status": "CANDIDATE_GENERATION_ONLY_EXCLUDED_FROM_V10_PROMOTION",
+    "dominant_component": "READ_NOISE",
+    "stress_win_fraction_when_read_noise_removed": 1.0,
+    "note": "Removing LSF, temporal memory, jitter, or gain did not restore the stress gate."
+  },
+  "claim_boundary": "Fresh V10 synthetic holdout executed after preregistration. Subsequent ablation is diagnostic only and is not V10 promotion evidence."
+}
