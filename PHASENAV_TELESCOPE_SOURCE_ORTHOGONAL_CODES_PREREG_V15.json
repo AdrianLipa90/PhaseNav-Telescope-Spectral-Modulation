@@ -1,0 +1,41 @@
+{
+  "schema": "PHASENAV_TELESCOPE_SOURCE_ORTHOGONAL_CODES_PREREG_V15",
+  "status": "PREREGISTERED_BEFORE_EXECUTION",
+  "candidate": "V15_SOURCE_SPACE_SYMMETRIC_WHITENING_PLUS_PER_BAND_RMS_NORMALIZATION",
+  "upstream": "V14_CONJUGATE_FACTOR_RECEIVER",
+  "baseline": "CURRENT_V3_V13_FACTOR_PRESERVING_CODE_PATH",
+  "frozen_configuration": {
+    "seeds": [3203, 3301, 3407, 3511, 3607],
+    "trials_per_seed": 64,
+    "null_trials_per_seed": 64,
+    "n_sources": 2,
+    "n_frames": 192,
+    "n_bands": 256,
+    "weak_amplitude": 0.06,
+    "strong_amplitude": 1.0,
+    "modulation_depth": 0.35,
+    "duration_s": 1.0,
+    "instrument_profile": "SpectrographProfile() baseline defaults",
+    "receiver": "existing calibrated_dynamic_basis + estimate_dynamic_amplitudes"
+  },
+  "operator": {
+    "source_gram": "G_sr=<C_s,C_r>_(time,band)",
+    "symmetric_whitening": "Cw=G^(-1/2) C",
+    "post_whitening_normalization": "per-source/per-band unit temporal RMS",
+    "training_data_used": false,
+    "observation_data_used": false
+  },
+  "frozen_gates": {
+    "v15_code_max_abs_cross_correlation_max": 0.0001,
+    "v15_per_band_rms_max_abs_error_max": 1e-12,
+    "mean_weak_rmse_ratio_v15_over_v3_max_exclusive": 1.0,
+    "mean_null_crosstalk_ratio_v15_over_v3_max": 1.0,
+    "mean_strong_rmse_ratio_v15_over_v3_max": 1.05,
+    "weak_rmse_seed_wins_v15_vs_v3_min": 3,
+    "mean_weak_rmse_ratio_v15_over_v14_max": 1.01,
+    "mean_null_crosstalk_ratio_v15_over_v14_max": 1.01,
+    "mean_strong_rmse_ratio_v15_over_v14_max": 1.01
+  },
+  "promotion_rule": "PASS only if every frozen algebraic and fresh receiver gate passes; otherwise FAIL_CLOSED",
+  "claim_boundary": "Synthetic receiver benchmark only. PASS does not constitute telescope, laboratory, analytic-zeta, or independent validation."
+}
