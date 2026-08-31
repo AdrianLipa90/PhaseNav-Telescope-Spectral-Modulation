@@ -1,0 +1,37 @@
+{
+  "schema": "PHASENAV_TELESCOPE_OBSERVATIONAL_SEGMENT_MERGE_V22",
+  "status": "IMPLEMENTED_STRUCTURE_AND_BRIDGE_REPLAY_PASS_DATA_EXECUTION_PENDING",
+  "implementation": "phasenav_telescope/observational_segment_merge_v22.py",
+  "canonical_adapter": "phasenav_telescope_v5/data/segment_merge.py",
+  "contract": {
+    "input": "one or more V18 [time,bands] observational contracts",
+    "default_timestamp_policy": "REQUIRED_FOR_EVERY_SEGMENT",
+    "ordering": "STABLE_STRICT_TIMESTAMP_ASCENDING",
+    "duplicate_timestamp_policy": "FAIL_CLOSED",
+    "mixed_timestamp_availability": "FAIL_CLOSED",
+    "default_spectral_grid_policy": "EXACT_EQUALITY_RTOL_0_ATOL_0",
+    "spectral_resampling_performed": false,
+    "mixed_variance_availability": "FAIL_CLOSED",
+    "instrument_mismatch": "FAIL_CLOSED",
+    "ensemble_input": "REJECTED_REQUIRES_SEPARATE_POLICY",
+    "explicit_no_timestamp_mode": "INPUT_SEGMENT_ORDER_ONLY_WITH_REQUIRE_TIMESTAMPS_FALSE"
+  },
+  "validation": {
+    "timestamp_ordering_test_added": true,
+    "variance_and_mask_preservation_test_added": true,
+    "spectral_grid_mismatch_fail_closed_test_added": true,
+    "duplicate_and_missing_timestamp_tests_added": true,
+    "instrument_mismatch_test_added": true,
+    "v22_v20_integration_test_added": true,
+    "v22_v20_local_equation_faithful_replay": "PASS",
+    "v22_v20_local_replay_max_abs_recovery_error": 1.301736496372996e-13,
+    "local_replay_receipt": "PHASENAV_TELESCOPE_OBSERVATIONAL_SEGMENT_MERGE_V22_LOCAL_REPLAY.json",
+    "full_repository_pytest": "UNKNOWN_NOT_EXECUTED",
+    "github_actions": "NOT_RETRIED_KNOWN_RUNNER_INFRASTRUCTURE_BLOCKER"
+  },
+  "real_data_motivation": {
+    "jwst_tso_products_are_segmentable": true,
+    "identified_example_family": "JWST NIRISS ERO x1dints segments",
+    "binary_execution_status": "PENDING_ACCESS"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "PHASENAV_TELESCOPE_OBSERVATIONAL_SEGMENT_MERGE_V22_LOCAL_REPLAY",
+  "status": "V22_TO_V20_EQUATION_FAITHFUL_REPLAY_PASS",
+  "replay_class": "LOCAL_EQUATION_FAITHFUL_DEPENDENCY_CLOSURE_NOT_REPOSITORY_PYTEST",
+  "configuration": {
+    "seed": 22020,
+    "n_frames": 32,
+    "n_bands": 160,
+    "segment_frame_ranges": [[0, 11], [11, 21], [21, 32]],
+    "supplied_segment_order": ["seg002", "seg003", "seg001"],
+    "ordering_rule": "STRICT_TIMESTAMP_ASCENDING",
+    "injected_amplitudes": [1.0, 0.06],
+    "modulation_depth": 0.35,
+    "null_shift": 7
+  },
+  "merge_result": {
+    "flux_bitwise_equal_to_original_sequence": true,
+    "variance_bitwise_equal_to_original_sequence": true,
+    "timestamps_strictly_increasing": true,
+    "spectral_resampling_performed": false
+  },
+  "receiver_result": {
+    "differential_estimate": [0.9999999999998721, 0.06000000000013017],
+    "recovery_error": [-1.2789769243681803e-13, 1.301736496372996e-13],
+    "recovery_rmse": 1.2904068891353094e-13,
+    "max_abs_recovery_error": 1.301736496372996e-13,
+    "control_source_condition": 23.21711229724574,
+    "control_nuisance_condition": 13.863075863005658,
+    "injected_source_condition": 23.21711229724574,
+    "injected_nuisance_condition": 13.863075863005658,
+    "null_norm": 0.7139293936601361,
+    "true_code_norm": 1.0017983829093355,
+    "frozen_test_gate_max_abs_recovery_error_lt_1e-10": true
+  },
+  "epistemic_boundary": {
+    "repository_pytest": "UNKNOWN_NOT_EXECUTED",
+    "real_observational_binary_used": false,
+    "phase_nav_injection": "SYNTHETIC_BY_CONSTRUCTION",
+    "claim": "Segment-merge implementation bridge replay only"
+  }
+}
