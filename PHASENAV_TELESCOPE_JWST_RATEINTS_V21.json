@@ -1,0 +1,58 @@
+{
+  "schema": "PHASENAV_TELESCOPE_JWST_RATEINTS_V21",
+  "status": "IMPLEMENTED_STRUCTURE_AND_BRIDGE_REPLAY_PASS_DATA_EXECUTION_PENDING",
+  "source_product": "JWST_RATEINTS",
+  "canonical_adapter": "phasenav_telescope_v5/data/jwst_rateints.py",
+  "implementation": "phasenav_telescope/jwst_rateints_v21.py",
+  "target_observation": {
+    "program": "01366",
+    "observation": "003",
+    "segment": "002",
+    "detector": "NRS1",
+    "archive_input_filename": "jw01366003001_04101_00001-seg002_nrs1_rateints.fits",
+    "target": "WASP-39b",
+    "instrument_mode": "NIRSpec BOTS G395H",
+    "selection_source": "official STScI JDAT NSClean BOTS example"
+  },
+  "provenance_correction": {
+    "archive_input": "rateints",
+    "notebook_generated_stage2_outputs": ["calints", "x1dints"],
+    "reason": "The official STScI example downloads rateints and generates x1dints during local Stage 2 processing."
+  },
+  "current_rateints_layout": {
+    "SCI": "3D integration cube",
+    "ERR": "3D per-integration uncertainty cube",
+    "DQ": "3D per-integration quality cube",
+    "INT_TIMES": "per-integration timestamp table"
+  },
+  "extraction_contract": {
+    "array_convention": "INTEGRATION_Y_X",
+    "trace_policy": "EXPLICIT_CALLER_APERTURE",
+    "extraction": "FIXED_APERTURE_SUM",
+    "uncertainty_propagation": "SUM_PIXEL_VARIANCE",
+    "quality_policy": "DO_NOT_USE_BIT_PLUS_NONFINITE_OR_NONPOSITIVE_ERROR",
+    "default_minimum_valid_fraction": 1.0,
+    "spectral_coordinate_policy": "DETECTOR_PIXEL_OR_CALLER_PROVIDED",
+    "receiver_bridge": "V21_TO_V18_TO_V20_TO_V12"
+  },
+  "validation": {
+    "isolated_aperture_sum": "PASS",
+    "isolated_variance_propagation": "PASS",
+    "isolated_dq_fail_closed": "PASS",
+    "v21_v20_repository_test_added": true,
+    "v21_v20_local_equation_faithful_replay": "PASS",
+    "v21_v20_local_replay_max_abs_recovery_error": 1.2562173523633646e-13,
+    "v21_v20_local_replay_receipt": "PHASENAV_TELESCOPE_JWST_RATEINTS_V21_LOCAL_REPLAY.json",
+    "full_repository_pytest": "UNKNOWN_NOT_EXECUTED",
+    "github_actions": "INFRASTRUCTURE_BLOCKED_BEFORE_TEST_STEPS",
+    "github_actions_receipt": "PHASENAV_TELESCOPE_JWST_RATEINTS_V21_CI_RECEIPT.json",
+    "clean_merge_branch_contains_workflow_change": false
+  },
+  "external_data_execution": {
+    "status": "PENDING_BINARY_ACCESS",
+    "local_container_dns": "UNAVAILABLE",
+    "external_code_sandbox": "UNAUTHORIZED_403",
+    "aws_public_dataset": "stpubdata/jwst",
+    "archive_file_identity": "CONFIRMED_BY_OFFICIAL_STSCI_NOTEBOOK"
+  }
+}
