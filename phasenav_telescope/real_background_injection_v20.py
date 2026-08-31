@@ -8,9 +8,9 @@ from .joint_reconstruction_v12 import (
     joint_source_design,
     polynomial_nuisance_basis,
 )
-from .modulation import unified_modulation_codes
 from .observational_contract_v18 import ObservationalSpectralContract
 from .synthetic import overlapping_templates
+from .unified_modulation import unified_modulation_codes
 from phasenav_telescope_v5.data.receiver_adapter import receiver_ready_observation
 
 SCHEMA = "PHASENAV_TELESCOPE_REAL_BACKGROUND_INJECTION_V20"
@@ -73,9 +73,7 @@ def injection_recovery_trial(
         raise ValueError("nuisance_degree must be in [0,5]")
 
     t = _templates(a.size, n_bands, templates)
-    codes, phases, field = unified_modulation_codes(
-        a.size, n_frames, n_bands
-    )
+    codes, phases, field = unified_modulation_codes(a.size, n_frames, n_bands)
     profile = observational_identity_profile()
     design = joint_source_design(t, codes, float(modulation_depth), profile)
     nuisance = polynomial_nuisance_basis(n_bands, profile, degree=int(nuisance_degree))
@@ -117,8 +115,17 @@ def injection_recovery_trial(
         "recovery_rmse": float(np.sqrt(np.mean(error * error))),
         "max_abs_recovery_error": float(np.max(np.abs(error))),
         "universally_good_channels": int(np.sum(good)),
-        "control_condition": float(control_receipt["normal_matrix_condition"]),
-        "injected_condition": float(injected_receipt["normal_matrix_condition"]),
+        "control_source_condition": float(control_receipt["source_normal_condition"]),
+        "control_nuisance_condition": float(control_receipt["nuisance_normal_condition"]),
+        "injected_source_condition": float(injected_receipt["source_normal_condition"]),
+        "injected_nuisance_condition": float(injected_receipt["nuisance_normal_condition"]),
+        "variance_oracle_used": bool(
+            control_receipt["variance_oracle_used"] or injected_receipt["variance_oracle_used"]
+        ),
+        "hidden_simulator_metadata_used": bool(
+            control_receipt["hidden_simulator_metadata_used"]
+            or injected_receipt["hidden_simulator_metadata_used"]
+        ),
         "contract_instrument": contract.instrument,
         "contract_axis_mode": contract.axis_mode,
         "contract_noise_model_status": contract.noise_model_status,
