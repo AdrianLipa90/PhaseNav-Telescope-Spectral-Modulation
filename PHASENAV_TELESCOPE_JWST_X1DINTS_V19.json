@@ -1,0 +1,41 @@
+{
+  "schema": "PHASENAV_TELESCOPE_JWST_X1DINTS_ADAPTER_V19",
+  "status": "IMPLEMENTED_FORMAT_CONTRACT_DATASET_VALIDATION_PENDING",
+  "target": {
+    "observatory": "JWST",
+    "product": "x1dints",
+    "current_data_model": "TSOMultiSpecModel",
+    "layout": "one EXTRACT1D row per integration",
+    "required_columns": ["INT_NUM", "WAVELENGTH", "FLUX", "FLUX_ERROR", "DQ"],
+    "preferred_timestamp_columns": ["MID_TIME_MJD", "MID_TDB"]
+  },
+  "mapping": {
+    "WAVELENGTH": "common V18 wavelength axis after cross-integration equality gate",
+    "FLUX": "V18 flux [T,B]",
+    "FLUX_ERROR": "variance = FLUX_ERROR^2",
+    "DQ_DO_NOT_USE": "V18 bad_pixel_mask",
+    "INT_NUM": "integration provenance and timestamp fallback"
+  },
+  "fail_closed_gates": {
+    "minimum_bands": 8,
+    "unique_INT_NUM": true,
+    "wavelength_grid_rtol_default": 1e-10,
+    "implicit_resampling": false,
+    "ambiguous_multiple_EXTRACT1D_selection": "ERROR_REQUIRES_EXPLICIT_HDU",
+    "missing_required_column": "ERROR",
+    "invalid_or_nonpositive_FLUX_ERROR": "MASK_SAMPLE",
+    "nonfinite_FLUX": "MASK_AND_FINITE_PLACEHOLDER",
+    "nonfinite_wavelength_channel": "DROP_CHANNEL_IF_AT_LEAST_8_REMAIN"
+  },
+  "compatibility": {
+    "v18_observational_contract": true,
+    "v18_conservative_v12_receiver_adapter": true,
+    "legacy_pre_TSOMultiSpecModel_multi_extension_layout": "NOT_AUTO_NORMALIZED"
+  },
+  "validation": {
+    "numpy_structured_table_unit_tests_added": true,
+    "real_JWST_x1dints_file_executed": false,
+    "full_repository_regression": "UNKNOWN_NOT_EXECUTED"
+  },
+  "claim_boundary": "V19 implements the current documented JWST x1dints table contract. A real JWST product has not yet been executed through this adapter in the repository validation record."
+}
