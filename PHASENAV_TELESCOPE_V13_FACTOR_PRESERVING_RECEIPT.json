@@ -1,0 +1,33 @@
+{
+  "schema": "PHASENAV_TELESCOPE_V13_FACTOR_PRESERVING_RECEIPT",
+  "status": "CANDIDATE_PASS",
+  "promotion_status": "CANDIDATE_ONLY",
+  "live_runtime": {
+    "surface": "/dev/shm/ciel_noema",
+    "gremlin_generation": "7a20f24f3e8be9c8c00822e38f2519e3573c6197d7a8a97657597f516fa43941",
+    "terminal36d_profile": "V8_HASH_EXACT",
+    "terminal36d_hash_receipt_sha256": "06b1e704a84138bc1b51432affd543f2d503fda015fe1ee609c497044e490653",
+    "terminal36d_candidate_append_receipt_sha256": "174e3853379d7a6a7575206f5ca2f6f627402bd4ef2016d8e575d50f7a746e63"
+  },
+  "gremlin_roles": ["HOUND", "MOLE", "MANTIS"],
+  "factorization": "raw_projected_operator = spectral_mean + spectral_rms * whitened_code",
+  "metrics": {
+    "reconstruction_relative_residual": 4.0918079428354147e-17,
+    "spectral_rms_min": 0.07371253750883965,
+    "spectral_rms_max": 0.5585549440651008,
+    "spectral_rms_dynamic_range": 7.577475459966611,
+    "whitened_code_rms_min": 0.9999999999999998,
+    "whitened_code_rms_max": 1.0000000000000002
+  },
+  "mantis_gates": {
+    "finite": true,
+    "positive_rms": true,
+    "exact_reconstruction_1e-14": true,
+    "whitened_per_band_rms_1e-12": true
+  },
+  "mantis_pass": true,
+  "rejected_candidate": {
+    "global_source_rms_normalization": "REJECTED_END_TO_END_WEAK_RMSE_AND_CROSSTALK_REGRESSION"
+  },
+  "claim_boundary": "V13 exposes mean and RMS factors already computed by the current whitening path. Existing transmitted codes, phases and complex fields remain unchanged."
+}
