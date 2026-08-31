@@ -1,0 +1,35 @@
+{
+  "schema": "PHASENAV_TELESCOPE_V11_FRESH_HOLDOUT_REPLAY",
+  "status": "V11_FRESH_SYNTHETIC_HOLDOUT_PASS_PENDING_REPOSITORY_REGRESSION",
+  "promotion_status": "CANDIDATE_NOT_PROMOTED",
+  "preregistration": "PHASENAV_TELESCOPE_V11_PREREG.json",
+  "preregistration_commit": "eff7d1a029e3d04f4eb6e73d7d2bf1ad01d807fd",
+  "implementation_commit_before_holdout": "f4737ce0e16ce6060f12af8f39009490922c2750",
+  "fresh_calibration_seeds": [3407, 3503, 3607, 3701, 3803],
+  "fresh_holdout_seeds": [3907, 4001, 4103, 4201, 4303, 4409, 4507, 4603, 4703, 4801, 4903, 5003, 5101, 5209, 5303],
+  "historical_seed_banks_used_for_promotion": false,
+  "conjugation_covariance_relative_residual": 1.6923820041499879e-16,
+  "calibrated_variance_scale": {
+    "ideal": 1.0,
+    "baseline": 0.8994625602521851,
+    "low_noise": 0.9519216491527088,
+    "stress": 0.8560030771137361
+  },
+  "summary": {
+    "n": 32,
+    "win_fraction": 0.96875,
+    "median_ratio": 0.48795202229885004,
+    "min_ratio": 0.11160816103917416,
+    "max_ratio": 1.1611688667132407,
+    "pass": true
+  },
+  "per_profile": {
+    "ideal": {"n": 8, "win_fraction": 1.0, "median_ratio": 0.684236311734874, "min_ratio": 0.3933934436846547, "max_ratio": 0.9133873211231446, "pass": true},
+    "baseline": {"n": 8, "win_fraction": 0.875, "median_ratio": 0.33118892875020545, "min_ratio": 0.18546965615767724, "max_ratio": 1.1611688667132407, "pass": true},
+    "low_noise": {"n": 8, "win_fraction": 1.0, "median_ratio": 0.23219856059101174, "min_ratio": 0.11160816103917416, "max_ratio": 0.6706150873876969, "pass": true},
+    "stress": {"n": 8, "win_fraction": 1.0, "median_ratio": 0.6281832791092372, "min_ratio": 0.36456479258148733, "max_ratio": 0.9435954064207682, "pass": true}
+  },
+  "frozen_gate_result": "PASS",
+  "remaining_promotion_gate": "FULL_REPOSITORY_REGRESSION_PASS",
+  "claim_boundary": "Fresh V11 synthetic holdout executed only after preregistration and implementation freeze. It is not laboratory/telescope or independent validation."
+}

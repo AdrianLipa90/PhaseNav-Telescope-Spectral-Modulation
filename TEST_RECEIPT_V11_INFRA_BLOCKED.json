@@ -1,0 +1,18 @@
+{
+  "schema": "PHASENAV_TELESCOPE_V11_REPOSITORY_REGRESSION_RECEIPT",
+  "status": "INFRASTRUCTURE_BLOCKED_BEFORE_TEST_STEPS",
+  "promotion_status": "CANDIDATE_NOT_PROMOTED",
+  "workflow_run_id": 33343409176,
+  "job_id": 99343006604,
+  "head_sha_tested": "0ffc40e7cf842e1a8e063ed9b171403f9e9de2cc",
+  "workflow_name": "V11 one-shot regression",
+  "job_conclusion": "failure",
+  "runner_id": 0,
+  "steps_executed": 0,
+  "pytest_executed": false,
+  "classification": "INFRASTRUCTURE_FAILURE_NOT_CODE_TEST_FAILURE",
+  "workflow_removed_after_probe": true,
+  "fresh_holdout_status": "PASS",
+  "remaining_gate": "FULL_REPOSITORY_REGRESSION_PASS",
+  "claim_boundary": "The hosted job failed before assignment to a runner and exposed no executed steps. This receipt does not count the infrastructure failure as a software regression result."
+}

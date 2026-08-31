@@ -1,0 +1,37 @@
+{
+  "schema": "PHASENAV_TELESCOPE_V11_PREREG",
+  "status": "PREREGISTERED_BEFORE_FRESH_HOLDOUT_EXECUTION",
+  "base_main_sha": "c3466ada32e4236a47caabb373b3f7ec8dbfbc74",
+  "candidate": "STACK_EXPOSURES_BEFORE_LOG_WITH_PROPAGATED_MEAN_COVARIANCE",
+  "motivation": "V10 post-holdout ablation localized the remaining stress failure to the read-noise regime. The existing statistic applies log(abs(.)) to each noisy exposure before averaging defects. V11 instead averages independent exposures in linear observation space, propagates the covariance of that mean as alpha/m^2 times the summed exposure covariances, and only then evaluates the same debiased log-ratio pair geometry.",
+  "operator": "V9_CONJUGATE_CLOSED_FINITE_PRODUCT_ZETA_UNCHANGED",
+  "variance_calibration": "V8B_PAIRWISE_EXPOSURE_DIFFERENCE_UNCHANGED",
+  "pairing": "INTERLEAVED_(0,1),(2,3),...,(34,35)",
+  "control": "SHIFTED_NEAREST_(1,2),(3,4),...,(35,0)",
+  "stacking": {
+    "space": "LINEAR_OBSERVATION_SPACE_BEFORE_LOG",
+    "holdout_exposures_per_source_profile": 15,
+    "bad_pixel_policy": "PAIR_USES_ONLY_EXPOSURES_WHERE_BOTH_CHANNELS_ARE_GOOD",
+    "mean_covariance": "alpha/m^2 * SUM_EXPOSURE_COVARIANCE",
+    "nonlinear_statistic_after_stack": "DEBIASED_LOG_GAIN_DEFECT",
+    "reliability_weight": "1/(1+Var(h_mean))"
+  },
+  "n_sources": 8,
+  "n_frames": 128,
+  "fresh_calibration_seeds": [3407, 3503, 3607, 3701, 3803],
+  "fresh_holdout_seeds": [3907, 4001, 4103, 4201, 4303, 4409, 4507, 4603, 4703, 4801, 4903, 5003, 5101, 5209, 5303],
+  "seed_disjointness_required": true,
+  "historical_seed_banks_used_for_candidate_generation": true,
+  "historical_seed_banks_used_for_promotion": false,
+  "v7_shift_labels_used": false,
+  "frozen_success_criteria": {
+    "conjugation_covariance_relative_residual_max": 1e-12,
+    "global_win_fraction_min": 0.80,
+    "global_median_ratio_max_exclusive": 1.0,
+    "every_profile_win_fraction_min": 0.80,
+    "every_profile_median_ratio_max_exclusive": 1.0
+  },
+  "allowed_change_after_preregistration": "NONE_TO_OPERATOR_CALIBRATOR_STACKING_RULE_PAIRING_CONTROL_STATISTIC_THRESHOLDS_PROFILE_PARAMETERS_SOURCE_COUNT_FRAME_COUNT_OR_SEEDS",
+  "promotion_rule": "PASS requires covariance, aggregate, every-profile, and full repository regression gates. Otherwise fail closed.",
+  "claim_boundary": "Prospective synthetic validation of a repeated-exposure estimator. Historical revealed seed banks motivated the candidate but are excluded from V11 promotion evidence."
+}
