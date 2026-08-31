@@ -1,0 +1,37 @@
+{
+  "schema": "PHASENAV_TELESCOPE_PUBLIC_RATEINTS_RUNNER_V25",
+  "status": "IMPLEMENTED_ORCHESTRATION_VALIDATED_NETWORK_DATA_EXECUTION_PENDING",
+  "implementation": "phasenav_telescope/public_rateints_runner_v25.py",
+  "canonical_adapter": "phasenav_telescope_v5/validation/public_rateints_runner.py",
+  "pipeline": [
+    "V24_EXACT_PUBLIC_JWST_OBJECT",
+    "SHA256_BINARY_PROVENANCE",
+    "V21_RATEINTS_EXTRACTION",
+    "V18_OBSERVATIONAL_CONTRACT",
+    "V20_DIFFERENTIAL_INJECTION",
+    "V12_JOINT_RECEIVER"
+  ],
+  "contract": {
+    "aperture_selection": "EXPLICIT_CALLER_PAIR",
+    "automatic_trace_selection": false,
+    "download_identity": "EXACT_V24_OBJECT",
+    "binary_hash": "SHA256_BEFORE_REPORTING_RECEIVER_RESULT",
+    "automatic_input_deletion": false,
+    "observational_signal_origin": "PUBLIC_JWST_RATEINTS",
+    "injected_signal_origin": "SYNTHETIC_PHASE_NAV_CODE"
+  },
+  "validation": {
+    "sha256_known_vector": "PASS",
+    "local_runner_dependency_orchestration": "PASS",
+    "public_runner_exact_uri_and_origin_labels": "PASS",
+    "network_download_execution": "PENDING_SESSION_NETWORK_ACCESS",
+    "real_jwst_receiver_execution": "PENDING_SESSION_NETWORK_ACCESS",
+    "full_repository_pytest": "UNKNOWN_NOT_EXECUTED"
+  },
+  "target_product": {
+    "filename": "jw01366003001_04101_00001-seg002_nrs1_rateints.fits",
+    "uri": "s3://stpubdata/jwst/public/jw01366/jw01366003001/jw01366003001_04101_00001-seg002_nrs1_rateints.fits",
+    "target": "WASP-39b",
+    "program": "01366"
+  }
+}
