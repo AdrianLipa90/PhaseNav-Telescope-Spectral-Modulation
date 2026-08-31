@@ -1,0 +1,19 @@
+{
+  "schema": "PHASENAV_TELESCOPE_JWST_RATEINTS_V21_CI_RECEIPT",
+  "status": "INFRASTRUCTURE_BLOCKED_BEFORE_TEST_STEPS",
+  "workflow_run_id": 33346463082,
+  "job_id": 99351434065,
+  "workflow_head_sha": "137a72e89e3d579d5f009a367c8c6083519f09a2",
+  "job_conclusion": "failure",
+  "runner_id": 0,
+  "runner_name": "",
+  "steps_observed": [],
+  "pytest_started": false,
+  "install_started": false,
+  "code_failure_inferred": false,
+  "logs_status": "BLOB_NOT_FOUND_NO_RUNNER_LOG_CREATED",
+  "repository_regression_status": "UNKNOWN_NOT_EXECUTED",
+  "temporary_workflow_in_merge_branch": false,
+  "promotion_effect": "NO_REPOSITORY_CI_PASS_OR_FAIL_CLAIM",
+  "note": "The temporary workflow was executed only on a disposable branch. The job completed with failure before any step started: runner_id=0, empty runner_name, empty steps and no logs blob. The clean merge branch is based on the pre-workflow commit and contains no .github/workflows change."
+}
