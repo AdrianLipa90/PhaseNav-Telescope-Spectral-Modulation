@@ -1,0 +1,38 @@
+{
+  "schema": "PHASENAV_TELESCOPE_JWST_RATEINTS_V21_LOCAL_REPLAY",
+  "status": "V21_TO_V20_EQUATION_FAITHFUL_REPLAY_PASS",
+  "replay_class": "LOCAL_EQUATION_FAITHFUL_DEPENDENCY_CLOSURE_NOT_REPOSITORY_PYTEST",
+  "branch_base_commit": "281591c51ef0f78d9449ff138a115e5d12018d58",
+  "test_definition": "tests/test_rateints_v21_v20_integration.py",
+  "configuration": {
+    "seed": 21021,
+    "n_frames": 32,
+    "n_rows": 5,
+    "n_bands": 160,
+    "aperture_rows": [1, 4],
+    "injected_amplitudes": [1.0, 0.06],
+    "modulation_depth": 0.35,
+    "null_shift": 7
+  },
+  "result": {
+    "universally_good_channels": 160,
+    "differential_estimate": [1.000000000000112, 0.059999999999874376],
+    "recovery_error": [1.1191048088221578e-13, -1.2562173523633646e-13],
+    "recovery_rmse": 1.1896380982272929e-13,
+    "max_abs_recovery_error": 1.2562173523633646e-13,
+    "control_source_condition": 23.21711229724574,
+    "control_nuisance_condition": 13.863075863005658,
+    "injected_source_condition": 23.21711229724574,
+    "null_shift": 7,
+    "null_norm": 0.7139293936591222,
+    "true_code_norm": 1.0017983829095596,
+    "frozen_test_gate_max_abs_recovery_error_lt_1e-10": true
+  },
+  "epistemic_boundary": {
+    "repository_pytest": "UNKNOWN_NOT_EXECUTED",
+    "real_jwst_binary_used": false,
+    "observational_background_used": false,
+    "phase_nav_injection": "SYNTHETIC_BY_CONSTRUCTION",
+    "claim": "Implementation bridge replay only"
+  }
+}
