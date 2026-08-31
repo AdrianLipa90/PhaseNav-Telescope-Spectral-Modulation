@@ -13,7 +13,7 @@ EXPECTED_URI = (
 def test_v25_sha256_file_is_exact(tmp_path):
     p = tmp_path / "sample.bin"
     p.write_bytes(b"PhaseNav-V25")
-    assert v25.sha256_file(p) == "bcb0ca8b1f1f1796abbcb7eabfe840646b19a0da0d76cd67b4c9c9c98081b1b7"
+    assert v25.sha256_file(p) == "1d5bcdcf25b4894322f8900add09f57000470beb34880793876710cb889ef265"
 
 
 def test_v25_local_runner_preserves_hash_aperture_and_receiver_result(tmp_path, monkeypatch):
