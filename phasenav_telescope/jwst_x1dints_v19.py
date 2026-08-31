@@ -9,6 +9,7 @@ from .observational_contract_v18 import (
     ObservationalSpectralContract,
     make_observational_contract,
 )
+from .spectral_permutation_v23 import lossless_sort_spectral_axis
 
 SCHEMA = "PHASENAV_TELESCOPE_JWST_X1DINTS_ADAPTER_V19"
 DEFAULT_DO_NOT_USE_BIT = 1
@@ -75,14 +76,16 @@ def jwst_x1dints_table_contract(
     do_not_use_bit: int = DEFAULT_DO_NOT_USE_BIT,
     wavelength_rtol: float = 1e-10,
     wavelength_atol: float = 0.0,
+    sort_wavelength: bool = True,
     provenance: dict[str, Any] | None = None,
 ) -> ObservationalSpectralContract:
     """Convert a current JWST TSOMultiSpecModel EXTRACT1D table to V18.
 
     The current x1dints layout stores one integration per row and 2-D spectral
-    columns.  V19 requires INT_NUM, WAVELENGTH, FLUX, FLUX_ERROR and DQ.
-    Wavelength grids must already agree across integrations; V19 never performs
-    an implicit interpolation or resampling.
+    columns. V19 requires INT_NUM, WAVELENGTH, FLUX, FLUX_ERROR and DQ.
+    Wavelength grids must already agree across integrations. When requested,
+    V23 applies one stable lossless spectral permutation to wavelength, flux,
+    uncertainty and DQ; no interpolation or resampling is performed.
     """
     if int(do_not_use_bit) <= 0:
         raise ValueError("do_not_use_bit must be a positive integer bit mask")
@@ -109,13 +112,19 @@ def jwst_x1dints_table_contract(
     error = error[:, finite_channel]
     dq = dq[:, finite_channel]
 
+    permutation_receipt = None
+    if bool(sort_wavelength):
+        wavelength, (flux, error, dq), permutation_receipt = lossless_sort_spectral_axis(
+            wavelength,
+            flux,
+            error,
+            dq,
+            ascending=True,
+        )
+
     bad = (dq.astype(np.uint64) & np.uint64(int(do_not_use_bit))) != 0
     bad |= ~np.isfinite(flux)
     bad |= ~np.isfinite(error) | (error <= 0.0)
-
-    unmasked_nonfinite_flux = (~bad) & ~np.isfinite(flux)
-    if np.any(unmasked_nonfinite_flux):
-        raise ValueError("JWST FLUX contains non-finite unmasked samples")
 
     safe_flux = flux.copy()
     safe_flux[bad & ~np.isfinite(safe_flux)] = 0.0
@@ -147,6 +156,8 @@ def jwst_x1dints_table_contract(
             "integration_numbers": [int(x) for x in int_num],
             "timestamp_mode": timestamp_mode,
             "do_not_use_bit": int(do_not_use_bit),
+            "sort_wavelength": bool(sort_wavelength),
+            "spectral_permutation": permutation_receipt,
             **grid_receipt,
         }
     )
@@ -170,6 +181,7 @@ def load_jwst_x1dints_contract(
     do_not_use_bit: int = DEFAULT_DO_NOT_USE_BIT,
     wavelength_rtol: float = 1e-10,
     wavelength_atol: float = 0.0,
+    sort_wavelength: bool = True,
 ) -> ObservationalSpectralContract:
     """Load a current JWST x1dints FITS product without guessing among spectra.
 
@@ -223,6 +235,7 @@ def load_jwst_x1dints_contract(
             do_not_use_bit=int(do_not_use_bit),
             wavelength_rtol=float(wavelength_rtol),
             wavelength_atol=float(wavelength_atol),
+            sort_wavelength=bool(sort_wavelength),
             provenance=provenance,
         )
 
