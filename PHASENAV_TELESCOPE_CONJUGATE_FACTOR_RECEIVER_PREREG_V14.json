@@ -1,0 +1,42 @@
+{
+  "schema": "PHASENAV_TELESCOPE_CONJUGATE_FACTOR_RECEIVER_PREREG_V14",
+  "status": "PREREGISTERED_BEFORE_EXECUTION",
+  "candidate": "V14_CONJUGATE_ZETA_PLUS_FACTOR_PRESERVING_CODE_PATH",
+  "baseline": "CURRENT_V3_V13_FACTOR_PRESERVING_CODE_PATH",
+  "frozen_configuration": {
+    "seeds": [2609, 2711, 2803, 2909, 3011],
+    "trials_per_seed": 64,
+    "null_trials_per_seed": 64,
+    "n_sources": 2,
+    "n_frames": 192,
+    "n_bands": 256,
+    "weak_amplitude": 0.06,
+    "strong_amplitude": 1.0,
+    "modulation_depth": 0.35,
+    "duration_s": 1.0,
+    "instrument_profile": "SpectrographProfile() baseline defaults",
+    "receiver": "existing calibrated_dynamic_basis + estimate_dynamic_amplitudes"
+  },
+  "frozen_metrics": [
+    "weak_source_rmse",
+    "strong_source_rmse",
+    "null_crosstalk_mean_abs",
+    "code_max_abs_cross_correlation"
+  ],
+  "frozen_gates": {
+    "mean_weak_rmse_ratio_v14_over_v3_max_exclusive": 1.0,
+    "mean_null_crosstalk_ratio_v14_over_v3_max": 1.0,
+    "mean_strong_rmse_ratio_v14_over_v3_max": 1.05,
+    "weak_rmse_seed_wins_min": 3,
+    "code_cross_correlation_ratio_v14_over_v3_max": 1.0
+  },
+  "controls": {
+    "same_noise_realizations_for_v3_and_v14": true,
+    "same_templates_amplitudes_instrument_receiver": true,
+    "legacy_v3_operator_unchanged": true,
+    "v9_conjugate_operator_reused_without_parameter_tuning": true,
+    "v13_mean_rms_factorization_semantics_reused": true
+  },
+  "promotion_rule": "PASS only if every frozen gate passes; otherwise FAIL_CLOSED",
+  "claim_boundary": "Synthetic receiver benchmark only. PASS does not constitute telescope, laboratory, analytic-zeta, or independent validation."
+}
