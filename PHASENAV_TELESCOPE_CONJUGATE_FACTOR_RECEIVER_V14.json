@@ -1,0 +1,50 @@
+{
+  "schema": "PHASENAV_TELESCOPE_CONJUGATE_FACTOR_RECEIVER_V14",
+  "status": "FAIL_CLOSED_FROZEN_CODE_CORRELATION_GATE",
+  "promotion_status": "CANDIDATE_ONLY",
+  "preregistration": "PHASENAV_TELESCOPE_CONJUGATE_FACTOR_RECEIVER_PREREG_V14.json",
+  "configuration": {
+    "seeds": [2609, 2711, 2803, 2909, 3011],
+    "trials_per_seed": 64,
+    "null_trials_per_seed": 64,
+    "n_sources": 2,
+    "n_frames": 192,
+    "n_bands": 256,
+    "weak_amplitude": 0.06,
+    "modulation_depth": 0.35,
+    "instrument_profile": "SpectrographProfile()"
+  },
+  "aggregate": {
+    "v3_mean_weak_rmse": 0.008163600020194265,
+    "v14_mean_weak_rmse": 0.007575437588436389,
+    "weak_rmse_ratio_v14_over_v3": 0.9279530562125851,
+    "weak_rmse_seed_wins": 4,
+    "v3_mean_strong_rmse": 0.009432357083534697,
+    "v14_mean_strong_rmse": 0.008977065964696752,
+    "strong_rmse_ratio_v14_over_v3": 0.9517309284619102,
+    "v3_null_crosstalk_mean_abs": 0.006591352312055362,
+    "v14_null_crosstalk_mean_abs": 0.006256706415832572,
+    "null_crosstalk_ratio_v14_over_v3": 0.9492295540612001,
+    "v3_code_max_abs_cross_correlation": 0.004117568107194242,
+    "v14_code_max_abs_cross_correlation": 0.006366100787445855,
+    "code_cross_correlation_ratio_v14_over_v3": 1.5460826929184153
+  },
+  "per_seed": [
+    {"seed":2609,"v3_weak_rmse":0.009054795902825685,"v14_weak_rmse":0.007560456832449649,"v3_strong_rmse":0.010639634063884998,"v14_strong_rmse":0.0075376123195524305,"v3_null_crosstalk":0.006702908477216864,"v14_null_crosstalk":0.005741758058094409},
+    {"seed":2711,"v3_weak_rmse":0.008808930895371181,"v14_weak_rmse":0.007739163784770115,"v3_strong_rmse":0.009244038436296068,"v14_strong_rmse":0.008800959549246272,"v3_null_crosstalk":0.005865661277651285,"v14_null_crosstalk":0.006099954791742878},
+    {"seed":2803,"v3_weak_rmse":0.007460589367613279,"v14_weak_rmse":0.007977530448415784,"v3_strong_rmse":0.008649122672733676,"v14_strong_rmse":0.009972185275695458,"v3_null_crosstalk":0.007922444054419036,"v14_null_crosstalk":0.006901001395593038},
+    {"seed":2909,"v3_weak_rmse":0.008003777134085054,"v14_weak_rmse":0.008001597075983045,"v3_strong_rmse":0.010080142653158096,"v14_strong_rmse":0.009664313243339806,"v3_null_crosstalk":0.0062963680406836085,"v14_null_crosstalk":0.006489498786206486},
+    {"seed":3011,"v3_weak_rmse":0.007489906801076123,"v14_weak_rmse":0.006598439800563348,"v3_strong_rmse":0.008548847591600644,"v14_strong_rmse":0.008910259435649796,"v3_null_crosstalk":0.006169379710306016,"v14_null_crosstalk":0.0060513190475260485}
+  ],
+  "frozen_gate_results": {
+    "mean_weak_rmse_ratio_lt_1": true,
+    "mean_null_crosstalk_ratio_le_1": true,
+    "mean_strong_rmse_ratio_le_1p05": true,
+    "weak_rmse_seed_wins_ge_3": true,
+    "code_cross_correlation_ratio_le_1": false
+  },
+  "gremlin_verdict": "END_TO_END_IMPROVEMENT_WITH_SEPARABILITY_GATE_FAILURE",
+  "next_candidate": "SOURCE_SPACE_ORTHOGONALIZATION_OR_WHITENING_WITH_FROZEN_RECEIVER_METRICS",
+  "execution_note": "Numerical replay against the repository equations; this is not a full repository CI receipt.",
+  "claim_boundary": "Synthetic receiver evidence only. V14 remains candidate-only because one preregistered gate failed."
+}
