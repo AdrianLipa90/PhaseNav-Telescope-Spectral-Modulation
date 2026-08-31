@@ -1,0 +1,29 @@
+{
+  "schema": "PHASENAV_TELESCOPE_CURRENT_RECEIVER_CANDIDATE_V1",
+  "status": "PREFERRED_CANDIDATE_PENDING_FULL_REGRESSION",
+  "selection": {
+    "transmitted_code_path": "V3_UNIFIED_MODULATION_WITH_V13_FACTOR_PRESERVING_ANALYSIS",
+    "receiver": "V12_JOINT_SOURCE_NUISANCE_RECONSTRUCTION",
+    "canonical_receiver_surface": "phasenav_telescope_v5.reconstruction.joint",
+    "legacy_default_changed": false
+  },
+  "evidence": {
+    "preregistration": "PHASENAV_TELESCOPE_JOINT_RECONSTRUCTION_PREREG_V12.json",
+    "fresh_holdout": "PHASENAV_TELESCOPE_JOINT_RECONSTRUCTION_V12_REPLAY.json",
+    "fresh_holdout_status": "V12_FRESH_HOLDOUT_PASS",
+    "repository_regression": "UNKNOWN_NOT_EXECUTED",
+    "ci_receipt": "PHASENAV_TELESCOPE_JOINT_RECONSTRUCTION_V12_CI_RECEIPT.json"
+  },
+  "measured_noisy_profile_gains": {
+    "baseline": {"weak_signal_gain": 1.5246886116881435, "null_weak_gain": 1.360968626888019, "strong_rmse_ratio": 0.9048431054349524},
+    "low_noise": {"weak_signal_gain": 1.4222818049510073, "null_weak_gain": 1.362529954699321, "strong_rmse_ratio": 0.8966499442892951},
+    "stress": {"weak_signal_gain": 1.7121875696176503, "null_weak_gain": 1.3806599089240377, "strong_rmse_ratio": 0.9661749337270306}
+  },
+  "experimental_lineage": {
+    "V14_CONJUGATE_FACTOR_RECEIVER": "FAIL_CLOSED_RAW_CODE_SEPARABILITY_GATE",
+    "V15_SOURCE_ORTHOGONAL_CODES": "FAIL_CLOSED_FRESH_NULL_AND_SEED_WIN_GATES",
+    "V16_JOINT_ORTHOGONAL_RECEIVER": "FAIL_CLOSED_STRESS_NULL_NONREGRESSION_GATE",
+    "V17_DIAGONAL_VARIANCE_WEIGHTING": "REJECTED_PRE_PREREGISTRATION_DIAGNOSTIC_REGRESSION"
+  },
+  "promotion_boundary": "This manifest selects the strongest currently validated synthetic receiver candidate for subsequent development. It does not change the legacy runtime default and does not promote the candidate to scientific canon until full repository regression and the applicable external validation gates are satisfied."
+}
