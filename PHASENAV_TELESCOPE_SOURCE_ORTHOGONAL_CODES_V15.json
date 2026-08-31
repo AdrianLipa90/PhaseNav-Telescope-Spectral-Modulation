@@ -1,0 +1,50 @@
+{
+  "schema": "PHASENAV_TELESCOPE_SOURCE_ORTHOGONAL_CODES_V15",
+  "status": "FAIL_CLOSED_FRESH_RECEIVER_GATES",
+  "promotion_status": "CANDIDATE_ONLY",
+  "preregistration": "PHASENAV_TELESCOPE_SOURCE_ORTHOGONAL_CODES_PREREG_V15.json",
+  "algebraic_metrics": {
+    "code_max_abs_cross_correlation": 0.000018625072834922245,
+    "per_band_rms_max_abs_error": 2.220446049250313e-16
+  },
+  "aggregate": {
+    "v3_mean_weak_rmse": 0.008099126492051956,
+    "v14_mean_weak_rmse": 0.008007198237571006,
+    "v15_mean_weak_rmse": 0.00800477355866945,
+    "weak_rmse_ratio_v15_over_v3": 0.988350233389354,
+    "weak_rmse_ratio_v15_over_v14": 0.9996971876017533,
+    "weak_rmse_seed_wins_v15_vs_v3": 2,
+    "v3_mean_strong_rmse": 0.009270893310399892,
+    "v14_mean_strong_rmse": 0.008881602539458711,
+    "v15_mean_strong_rmse": 0.008880115420915066,
+    "strong_rmse_ratio_v15_over_v3": 0.9578489497828154,
+    "strong_rmse_ratio_v15_over_v14": 0.9998325619124434,
+    "v3_null_crosstalk_mean_abs": 0.006421155518358262,
+    "v14_null_crosstalk_mean_abs": 0.00665190783624606,
+    "v15_null_crosstalk_mean_abs": 0.006650082939927263,
+    "null_crosstalk_ratio_v15_over_v3": 1.0356520599624928,
+    "null_crosstalk_ratio_v15_over_v14": 0.9997256582075817
+  },
+  "per_seed": [
+    {"seed":3203,"v3_weak_rmse":0.007718284051990263,"v14_weak_rmse":0.00832105266127542,"v15_weak_rmse":0.008319875131120417,"v3_strong_rmse":0.009108531795296785,"v14_strong_rmse":0.009653041517592229,"v15_strong_rmse":0.009652841645874795,"v3_null_crosstalk":0.005900236533132562,"v14_null_crosstalk":0.006994860280533371,"v15_null_crosstalk":0.006991280201869484},
+    {"seed":3301,"v3_weak_rmse":0.009006842723690265,"v14_weak_rmse":0.008281647015639921,"v15_weak_rmse":0.00827794776659038,"v3_strong_rmse":0.009557226487964055,"v14_strong_rmse":0.009070367355528788,"v15_strong_rmse":0.009067257626829469,"v3_null_crosstalk":0.005952750297533794,"v14_null_crosstalk":0.0072846038735265226,"v15_null_crosstalk":0.007285239757965042},
+    {"seed":3407,"v3_weak_rmse":0.007441276467212446,"v14_weak_rmse":0.008038951497777527,"v15_weak_rmse":0.008034675951215094,"v3_strong_rmse":0.009444753531734811,"v14_strong_rmse":0.00816092201472103,"v15_strong_rmse":0.008160340574707409,"v3_null_crosstalk":0.006954432132576168,"v14_null_crosstalk":0.0066372314113516215,"v15_null_crosstalk":0.006636992976222108},
+    {"seed":3511,"v3_weak_rmse":0.008734977474929259,"v14_weak_rmse":0.006305682676089351,"v15_weak_rmse":0.006303521405858712,"v3_strong_rmse":0.008352322075556516,"v14_strong_rmse":0.009173234438888253,"v15_strong_rmse":0.009169568301898683,"v3_null_crosstalk":0.006607314667626691,"v14_null_crosstalk":0.005873221697426368,"v15_null_crosstalk":0.005869433783582291},
+    {"seed":3607,"v3_weak_rmse":0.0075942517424375505,"v14_weak_rmse":0.009088657337072812,"v15_weak_rmse":0.00908784753856265,"v3_strong_rmse":0.009891632661447288,"v14_strong_rmse":0.008350447370563252,"v15_strong_rmse":0.00835056895526497,"v3_null_crosstalk":0.0066910439609220995,"v14_null_crosstalk":0.0064696219183924195,"v15_null_crosstalk":0.00646746797999739}
+  ],
+  "frozen_gate_results": {
+    "code_cross_correlation_le_1e_4": true,
+    "per_band_rms_error_le_1e_12": true,
+    "mean_weak_rmse_ratio_v15_over_v3_lt_1": true,
+    "mean_null_crosstalk_ratio_v15_over_v3_le_1": false,
+    "mean_strong_rmse_ratio_v15_over_v3_le_1p05": true,
+    "weak_rmse_seed_wins_v15_vs_v3_ge_3": false,
+    "mean_weak_rmse_ratio_v15_over_v14_le_1p01": true,
+    "mean_null_crosstalk_ratio_v15_over_v14_le_1p01": true,
+    "mean_strong_rmse_ratio_v15_over_v14_le_1p01": true
+  },
+  "gremlin_verdict": "CODE_GEOMETRY_REPAIRED_RECEIVER_NUISANCE_REMAINS_LIMITING",
+  "next_candidate": "JOINT_SOURCE_NUISANCE_RECONSTRUCTION",
+  "execution_note": "Fresh numerical replay against repository equations; full repository regression remains a separate gate.",
+  "claim_boundary": "Synthetic receiver evidence only. V15 remains candidate-only because two preregistered receiver gates failed."
+}
