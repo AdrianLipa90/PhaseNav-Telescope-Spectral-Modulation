@@ -1,0 +1,25 @@
+name: Relational phase observation reference
+
+on:
+  pull_request:
+    paths:
+      - 'docs/RELATIONAL_PHASE_OBSERVATION_ADAPTER_V0_1.md'
+      - 'phasenav_telescope_v5/analysis/relational_phase_observation.py'
+      - 'tests/test_relational_phase_observation_adapter.py'
+      - '.github/workflows/relational-phase-observation-reference.yml'
+  workflow_dispatch:
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install package and test dependency
+        run: python -m pip install -e . pytest
+      - name: Run relational observation adapter tests
+        run: python -m pytest -q tests/test_relational_phase_observation_adapter.py
+      - name: Run complete repository regression
+        run: python -m pytest -q
