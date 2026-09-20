@@ -88,3 +88,8 @@ The maintained canonical LaTeX monograph is rooted at `monograph/main.tex`. Chap
 ## Repository rules
 
 See `PROJECT_CONTRACT.md` and `AGENTS.md`. The repository is English-only. Technical artifacts contain implemented mechanisms, equations, measurements, test outcomes, and explicit verification state. Unsolicited interpretation is not added. Any requested interpretation included in repository artifacts must be marked `INTERPRETATION`.
+
+
+## Informational phase / EB-orbital spectral cross-reference
+
+The typed downstream readout contract is documented at `docs/INFORMATIONAL_PHASE_EB_ORBITAL_SPECTRAL_CROSSWALK.md`. It preserves all existing V7/V8-A instrument and holdout results while allowing a separately frozen upstream phase/chemistry/orbital model to provide spectral predictions for independent receiver evaluation.
