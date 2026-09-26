@@ -2,7 +2,7 @@
   "schema": "MONTGOMERY_DYSON_PHASE_SPECTROSCOPY_V0_1",
   "repository": "AdrianLipa90/PhaseNav-Telescope-Spectral-Modulation",
   "domain_role": "TELESCOPE_RECEIVER_READOUT",
-  "status": "CANDIDATE_IMPLEMENTED_LOCAL_REFERENCE_TESTS_PASS",
+  "status": "CORE_FORCED_PREDICTION__TELESCOPE_BINDING_CANDIDATE",
   "base_branch": "main",
   "base_sha": "d71bb0091136a241f579955b6ed87e9d8b74e647",
   "branch": "candidate/montgomery-dyson-phase-spectroscopy-v0.1-20260926",
@@ -24,5 +24,15 @@
     "telescope_validation_claim": false,
     "promotion_requires_repo_validation": true
   },
-  "canon_allowed": false
+  "canon_allowed": false,
+  "forced_prediction_dependency": {
+    "repository": "AdrianLipa90/Infinities",
+    "branch": "formalize/hardy-car-sine-kernel-forced-prediction-v0.1-20260926",
+    "head": "7008a9121d878674a7190d0966faa727f9eacb55",
+    "claim": "INF-270"
+  },
+  "status_split": {
+    "phase_correlation_core": "DERIVED_IN_FRAMEWORK_FORCED_PREDICTION",
+    "telescope_domain_binding": "CANDIDATE_NOT_PROMOTED"
+  }
 }
