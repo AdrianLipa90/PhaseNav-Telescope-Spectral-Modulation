@@ -1,0 +1,18 @@
+{
+  "schema":"PHASENAV_TELESCOPE_RESIDUAL_PRESERVING_V26",
+  "date":"2026-09-27",
+  "status":"IMPLEMENTED_CANDIDATE_LOCAL_5_OF_5_PASS",
+  "branch":"feat/residual-preserving-observation-v26-20260927",
+  "base_main_sha":"d71bb0091136a241f579955b6ed87e9d8b74e647",
+  "gremlin_input_schema":"GREMLIN_RESIDUAL_PRESERVING_SPECTROSCOPY_V0_2",
+  "existing_stack":["V19_X1DINTS","V21_RATEINTS","V20_REAL_BACKGROUND_INJECTION","V25_PUBLIC_RATEINTS_RUNNER"],
+  "instrument_controls":["LSF","wavelength_jitter","gain_drift","bad_pixel_mask","detector_noise","timestamps_clock","sampling_alias","known_template"],
+  "local_tests":{"passed":5,"failed":0},
+  "claim_boundary":{
+    "structured_residual_is_astrophysical":false,
+    "instrument_independent_signal_established":false,
+    "new_physics_established":false,
+    "time_fluctuation_established":false
+  },
+  "main_modified":false
+}
