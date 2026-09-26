@@ -1,0 +1,21 @@
+{
+  "schema":"PHASENAV_TELESCOPE_V26_NIRSPEC_BOTS_NUISANCE_FIREWALL",
+  "date":"2026-09-27",
+  "status":"EXTERNAL_INSTRUMENT_FIREWALL_RECORDED",
+  "branch":"feat/residual-preserving-observation-v26-20260927",
+  "sources":[
+    "STScI NIRSpec BOTS Known Issues",
+    "STScI NIRSpec BOTS Calibration Status"
+  ],
+  "controls_added_to_interpretation_firewall":[
+    "1/f_flicker_noise",
+    "count_rate_drift",
+    "subpixel_trace_motion",
+    "wavelength_dependent_undulation"
+  ],
+  "claim_boundary":{
+    "surviving_residual_is_astrophysical":false,
+    "post_acquisition_injection_is_natural_detection":false
+  },
+  "main_modified":false
+}
