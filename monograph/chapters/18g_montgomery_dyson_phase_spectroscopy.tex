@@ -1,7 +1,7 @@
 \chapter{Montgomery--Dyson Phase Spectroscopy Candidate}
 \label{ch:montgomery-dyson-phase-spectroscopy}
 
-\textbf{Status: CANDIDATE / IMPLEMENTED.} This chapter adds a downstream spectral diagnostic without modifying the telescope forward model, reconstruction, frozen V7--V9 controls, holdout criteria, or Vector Schema V2.
+\textbf{Status split: phase-correlation core DERIVED\_IN\_FRAMEWORK / FORCED\_PREDICTION; telescope/astrophysical binding CANDIDATE / NOT PROMOTED.} This chapter adds a downstream spectral diagnostic without modifying the telescope forward model, reconstruction, frozen V7--V9 controls, holdout criteria, or Vector Schema V2.
 
 For an explicitly unfolded scalar spectrum \(u_j\), define the unwrapped phase
 \[
@@ -47,3 +47,7 @@ The telescope binding is deliberately one-way:
 \text{phase diagnostics}.
 \]
 The prime-power basis is a mathematical reference and reverse-control family, not an astrophysical source model. A reverse control preserves \(\omega_{p,m}\) and \(w_{p,m}\) while randomizing \(\varphi_{p,m}\). No existing synthetic or holdout result is reclassified by this candidate.
+
+
+\section*{Forced-prediction provenance}
+The limiting sinc-square law is derived upstream from the finite projector on consecutive Hardy unilateral-shift modes together with the filled CAR/Slater determinant. GUE, Montgomery pair correlation, zeta zeros and telescope data are excluded from that derivation input. The open telescope-specific statement is whether a reconstructed astrophysical line process realizes that projector sector.
