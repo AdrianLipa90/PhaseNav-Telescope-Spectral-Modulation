@@ -1,0 +1,28 @@
+{
+  "schema": "MONTGOMERY_DYSON_PHASE_SPECTROSCOPY_V0_1",
+  "repository": "AdrianLipa90/PhaseNav-Telescope-Spectral-Modulation",
+  "domain_role": "TELESCOPE_RECEIVER_READOUT",
+  "status": "CANDIDATE_IMPLEMENTED_LOCAL_REFERENCE_TESTS_PASS",
+  "base_branch": "main",
+  "base_sha": "d71bb0091136a241f579955b6ed87e9d8b74e647",
+  "branch": "candidate/montgomery-dyson-phase-spectroscopy-v0.1-20260926",
+  "date": "2026-09-26",
+  "local_reference_tests": {
+    "status": "PASS",
+    "count": 6,
+    "scope": "isolated module-equivalent smoke/regression; not repository CI"
+  },
+  "preserved_surfaces": [
+    "instrument forward model",
+    "reconstruction",
+    "V7/V8/V9 controls",
+    "holdout criteria",
+    "Vector Schema V2"
+  ],
+  "claim_boundaries": {
+    "astrophysical_prime_generator_claim": false,
+    "telescope_validation_claim": false,
+    "promotion_requires_repo_validation": true
+  },
+  "canon_allowed": false
+}
