@@ -1,5 +1,13 @@
 # Changelog
 
+## Montgomery–Dyson Phase Spectroscopy v0.1 — Candidate
+- Added a downstream receiver diagnostic mapping explicitly unfolded line coordinates to unwrapped phase.
+- Added the GUE pair-correlation reference and spectral form factor.
+- Added finite prime-power reference channels omega=m log p with explicit-formula weights and a phase-scramble reverse control.
+- Preserved the instrument forward model, reconstruction, frozen V7/V8/V9 controls, holdout criteria, and Vector Schema V2.
+- Added code, six regression tests, provenance, documentation, and monograph Chapter 18g.
+- Status remains CANDIDATE_NOT_PROMOTED; no telescope or astrophysical prime-generator claim is made.
+
 ## V9 Conjugate-Symmetric Zeta Surrogate — Candidate
 - Added a versioned finite-product zeta candidate whose root set is closed under complex conjugation; the historical V3 operator remains unchanged.
 - Preregistered fresh calibration seeds `[1409,1511,1601,1709,1801]` and fresh holdout seeds `[1901,2003,2111,2203,2309]` before executing the new holdout.
