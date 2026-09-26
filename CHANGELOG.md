@@ -1,6 +1,6 @@
 # Changelog
 
-## Montgomery–Dyson Phase Spectroscopy v0.1 — Candidate
+## Montgomery–Dyson Phase Spectroscopy v0.1 — Forced core / candidate telescope binding
 - Added a downstream receiver diagnostic mapping explicitly unfolded line coordinates to unwrapped phase.
 - Added the GUE pair-correlation reference and spectral form factor.
 - Added finite prime-power reference channels omega=m log p with explicit-formula weights and a phase-scramble reverse control.
