@@ -1,0 +1,49 @@
+\chapter{Montgomery--Dyson Phase Spectroscopy Candidate}
+\label{ch:montgomery-dyson-phase-spectroscopy}
+
+\textbf{Status: CANDIDATE / IMPLEMENTED.} This chapter adds a downstream spectral diagnostic without modifying the telescope forward model, reconstruction, frozen V7--V9 controls, holdout criteria, or Vector Schema V2.
+
+For an explicitly unfolded scalar spectrum \(u_j\), define the unwrapped phase
+\[
+\Phi_j = 2\pi u_j.
+\]
+The Montgomery--Dyson/GUE two-point reference becomes
+\[
+R_2(\Delta\Phi)
+=
+1-
+\left[
+\frac{\sin(\Delta\Phi/2)}{\Delta\Phi/2}
+\right]^2.
+\]
+
+The independent arithmetic probe uses prime-power carriers
+\[
+\omega_{p,m}=m\log p=\log(p^m),
+\qquad
+w_{p,m}=\frac{\log p}{p^{m/2}},
+\]
+and the finite smoothed reference signal
+\[
+P_\sigma(t)
+=
+-\frac{1}{\pi}
+\sum_{p^m\le P}
+w_{p,m}
+e^{-\sigma^2\omega_{p,m}^2/2}
+\cos(t\omega_{p,m}+\varphi_{p,m}).
+\]
+
+The telescope binding is deliberately one-way:
+\[
+\text{FITS}
+\rightarrow
+\text{instrument/reconstruction}
+\rightarrow
+\text{recovered line coordinates}
+\rightarrow
+\text{unfolding}
+\rightarrow
+\text{phase diagnostics}.
+\]
+The prime-power basis is a mathematical reference and reverse-control family, not an astrophysical source model. A reverse control preserves \(\omega_{p,m}\) and \(w_{p,m}\) while randomizing \(\varphi_{p,m}\). No existing synthetic or holdout result is reclassified by this candidate.
