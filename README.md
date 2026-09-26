@@ -98,3 +98,6 @@ The typed downstream readout contract is documented at `docs/INFORMATIONAL_PHASE
 ## Montgomery–Dyson phase spectroscopy candidate
 
 The canonical receiver-side implementation is phasenav_telescope_v5/analysis/phase_spectroscopy.py with contract docs/MONTGOMERY_DYSON_PHASE_SPECTROSCOPY_V0_1.md and monograph Chapter 18g. The layer is downstream-only and does not alter the instrument model, reconstruction, frozen holdouts, or Vector Schema V2.
+
+
+Phase-spectroscopy status refinement: the shared sine-kernel pair law is now DERIVED_IN_FRAMEWORK / FORCED_PREDICTION from the Hardy–CAR sector. Telescope/astrophysical realization of that sector remains CANDIDATE and is not inferred from synthetic receiver tests.
