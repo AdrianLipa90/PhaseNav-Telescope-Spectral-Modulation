@@ -93,3 +93,8 @@ See `PROJECT_CONTRACT.md` and `AGENTS.md`. The repository is English-only. Techn
 ## Informational phase / EB-orbital spectral cross-reference
 
 The typed downstream readout contract is documented at `docs/INFORMATIONAL_PHASE_EB_ORBITAL_SPECTRAL_CROSSWALK.md`. It preserves all existing V7/V8-A instrument and holdout results while allowing a separately frozen upstream phase/chemistry/orbital model to provide spectral predictions for independent receiver evaluation.
+
+
+## Montgomery–Dyson phase spectroscopy candidate
+
+The canonical receiver-side implementation is phasenav_telescope_v5/analysis/phase_spectroscopy.py with contract docs/MONTGOMERY_DYSON_PHASE_SPECTROSCOPY_V0_1.md and monograph Chapter 18g. The layer is downstream-only and does not alter the instrument model, reconstruction, frozen holdouts, or Vector Schema V2.
