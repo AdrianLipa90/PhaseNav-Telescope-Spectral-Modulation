@@ -1,0 +1,28 @@
+{
+  "schema":"PHASENAV_TELESCOPE_RECURSIVE_RESIDUAL_INPUT_V27",
+  "date":"2026-09-27",
+  "status":"IMPLEMENTED_CANDIDATE_LOCAL_TESTS_PENDING_EXACT_REPLAY",
+  "branch":"feat/residual-preserving-observation-v26-20260927",
+  "gremlin_target":"GREMLIN_RECURSIVE_RESIDUAL_DECOMPOSITION_V0_3",
+  "components":{
+    "gain_drift":"(gain-1)*baseline_model",
+    "wavelength_jitter":"-jitter_px*d(baseline_model)/d(pixel)"
+  },
+  "null_policy":{
+    "gain_drift":"run_permutation",
+    "wavelength_jitter":"run_permutation"
+  },
+  "firewalls":[
+    "universally good channels only",
+    "jitter first-order gate default max 0.5 px",
+    "nuisance channels independent of target fit",
+    "no astrophysical promotion",
+    "no new-physics promotion",
+    "no time-fluctuation promotion"
+  ],
+  "recommended_gremlin_thresholds":{
+    "min_holdout_gain":0.0005,
+    "min_gain_over_null":0.0003
+  },
+  "main_modified":false
+}
