@@ -1,9 +1,15 @@
 {
   "schema":"PHASENAV_TELESCOPE_RECURSIVE_RESIDUAL_INPUT_V27",
   "date":"2026-09-27",
-  "status":"IMPLEMENTED_CANDIDATE_LOCAL_TESTS_PENDING_EXACT_REPLAY",
+  "status":"IMPLEMENTED_CANDIDATE_EXACT_BRANCH_REPLAY_5_OF_5_PASS_CROSSREPO_STRESS_PASS",
   "branch":"feat/residual-preserving-observation-v26-20260927",
   "gremlin_target":"GREMLIN_RECURSIVE_RESIDUAL_DECOMPOSITION_V0_3",
+  "exact_branch_replay":{
+    "builder_git_blob_sha1":"da32826df3da43c7ac6f5e3194187321cdd4350e",
+    "test_git_blob_sha1":"9835e84ccc98fc3615a933a63a092a2c69bc12c6",
+    "pytest":"5 passed",
+    "elapsed_s":0.03
+  },
   "components":{
     "gain_drift":"(gain-1)*baseline_model",
     "wavelength_jitter":"-jitter_px*d(baseline_model)/d(pixel)"
@@ -12,10 +18,44 @@
     "gain_drift":"run_permutation",
     "wavelength_jitter":"run_permutation"
   },
+  "crossrepo_synthetic_stress":{
+    "type":"STRUCTURAL_SYNTHETIC_NOT_OBSERVATIONAL",
+    "gremlin_module_git_blob_sha1":"a07cfd501d0741adb683728f5ac29250dbbeca2f",
+    "weak_jitter_case":{
+      "jitter_peak_px":0.18,
+      "accepted_layers":["gain_drift"],
+      "gain_coefficient":0.9919938173213776,
+      "wavelength_jitter_accepted":false,
+      "final_classification":"UNRESOLVED_STRUCTURED_CANDIDATE",
+      "final_consensus_bin":67,
+      "stacked_peak_to_median_ratio":27.364978007147418,
+      "support_fraction":1.0,
+      "decomposition_sha256":"428b70d98c36bc426a1fed52bb30030d3d17d9fb3a9cb54318780d044f8ef9d1"
+    },
+    "stronger_jitter_case":{
+      "jitter_peak_px":0.42,
+      "accepted_layers":["gain_drift","wavelength_jitter"],
+      "gain_coefficient":1.0023163493499425,
+      "wavelength_jitter_coefficient":0.9975573678957359,
+      "gain_round1_holdout_gain":0.7425974249828995,
+      "gain_round1_null_q90":0.14781733294254953,
+      "jitter_round1_holdout_gain":0.0016062655109766455,
+      "jitter_round1_null_q90":0.0005124038973570945,
+      "jitter_round2_holdout_gain":0.006668182950511192,
+      "jitter_round2_null_q90":0.0020041633652948644,
+      "final_classification":"UNRESOLVED_STRUCTURED_CANDIDATE",
+      "final_consensus_bin":67,
+      "stacked_peak_to_median_ratio":75.89035176759697,
+      "support_fraction":1.0,
+      "decomposition_sha256":"40a2c7ad2231f0d1b62ab05922ff373e0a685ee41846cf13a7a2535f4ac6088c"
+    },
+    "interpretation":"the gate can reject a weaker nuisance while accepting a stronger independently typed nuisance; neither outcome erases the residual or promotes its remaining structure physically"
+  },
   "firewalls":[
     "universally good channels only",
     "jitter first-order gate default max 0.5 px",
     "nuisance channels independent of target fit",
+    "typed run-permutation null ensemble",
     "no astrophysical promotion",
     "no new-physics promotion",
     "no time-fluctuation promotion"
